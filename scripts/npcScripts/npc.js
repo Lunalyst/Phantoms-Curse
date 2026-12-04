@@ -333,7 +333,7 @@ class npc extends Phaser.Physics.Arcade.Sprite{
 
   //function called when a trigger npc overlaps  
   overlapActivateNpc(){
-     //console.log("this.scene.activatedNpcId: ",this.scene.activatedNpcId, " this.triggerNpcFinished: ",this.triggerNpcFinished);
+     console.log("this.scene.activatedNpcId: ",this.scene.activatedNpcId, " this.triggerNpcFinished: ",this.triggerNpcFinished);
     //if the id matches and we havent activated the trigger yet.
 
     //console.log("this.scene.activatedNpcId: ",this.scene.activatedNpcId ," this.npcId: ",this.npcId, "this.triggerNpcFinished: ",this.triggerNpcFinished," this.triggerNpcActivated: ",this.triggerNpcActivated);

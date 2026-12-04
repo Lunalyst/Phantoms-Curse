@@ -241,6 +241,8 @@ class wolf extends npc{
 
        this.doOnce = false;
 
+       this.canSkipScene = false;
+
        //this.body.setGravityY(600); 
 
         this.setScale(1);
@@ -472,6 +474,33 @@ class wolf extends npc{
 
   //over written functions of base class
   activateNpc(){
+
+    if(this.canSkipScene === true){
+
+        console.log("trying to skip wolf scene?");
+          if(this.scene.checkSkipIndicatorIsDown()){
+
+            //console.log("trying to skip wolf scene?");
+            if(this.npcType === "wolfShop2"){
+              this.startGameoverActivated  = true;
+              this.dialogueCatch = true;
+
+              let temp = this;
+
+              setTimeout(function () {
+                temp.scene.gameoverLocation = "wolfGameover";
+                temp.scene.enemyThatDefeatedPlayer = bestiaryKey.wolfVore1;
+                temp.scene.changeToGameover();
+
+              },1);
+              
+            }else{
+              
+            }
+          } 
+          
+      }
+
     if(this.lockoutNPC === false){
       //if the player meets activation requiements for the sign display the text box
       if(this.safeToSpeak === true && this.scene.checkWPressed() && this.scene.activatedNpcId === this.npcId && this.scene.player1.mainHitbox.body.blocked.down && this.scene.inventoryOpen === false){
@@ -508,6 +537,8 @@ class wolf extends npc{
         this.promptCooldown = false;
 
       }
+
+      
     
 
     if(this.advancedIdleAnimation === true){
@@ -537,6 +568,139 @@ class wolf extends npc{
     }
 
 
+  }
+
+  //overwrites the trigger npc function so we can apply skip for those scenes
+  overlapActivateNpc(){
+    console.log("this.scene.activatedNpcId: ",this.scene.activatedNpcId, " this.triggerNpcFinished: ",this.triggerNpcFinished);
+    //if the id matches and we havent activated the trigger yet.
+
+
+    //checks to see if cutscene is skippable.
+    console.log("this.canSkipScene: ",this.canSkipScene);
+      if(this.canSkipScene === true){
+
+        console.log("trying to skip wolf scene?");
+          if(this.scene.checkSkipIndicatorIsDown()){
+
+            //console.log("trying to skip wolf scene?");
+            if(this.npcType === "wolfxLuna"){
+
+              //set flag for first part of the quest being finished
+              inventoryKeyEmitter.emit(inventoryKey.addContainerFlag,"labEncounter1Flag3");
+
+              let temp = this;
+              setTimeout(function () {
+                //creates a object to hold data for scene transition
+                let playerDataObject = temp.scene.makePlayerDataObject();
+                
+                temp.scene.cutSceneActive = false;
+                //console.log(playerDataObject)
+
+                //grabs the latests data values from the gamehud. also sets hp back to max hp.
+                inventoryKeyEmitter.emit(inventoryKey.getCurrentData,playerDataObject);
+            
+                //then we set the correct location values to the scene transition data.
+                playerDataObject.saveX = 1027;
+                playerDataObject.saveY = 760;
+                playerDataObject.playerSex = temp.scene.playerSex;
+                playerDataObject.playerLocation = "DeaughsRoom";
+                //this.scene.destination = "ClinicRoom";
+
+                // then we save the scene transition data.
+                temp.scene.saveGame(playerDataObject);
+
+                //make an object which is passed by refrence to the emitter to update the hp values so the enemy has a way of seeing what the current health value is.
+                  let playerHealthObject = {
+                      playerHealth: null
+                  };
+
+                //gets the hp value using a emitter
+                healthEmitter.emit(healthEvent.returnHealth,playerHealthObject);
+
+                //kills gameplay emitters so they dont pile up between scenes
+                temp.scene.clearGameplayEmmitters();
+
+                //stops player momentum in update loop.
+                temp.scene.playerWarping = true;
+
+                //for loop looks through all the looping music playing within a given scene and stops the music.
+                for(let counter = 0; counter < temp.scene.sound.sounds.length; counter++){
+                  temp.scene.sound.get(temp.scene.sound.sounds[counter].key).stop();
+                }
+
+                //temp.scene.player1.visible = false;
+                //warps player to the next scene
+                temp.scene.destination = "DeaughsRoom";
+                temp.scene.cameras.main.fadeOut(500, 0, 0, 0);
+
+                    //time out function which leads to deaugh cutscene here.
+            },1);
+              
+            }else if(this.npcType === "smexSceneMale" || this.npcType === "smexSceneFemale"){
+              
+            }else if(this.npcType === 'unbirthTFScene'){
+              
+            }else{
+              
+            }
+          } 
+          
+      }
+      
+    //console.log("this.scene.activatedNpcId: ",this.scene.activatedNpcId ," this.npcId: ",this.npcId, "this.triggerNpcFinished: ",this.triggerNpcFinished," this.triggerNpcActivated: ",this.triggerNpcActivated);
+    if(this.scene.activatedNpcId === this.npcId && this.triggerNpcActivated === false){
+
+      //console.log("this.scene.activatedNpcId: ",this.scene.activatedNpcId, " this.triggerNpcActivated: ",this.triggerNpcActivated);
+      //logic to start dialogue
+      this.dialogueLogicStart();
+
+      //calls function overwritten children class to handle npc logic.
+      console.log("starting dialogue for trigger npc!")
+      this.flagLogic();
+        
+      //ending dialoguce logic.
+      this.dialogueLogicEnd();
+
+      //lock out starting logic.
+      this.triggerNpcActivated = true;
+
+    //otherwise if the trigger was activated, and the player is in dialogue, then have w progress dialogue.
+    
+    }else if(this.scene.checkWPressed() && this.scene.activatedNpcId === this.npcId && this.triggerNpcFinished === false){
+
+      //console.log("this.scene.activatedNpcId: ",this.scene.activatedNpcId, " this.triggerNpcActivated: ",this.triggerNpcActivated);
+
+      console.log("continuing dialogue for trigger npc!")
+      //logic to start dialogue
+      this.dialogueLogicStart();
+
+      //calls function overwritten children class to handle npc logic.
+      //console.log("flag logic function acxtivated!")
+      this.flagLogic();
+        
+      //ending dialoguce logic.
+      this.dialogueLogicEnd();
+
+      //choke to make sure this cant be activated agian.
+      if(!this.scene.sceneTextBox.visible && this.scene.sceneTextBox.hidingText === false){
+        this.triggerNpcFinished = true;
+
+        //here is a good place to put things that need to happen after dialogue is finished!
+        console.log("checking if trigger npc is going to be added to regular npc group");
+        if(this.addTriggerNPCToRegularNPC === true){
+          console.log("trigger npc finished, now adding them to the regular npc pool");
+
+          this.scene.npcs.add(this);
+
+          console.log("this.scene.npcs: ", this.scene.npcs)
+        }
+        
+
+
+      }
+          
+    }
   }
 
   //generic reset function for variables.
@@ -2112,6 +2276,11 @@ class wolf extends npc{
     if(this.currentDictNode !== null){
 
       if(this.currentDictNode.nodeName === "node1"){
+
+        //calls emitter to show the tabtoskip graphic
+        this.canSkipScene = true;
+        skipIndicatorEmitter.emit(skipIndicator.activateSkipIndicator,true);
+
         this.scene.lunalyst.anims.play("lunalystSkimpySideIdle",true);
       }else if(this.currentDictNode.nodeName === "node2" && this.inDialogue === false){
 
@@ -3460,6 +3629,10 @@ class wolf extends npc{
         this.scene.enemyThatDefeatedPlayer = bestiaryKey.wolfVore1;
         this.scene.changeToGameover();*/
 
+        //calls emitter to show the tabtoskip graphic
+        this.canSkipScene = true;
+        skipIndicatorEmitter.emit(skipIndicator.activateSkipIndicator,true);
+
         this.inDialogue = true;
         this.scene.sceneTextBox.textInterupt = true;
         console.log("starting wolf sit down")
@@ -3671,6 +3844,7 @@ class wolf extends npc{
 
         this.scene.sceneTextBox.textInterupt = true;
         this.scene.sceneTextBox.textCoolDown = true;
+
       }else if(this.currentDictNode.nodeName === "nodeReward4" || this.currentDictNode.nodeName === "nodeSure2"){
         //subtract amount from players currency
         if(this.showShellOnce1 !== true){

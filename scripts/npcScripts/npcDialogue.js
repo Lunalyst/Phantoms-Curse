@@ -663,6 +663,39 @@ const npcDialogue = {
                         "children":[]
                     },
                 },
+                "burdenOfTheSoul":{
+                     "node1":{
+                        "dialogue": "the responsibility one as may weight on them heavily. ",
+                        "profile":"blank",
+                        "textvoice":"default",
+                        "children":["node2"]
+                    },"node2":{
+                        "dialogue": "of all the things you need to take care of it can feel as if theres a million things you just couldnt get to. ",
+                        "profile":"blank",
+                        "textvoice":"default",
+                        "children":["node3"]
+                    },"node3":{
+                        "dialogue": "especially of your world gets complete turned upside down, for better or for worse.",
+                        "profile":"blank",
+                        "textvoice":"default",
+                        "children":["node4"]
+                    },"node4":{
+                        "dialogue": "I find myself wresseling with my mind over those burdens. ",
+                        "profile":"blank",
+                        "textvoice":"default",
+                        "children":["node5"]
+                    },"node5":{
+                        "dialogue": "for the death of one life must bring a new one to fill the void. ",
+                        "profile":"blank",
+                        "textvoice":"default",
+                        "children":["node5"]
+                    },"node5":{
+                        "dialogue": "even if that fear of loss can be paralysing, you must continue. ",
+                        "profile":"blank",
+                        "textvoice":"default",
+                        "children":[]
+                    },
+                },
                 "demoEnd":{
                      "node1":{
                         "dialogue": "this place marks the end of the current version of phantoms curse.",

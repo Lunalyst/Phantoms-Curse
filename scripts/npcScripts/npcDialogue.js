@@ -5795,6 +5795,124 @@ const npcDialogue = {
 
                 },
 
+                "wolfBreastVoreDream":{
+                    "node1":{
+                        "dialogue": "Thanks for bringing me the sample.",
+                        "profile":"wolfHappy1",
+                        "textvoice":"lightVoice",
+                        "children":["node2"]
+                    },
+
+                    "node2":{
+                        "dialogue": "what did you want for it?",
+                        "profile":"wolfHappy2",
+                        "textvoice":"lightVoice",
+                        "children":["node3","vore1"]
+                    },
+
+                    //vore scene as usual.
+                    "vore1":{
+                        "dialogue": "Mh....?",
+                        "profile":"wolfNeutral",
+                        "textvoice":"lightVoice",
+                        "children":["vore2"]
+                    },"vore2":{
+                        "dialogue": "I see you\'re one of \"those\" kind of helpers. ",
+                        "profile":"wolfSmirk1",
+                        "textvoice":"lightVoice",
+                        "children":["vore3"]
+                    },"vore3":{
+                        "dialogue": "ahhhh.....",
+                        "profile":"wolfKO",
+                        "textvoice":"lightVoice",
+                        "children":["vore4"]
+                    },"vore4":{
+                        "dialogue": "well it cant be helped. By all means, help yourself.",
+                        "profile":"wolfSmirk1",
+                        "textvoice":"lightVoice",
+                        "children":["vore5"]
+                    },"vore5":{
+                        "dialogue": "*HIDETEXT*",
+                        "profile":"wolfSmirk1",
+                        "textvoice":"lightVoice",
+                        "children":["vore6"]
+                    },"vore6":{
+                        "dialogue": "Naughty, naughty...",
+                        "profile":"wolfSmirk2",
+                        "textvoice":"lightVoice",
+                        "children":["vore7"]
+                    },"vore7":{
+                        "dialogue": "has your mother never told you its very rude to ask such things to a lady?",
+                        "profile":"wolfMad",
+                        "textvoice":"lightVoice",
+                        "children":["voreA"]
+                    },"voreA":{
+                        "dialogue": "*HIDETEXT*",
+                        "profile":"wolfSmirk1",
+                        "textvoice":"lightVoice",
+                        "children":["vore8"]
+                    },"vore8":{
+                        "dialogue": "I\'m thinking that adding you to the source of your lust will help you learn to be polite. ",
+                        "profile":"wolfSmirk1",
+                        "textvoice":"lightVoice",
+                        "children":["vore9"]
+                    },"vore9":{
+                        "dialogue": "*HIDETEXT*",
+                        "profile":"wolfSmirk1",
+                        "textvoice":"lightVoice",
+                        "children":["vore10"]
+                    },"vore10":{
+                        "dialogue": "Mhhhh~ this is always the best part~ ",
+                        "profile":"wolfSmirk1",
+                        "textvoice":"lightVoice",
+                        "children":["vore11"]
+                    },"vore11":{
+                        "dialogue": "*HIDETEXT*",
+                        "profile":"wolfSmirk1",
+                        "textvoice":"lightVoice",
+                        "children":["vore12"]
+                    },"vore12":{
+                        "dialogue": "Ahhhh....",
+                        "profile":"wolfHappy2",
+                        "textvoice":"lightVoice",
+                        "children":["vore13"]
+                    },"vore13":{
+                        "dialogue": "this feels perfect...",
+                        "profile":"wolfHeartEyes",
+                        "textvoice":"lightVoice",
+                        "children":["vore14"]
+                    },"vore14":{
+                        "dialogue": "gosh I\'m going to need a new pair of pants because of you.",
+                        "profile":"wolfStarEyes",
+                        "textvoice":"lightVoice",
+                        "children":["vore15"]
+                    },"vore15":{
+                        "dialogue": "Well then better get comfy. ",
+                        "profile":"wolfHappy2",
+                        "textvoice":"lightVoice",
+                        "children":["vore16"]
+                    },"vore16":{
+                        "dialogue": "you\'ll be staying for a veeeery long time.",
+                        "profile":"wolfHappy2",
+                        "textvoice":"lightVoice",
+                        "children":[]
+                    },
+
+                    //you already paid me.
+                    "node3":{
+                        "dialogue": "ohhh right.",
+                        "profile":"wolfNeutral",
+                        "textvoice":"lightVoice",
+                        "children":["node4"]
+                    },
+                    "node4":{
+                        "dialogue": "thank you dear.",
+                        "profile":"wolfHappy2",
+                        "textvoice":"lightVoice",
+                        "children":[]
+                    },
+                },
+
                 "wolfComeBackLater":{
                     "node1":{
                         "dialogue": "Hey dear. ",

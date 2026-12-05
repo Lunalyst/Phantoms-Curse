@@ -124,7 +124,31 @@ class deaughsDreamRoom extends defaultScene {
       this.setUpItemDropCollider();
 
       //wolf x luna scene
-      this.initWolf(1024,728+25, "storageRoomDoor");
+      //use emitter to check nectar ambush skip flag
+        let labEncounter1Flag3 = {
+          flagToFind: "labEncounter1Flag3",
+          foundFlag: false,
+        };
+
+        inventoryKeyEmitter.emit(inventoryKey.checkContainerFlag, labEncounter1Flag3);
+
+        if(labEncounter1Flag3.foundFlag === true){
+          //set flag for first part of the quest being finished
+          this.initWolf(1024,728+25, "storageRoomDoor");
+        }
+
+        let labEncounter1Flag5 = {
+          flagToFind: "labEncounter1Flag5",
+          foundFlag: false,
+        };
+
+        inventoryKeyEmitter.emit(inventoryKey.checkContainerFlag, labEncounter1Flag5);
+
+        if(labEncounter1Flag5.foundFlag === true){
+          //set flag for first part of the quest being finished
+          this.initWolf(624,728+15, "wolfBreastVoreDream");
+        }
+      
       this.fakeWarp1 = new fakeWarp(this,1024,728+25,'door2');
         
 

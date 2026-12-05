@@ -331,7 +331,7 @@ class wolf extends npc{
         this.npcTriggerRange = true;
         this.npcTriggerRangeX = 2000;
         this.npcTriggerRangeY = 2000;
-
+        
         this.scene.mycamera.startFollow(this.playerOnStrecher,true);
         this.scene.cameras.main.zoom = 2;
         this.scene.cameras.main.followOffset.set(0,70);
@@ -346,6 +346,9 @@ class wolf extends npc{
         this.ignoreTriggerRange = true;
         this.anims.play('nudeSideIdle');
         this.moveWolf = false;
+
+
+        this.skipSceneActivated = false;
 
         this.npcTriggerRange = true;
 
@@ -406,6 +409,9 @@ class wolf extends npc{
         this.scene.mycamera.startFollow(this,true);
         this.scene.cameras.main.zoom = 2;
         this.scene.cameras.main.followOffset.set(0,70);
+       }else if(this.npcType ==="wolfBreastVoreDream"){
+        this.advancedIdleAnimation = false;
+        this.anims.play("backIdle",true);
        }
 
   }
@@ -466,6 +472,8 @@ class wolf extends npc{
       this.wolfSecretCutscene();
     }else if(this.npcType === 'halloween'){
       this.halloween();
+    }else if(this.npcType === 'wolfBreastVoreDream'){
+      this.wolfBreastVoreDream();
     }else{
       
       this.default();
@@ -572,16 +580,18 @@ class wolf extends npc{
 
   //overwrites the trigger npc function so we can apply skip for those scenes
   overlapActivateNpc(){
-    console.log("this.scene.activatedNpcId: ",this.scene.activatedNpcId, " this.triggerNpcFinished: ",this.triggerNpcFinished);
+    //console.log("this.scene.activatedNpcId: ",this.scene.activatedNpcId, " this.triggerNpcFinished: ",this.triggerNpcFinished);
     //if the id matches and we havent activated the trigger yet.
 
 
     //checks to see if cutscene is skippable.
-    console.log("this.canSkipScene: ",this.canSkipScene);
-      if(this.canSkipScene === true){
-
-        console.log("trying to skip wolf scene?");
+    //console.log("this.canSkipScene: ",this.canSkipScene, " this.skipSceneActivated: ",this.skipSceneActivated);
+      if(this.canSkipScene === true && this.skipSceneActivated === false){
+        
+       // console.log("trying to skip wolf scene?");
           if(this.scene.checkSkipIndicatorIsDown()){
+
+            this.skipSceneActivated = true;
 
             //console.log("trying to skip wolf scene?");
             if(this.npcType === "wolfxLuna"){
@@ -600,12 +610,40 @@ class wolf extends npc{
                 //grabs the latests data values from the gamehud. also sets hp back to max hp.
                 inventoryKeyEmitter.emit(inventoryKey.getCurrentData,playerDataObject);
             
-                //then we set the correct location values to the scene transition data.
-                playerDataObject.saveX = 1027;
-                playerDataObject.saveY = 760;
-                playerDataObject.playerSex = temp.scene.playerSex;
-                playerDataObject.playerLocation = "DeaughsRoom";
-                //this.scene.destination = "ClinicRoom";
+                //after flag has been removed, if in dream add the dreamflag.
+                let wolfLunaDream = {
+                  flagToFind: "wolfLunaDream",
+                  foundFlag: false,
+                };
+
+                inventoryKeyEmitter.emit(inventoryKey.checkContainerFlag, wolfLunaDream);
+
+
+
+                  if(wolfLunaDream.foundFlag === true){
+                    // remove flag, and
+                    console.log(" wolfLunaDream FLAG FOUND!")
+                    inventoryKeyEmitter.emit(inventoryKey.removeContainerFlag, wolfLunaDream);
+
+                    playerDataObject.saveX = 1027;
+                    playerDataObject.saveY = 760;
+                    playerDataObject.playerSex = temp.scene.playerSex;
+                    playerDataObject.playerLocation = "deaughsDreamRoom";
+                    temp.scene.destination = "deaughsDreamRoom";
+
+                  }else{
+
+                    console.log(" wolfLunaDream NOT FOUND!")
+                    //then we set the correct location values to the scene transition data.
+                    playerDataObject.saveX = 1027;
+                    playerDataObject.saveY = 760;
+                    playerDataObject.playerSex = temp.scene.playerSex;
+                    playerDataObject.playerLocation = "DeaughsRoom";
+                    temp.scene.destination = "DeaughsRoom";
+
+                    //this.scene.destination = "ClinicRoom";
+                  }
+                
 
                 // then we save the scene transition data.
                 temp.scene.saveGame(playerDataObject);
@@ -631,7 +669,6 @@ class wolf extends npc{
 
                 //temp.scene.player1.visible = false;
                 //warps player to the next scene
-                temp.scene.destination = "DeaughsRoom";
                 temp.scene.cameras.main.fadeOut(500, 0, 0, 0);
 
                     //time out function which leads to deaugh cutscene here.
@@ -671,7 +708,7 @@ class wolf extends npc{
 
       //console.log("this.scene.activatedNpcId: ",this.scene.activatedNpcId, " this.triggerNpcActivated: ",this.triggerNpcActivated);
 
-      console.log("continuing dialogue for trigger npc!")
+      //console.log("continuing dialogue for trigger npc!")
       //logic to start dialogue
       this.dialogueLogicStart();
 
@@ -718,7 +755,7 @@ class wolf extends npc{
     //resets catch so dialogue can end. useful for shop ui.
     this.dialogueCatch = false;
 
-    if(this.npcType === "wolfShop2" || this.npcType === "wolfShop3"){
+    if(this.npcType === "wolfShop2" || this.npcType === "wolfShop3" || this.npcType ==="wolfBreastVoreDream"){
       this.anims.play("backIdle",true);
     }
     
@@ -1970,9 +2007,31 @@ class wolf extends npc{
 
     this.nodeHandler("wolf","Behavior1","storageRoomDoor");
 
+    //if in dream level then set dream flag os player is correctly returned into the dream viewer.
+        if(this.scene.playerLocation === "deaughsDreamRoom" && this.wolfLunaDreamFlaggAdded === undefined){
+
+          //object to hold flag
+          let wolfLunaDream = {
+            flagToFind: "wolfLunaDream",
+            foundFlag: false,
+          };
+          //check to make sure we dont already have flag
+          inventoryKeyEmitter.emit(inventoryKey.checkContainerFlag, wolfLunaDream);
+
+          if(wolfLunaDream.foundFlag !== true){
+            inventoryKeyEmitter.emit(inventoryKey.addContainerFlag,"wolfLunaDream");
+          }
+          
+
+          this.wolfLunaDreamFlaggAdded = true;
+        
+        }
+
     if(this.currentDictNode !== null){
 
       if(this.currentDictNode.nodeName === "node3" && this.inDialogue === false){
+
+
             this.inDialogue = true;
             //set variable approperiately
             this.scene.sceneTextBox.textInterupt = true;
@@ -2063,7 +2122,7 @@ class wolf extends npc{
 
               inventoryKeyEmitter.emit(inventoryKey.checkContainerFlag, lab4);
 
-              if(lab3.foundFlag === false){
+              if(lab3.foundFlag === false && !this.scene.playerLocation === "deaughsDreamRoom"){
                 inventoryKeyEmitter.emit(inventoryKey.addContainerFlag,"labEncounter1Flag3");
               }
 
@@ -2281,6 +2340,20 @@ class wolf extends npc{
         this.canSkipScene = true;
         skipIndicatorEmitter.emit(skipIndicator.activateSkipIndicator,true);
 
+        //use emitter to check nectar ambush skip flag
+        let labEncounter1Flag3 = {
+          flagToFind: "labEncounter1Flag3",
+          foundFlag: false,
+        };
+
+        inventoryKeyEmitter.emit(inventoryKey.checkContainerFlag, labEncounter1Flag3);
+
+        if(labEncounter1Flag3.foundFlag !== true){
+          //set flag for first part of the quest being finished
+          inventoryKeyEmitter.emit(inventoryKey.addContainerFlag,"labEncounter1Flag3");
+        }
+        
+
         this.scene.lunalyst.anims.play("lunalystSkimpySideIdle",true);
       }else if(this.currentDictNode.nodeName === "node2" && this.inDialogue === false){
 
@@ -2371,6 +2444,10 @@ class wolf extends npc{
             }, 3000);
 
             this.anims.play('lunaSitOnLapJorkinIt1', true);
+
+            //temp.setLoopingSound('stomachSFX','3',0.1,800);
+            temp.setLoopingSound('plapSFX','plap1',.3,800);
+
           });
         }        
       }else if(this.currentDictNode.nodeName === "node32" && this.choke === false && this.inDialogue === false){
@@ -2391,6 +2468,7 @@ class wolf extends npc{
               temp.choke = false;
             }, 2000);
 
+            temp.interuptSoundLoop('plapSFX','plap9',.3,1000);
             this.anims.play('lunaSitOnLapJorkinIt2', true);
           });
         }        
@@ -2436,6 +2514,8 @@ class wolf extends npc{
 
         
           this.anims.play('lunaSitOnLapJorkinIt4', true);
+
+          temp.interuptSoundLoop('plapSFX','plap9',.3,500);
         }        
       }else if(this.currentDictNode.nodeName === "node36" && this.choke === false && this.inDialogue === false){
 
@@ -2445,6 +2525,10 @@ class wolf extends npc{
         if(this.choke === false){
 
           this.choke = true;
+
+          this.killSoundLoop();
+          this.scene.initSoundEffect('plapSFX','plap9',0.5);
+                
            this.anims.play('lunaSitOnLapJorkinItFinished1', true).once('animationcomplete', () => {
 
             this.anims.play('lunaSitOnLapJorkinItFinished2', true).once('animationcomplete', () => {
@@ -2474,10 +2558,6 @@ class wolf extends npc{
           this.choke = true;
            this.anims.play('lunaSitOnLapFinishedHugStart', true).once('animationcomplete', () => {
 
-
-            //set flag for first part of the quest being finished
-            inventoryKeyEmitter.emit(inventoryKey.addContainerFlag,"labEncounter1Flag3");
-
             let temp = this;
               setTimeout(function () {
                 //creates a object to hold data for scene transition
@@ -2488,14 +2568,43 @@ class wolf extends npc{
 
                 //grabs the latests data values from the gamehud. also sets hp back to max hp.
                 inventoryKeyEmitter.emit(inventoryKey.getCurrentData,playerDataObject);
-            
-                //then we set the correct location values to the scene transition data.
-                playerDataObject.saveX = 1027;
-                playerDataObject.saveY = 760;
-                playerDataObject.playerSex = temp.scene.playerSex;
-                playerDataObject.playerLocation = "DeaughsRoom";
-                //this.scene.destination = "ClinicRoom";
+                
 
+              //after flag has been removed, if in dream add the dreamflag.
+                let wolfLunaDream = {
+                  flagToFind: "wolfLunaDream",
+                  foundFlag: false,
+                };
+
+                inventoryKeyEmitter.emit(inventoryKey.checkContainerFlag, wolfLunaDream);
+
+                if(this.wolfLunaDreamFlagChecked === undefined ){
+
+                  this.wolfLunaDreamFlagChecked = true;
+
+                  if(wolfLunaDream.foundFlag === true){
+                    // remove flag, and
+                    console.log(" wolfLunaDream FLAG FOUND!")
+                    inventoryKeyEmitter.emit(inventoryKey.removeContainerFlag, wolfLunaDream);
+
+                    playerDataObject.saveX = 1027;
+                    playerDataObject.saveY = 760;
+                    playerDataObject.playerSex = temp.scene.playerSex;
+                    playerDataObject.playerLocation = "deaughsDreamRoom";
+                    temp.scene.destination = "deaughsDreamRoom";
+
+                  }else{
+                    console.log(" wolfLunaDream NOT FOUND!")
+                    //then we set the correct location values to the scene transition data.
+                    playerDataObject.saveX = 1027;
+                    playerDataObject.saveY = 760;
+                    playerDataObject.playerSex = temp.scene.playerSex;
+                    playerDataObject.playerLocation = "DeaughsRoom";
+                    temp.scene.destination = "DeaughsRoom";
+
+                    //this.scene.destination = "ClinicRoom";
+                  }
+                }
                 // then we save the scene transition data.
                 temp.scene.saveGame(playerDataObject);
 
@@ -2520,7 +2629,6 @@ class wolf extends npc{
 
                 //temp.scene.player1.visible = false;
                 //warps player to the next scene
-                temp.scene.destination = "DeaughsRoom";
                 temp.scene.cameras.main.fadeOut(500, 0, 0, 0);
 
                     //time out function which leads to deaugh cutscene here.
@@ -2937,7 +3045,7 @@ class wolf extends npc{
 
          
 
-        if(this.currentDictNode.nodeName === "node3" && this.inDialogue ===false){
+      if(this.currentDictNode.nodeName === "node3" && this.inDialogue ===false){
           if(this.scene.player1.x < this.x){
 
             this.anims.play('sideIdle',true);
@@ -3619,7 +3727,203 @@ class wolf extends npc{
       
           },this);
 
-      }else if(this.currentDictNode.nodeName === "vore4" && this.choke === false && this.inDialogue === false){
+      }else if(this.currentDictNode.nodeName === "nodeReward4" || this.currentDictNode.nodeName === "nodeSure2"){
+        //subtract amount from players currency
+        if(this.showShellOnce1 !== true){
+          this.showShellOnce1 = true;
+          let currencyObject = {
+            changeType:'+',
+            changeAmount:300,
+          };
+
+          inventoryKeyEmitter.emit(inventoryKey.changeCurrency,currencyObject);
+        }
+
+      }else if(this.currentDictNode.nodeName === "wolfHasSample1" && this.choke === false && this.inDialogue === false){
+
+        console.log("starting look at item")
+        if(this.choke === false){
+          this.choke = true;
+
+          if(this.spawnMatangoStarOnce !== true){
+            
+            this.spawnMatangoStarOnce = true;
+
+            this.inDialogue = true;
+            this.scene.sceneTextBox.textInterupt = true;
+
+           this.anims.play('wolfGiveItem1', true).once('animationcomplete', () => {
+
+              this.inDialogue = false;
+              this.scene.sceneTextBox.textInterupt = false;
+              this.choke = false;
+
+              this.anims.play('wolfGiveItemIdle', true);
+
+              if(this.scene.player1.x < this.x){
+                this.matangoStar = this.scene.initFakeItem(this.x - 20, this.y-20,31);
+              }else{
+                this.matangoStar = this.scene.initFakeItem(this.x + 20, this.y-20,31);
+              }
+          
+          });
+        }  
+      }  
+
+      }else if(this.currentDictNode.nodeName === "wolfHasSample3"){
+       
+        this.anims.play('shookItemHold', true);
+        
+      }else if(this.currentDictNode.nodeName === "wolfHasSample6"){
+
+       if(this.spawnMatangoStarOnce === true){
+          this.spawnMatangoStarOnce = false;
+           this.matangoStar.activateFakeDropWithSpeed(10);
+       }
+
+        this.anims.play('sideIdle', true);
+
+        //set the trigger flag to be added at the end of the dialogue.
+        this.scene.sceneTextBox.storeFlag(wolfDialogue1);
+        
+      }else{
+        this.wolfBreastVoreLogic();
+      }
+      }
+      
+    }else{
+
+      this.nodeHandler("wolf","Behavior1","wolfComeBackLater");
+    }
+
+       
+    
+  }
+
+  wolfBreastVoreDream(){
+
+    this.nodeHandler("wolf","Behavior1","wolfBreastVoreDream");
+
+      if(this.currentDictNode !== null){
+        //state machine for dialogue 
+
+        //orient the player so it looks like they are facing wolf.
+    
+      if(this.scene.player1.x < this.x){
+        this.scene.player1.x = this.x-35;
+        this.scene.player1.mainHitbox.x = this.x-35;
+      }else{
+        this.scene.player1.x = this.x+35;
+        this.scene.player1.mainHitbox.x = this.x+35;
+      }
+
+      
+
+        if(this.scene.player1.x < this.x){
+
+          this.playerIsOnLeft = true;
+          this.scene.player1.flipXcontainer(false);
+          this.anims.play('sideIdle',true);
+          this.flipX = true;
+        }else{
+          this.playerIsOnRight = true;
+          this.scene.player1.flipXcontainer(true);
+          this.anims.play('sideIdle',true);
+          this.flipX = false;
+        }
+
+        if(this.currentDictNode.nodeName === "node2" && this.inDialogue === false){
+
+          this.inDialogue = true;
+          //set variable approperiately
+          this.scene.sceneTextBox.textInterupt = true;
+
+          //create dialogue buttons for player choice
+          this.scene.npcChoice1 = new makeText(this.scene,this.scene.sceneTextBox.x-280,this.scene.sceneTextBox.y-280,'charBubble',"you already paid me.",true);
+          this.scene.npcChoice1.textWob();
+          this.scene.npcChoice1.setScrollFactor(0);
+          this.scene.npcChoice1.addHitbox();
+          this.scene.npcChoice1.setScale(.8);
+
+          //set up dialogue option functionality so they work like buttons
+          this.scene.npcChoice1.on('pointerover',function(pointer){
+            this.scene.initSoundEffect('buttonSFX','1',0.05);
+            this.scene.npcChoice1.setTextTint(0xff7a7a);
+          },this);
+
+          this.scene.npcChoice1.on('pointerout',function(pointer){
+              this.scene.npcChoice1.clearTextTint();
+          },this);
+
+          this.scene.npcChoice1.on('pointerdown', function (pointer) {
+            
+            this.inDialogue = false;
+
+            this.scene.initSoundEffect('buttonSFX','2',0.05);
+
+            //set variable approperiately
+            this.scene.sceneTextBox.textInterupt = false;
+
+            //progress to node branch with state name node5
+            this.progressNode("node3");
+
+            //display currency
+            //inventoryKeyEmitter.emit(inventoryKey.displayCurrency);
+
+            //destroy itself and other deciosions
+            this.scene.npcChoice1.destroy();
+            this.scene.npcChoice2.destroy();
+          
+          },this);
+
+          //create dialogue buttons for player choice
+          this.scene.npcChoice2 = new makeText(this.scene,this.scene.sceneTextBox.x-280,this.scene.sceneTextBox.y-240,'charBubble',"How about I get a feel?",true);
+          this.scene.npcChoice2.textWob();
+          this.scene.npcChoice2.setScrollFactor(0);
+          this.scene.npcChoice2.addHitbox();
+          this.scene.npcChoice2.setScale(.8);
+
+          //set up dialogue option functionality so they work like buttons
+          this.scene.npcChoice2.on('pointerover',function(pointer){
+            this.scene.initSoundEffect('buttonSFX','1',0.05);
+            this.scene.npcChoice2.setTextTint(0xff7a7a);
+          },this);
+
+          this.scene.npcChoice2.on('pointerout',function(pointer){
+              this.scene.npcChoice2.clearTextTint();
+          },this);
+
+          this.scene.npcChoice2.on('pointerdown', function (pointer) {
+            
+            this.inDialogue = false;
+            this.scene.initSoundEffect('buttonSFX','2',0.05);
+
+            //set variable approperiately
+            this.scene.sceneTextBox.textInterupt = false;
+
+            //progress to node branch with state name node10 special function which ignores lock out of text
+            this.progressNode("vore1",true);
+
+            //sets the dialogue catch so the textbox stays open during the shop ui interactions.
+            this.dialogueCatch = true;
+
+            //destroy itself and other deciosions
+            this.scene.npcChoice1.destroy();
+            this.scene.npcChoice2.destroy();
+      
+          },this);
+
+      }else{
+
+        this.wolfBreastVoreLogic();
+
+      }
+      }
+  }
+
+  wolfBreastVoreLogic(){
+
+    if(this.currentDictNode.nodeName === "vore4" && this.choke === false && this.inDialogue === false){
         
         //for gameover testing purposes
         /*this.startGameoverActivated  = true;
@@ -3845,75 +4149,7 @@ class wolf extends npc{
         this.scene.sceneTextBox.textInterupt = true;
         this.scene.sceneTextBox.textCoolDown = true;
 
-      }else if(this.currentDictNode.nodeName === "nodeReward4" || this.currentDictNode.nodeName === "nodeSure2"){
-        //subtract amount from players currency
-        if(this.showShellOnce1 !== true){
-          this.showShellOnce1 = true;
-          let currencyObject = {
-            changeType:'+',
-            changeAmount:300,
-          };
-
-          inventoryKeyEmitter.emit(inventoryKey.changeCurrency,currencyObject);
-        }
-
-      }else if(this.currentDictNode.nodeName === "wolfHasSample1" && this.choke === false && this.inDialogue === false){
-
-        console.log("starting look at item")
-        if(this.choke === false){
-          this.choke = true;
-
-          if(this.spawnMatangoStarOnce !== true){
-            
-            this.spawnMatangoStarOnce = true;
-
-            this.inDialogue = true;
-            this.scene.sceneTextBox.textInterupt = true;
-
-           this.anims.play('wolfGiveItem1', true).once('animationcomplete', () => {
-
-              this.inDialogue = false;
-              this.scene.sceneTextBox.textInterupt = false;
-              this.choke = false;
-
-              this.anims.play('wolfGiveItemIdle', true);
-
-              if(this.scene.player1.x < this.x){
-                this.matangoStar = this.scene.initFakeItem(this.x - 20, this.y-20,31);
-              }else{
-                this.matangoStar = this.scene.initFakeItem(this.x + 20, this.y-20,31);
-              }
-          
-          });
-        }  
-      }  
-
-      }else if(this.currentDictNode.nodeName === "wolfHasSample3"){
-       
-        this.anims.play('shookItemHold', true);
-        
-      }else if(this.currentDictNode.nodeName === "wolfHasSample6"){
-
-       if(this.spawnMatangoStarOnce === true){
-          this.spawnMatangoStarOnce = false;
-           this.matangoStar.activateFakeDropWithSpeed(10);
-       }
-
-        this.anims.play('sideIdle', true);
-
-        //set the trigger flag to be added at the end of the dialogue.
-        this.scene.sceneTextBox.storeFlag(wolfDialogue1);
-        
       }
-      }
-      
-    } else{
-
-      this.nodeHandler("wolf","Behavior1","wolfComeBackLater");
-    }
-
-       
-    
   }
 
   wolfShop3(){

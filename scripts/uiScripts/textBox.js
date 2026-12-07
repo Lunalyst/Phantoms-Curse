@@ -260,8 +260,8 @@ class textBox extends Phaser.GameObjects.Container{
           //attempt to add flag to player data if its set. 
           this.addFlag();
 
-          //when we close text box alway make sure that inventory button is showing.
-          
+          // chenge the player1 variable to let the game know that we are no longer
+          this.scene.player1.lockedInIdialogue = false;
           //check to see if npc flag needs incrementing.
           this.incNPCState();
 

@@ -1139,7 +1139,7 @@ class vivian extends npc{
             this.buyBack.push(
               {
                 itemID: 21,
-                itemName: 'LANTURN',
+                itemName: 'LANTERN',
                 itemDescription: 'PROVIDES LIGHT IF FUEL IS EQUIPT. TAKES UP RING SLOT.',
                 itemStackable: 0,
                 itemAmount: 1,
@@ -1163,7 +1163,7 @@ class vivian extends npc{
             this.buyBack.push(
               {
                 itemID: 28,
-                itemName: 'JARED CURSE INK',
+                itemName: 'JARRED CURSE INK',
                 itemDescription: 'LIQUID CURSE ENERGY. CAUSES CURSE BUILD UP.',
                 itemStackable: 1,
                 itemAmount: 1,
@@ -2150,7 +2150,7 @@ class vivian extends npc{
             this.buyBack.push(
               {
                 itemID: 21,
-                itemName: 'LANTURN',
+                itemName: 'LANTERN',
                 itemDescription: 'PROVIDES LIGHT IF FUEL IS EQUIPT. TAKES UP RING SLOT.',
                 itemStackable: 0,
                 itemAmount: 1,

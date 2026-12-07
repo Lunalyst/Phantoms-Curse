@@ -6697,7 +6697,7 @@ const npcDialogue = {
                         "children":["node15"]
                     },
                     "node15":{
-                        "dialogue": "It\'s times to give you my gift.",
+                        "dialogue": "It is time to give you my gift.",
                         "profile":"wolfHappy2",
                         "textvoice":"lightVoice",
                         "children":["node16"]

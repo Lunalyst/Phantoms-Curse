@@ -7,21 +7,24 @@ class G11CheckGameObjects extends G10CheckNPCS {
   checkWarp(location) {
     //console.log("checking warp");
     //applies a function to each portal object in the scene
-    this.portals.children.each(function (tempPortal){
-    //if player overlaps with portal then it its safe to warp and it sets the active id to that portals id.
-    //fuck overlap function. check if the player is within the bounds fo the sprite and control prompts according to that. problem solved.
-    if ((this.player1.x > tempPortal.x - 30 && this.player1.x < tempPortal.x + 30) && (this.player1.y > tempPortal.y - 50 && this.player1.y < tempPortal.y + 50) && this.grabbed === false) {
-        //console.log("within warp point");
-        tempPortal.safeToLoad = true;
-        this.activatedPortalId = tempPortal.warpPortalId;
-        //console.log("scene.activatedPortalId: "+scene.activatedPortalId+" tempPortal.warpPortalId: "+tempPortal.warpPortalId+" scene.safeToLoad: "+scene.safeToLoad+" scene.safeToSave: "+scene.safeToSave);
-    } else {
-        //console.log("outside save point");
-        tempPortal.safeToLoad = false;
-    }
 
-    tempPortal.warpTo(this, this.keyW, this.activatedPortalId);
-    }, this);
+    if(this.player1.lockedInIdialogue === false){
+      this.portals.children.each(function (tempPortal){
+      //if player overlaps with portal then it its safe to warp and it sets the active id to that portals id.
+      //fuck overlap function. check if the player is within the bounds fo the sprite and control prompts according to that. problem solved.
+      if ((this.player1.x > tempPortal.x - 30 && this.player1.x < tempPortal.x + 30) && (this.player1.y > tempPortal.y - 50 && this.player1.y < tempPortal.y + 50) && this.grabbed === false) {
+          //console.log("within warp point");
+          tempPortal.safeToLoad = true;
+          this.activatedPortalId = tempPortal.warpPortalId;
+          //console.log("scene.activatedPortalId: "+scene.activatedPortalId+" tempPortal.warpPortalId: "+tempPortal.warpPortalId+" scene.safeToLoad: "+scene.safeToLoad+" scene.safeToSave: "+scene.safeToSave);
+      } else {
+          //console.log("outside save point");
+          tempPortal.safeToLoad = false;
+      }
+
+      tempPortal.warpTo(this, this.keyW, this.activatedPortalId);
+      }, this);
+    }
   }
 
   //test to se if the player is safe to save there game. also has been used as a generic interaction with object functino for boss respawner and a few other entities.

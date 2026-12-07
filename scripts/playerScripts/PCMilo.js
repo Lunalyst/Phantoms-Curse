@@ -161,6 +161,8 @@ class PCMilo extends Phaser.GameObjects.Container {
     this.armed = true;
 
     this.attackType = "light";
+
+    this.lockedInIdialogue = false;
       
     }
 

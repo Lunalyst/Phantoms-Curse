@@ -23,7 +23,10 @@ class G10CheckNPCS extends G9CheckEnemys {
         tempNpc.safeToSpeak = false;
       }
       //console.log("activating npc!")
-      tempNpc.activateNpc();
+      if(this.player1.lockedInIdialogue === false || scene.activatedNpcId === tempNpc.npcId){
+        tempNpc.activateNpc();
+      }
+      
 
       //console.log("this.moveFunctionActive: ",this.moveFunctionActive);
       if(tempNpc.moveFunctionActive === true){
@@ -45,7 +48,9 @@ class G10CheckNPCS extends G9CheckEnemys {
         //console.log("outside save point");
         tempNpc.safeToSpeak = false;
       }
-      tempNpc.activateNpc();
+      if(this.player2.lockedInIdialogue === false || scene.activatedNpcId === tempNpc.npcId){
+        tempNpc.activateNpc();
+      }
 
       //console.log("this.moveFunctionActive: ",this.moveFunctionActive);
       if(tempNpc.moveFunctionActive === true){
@@ -64,43 +69,46 @@ class G10CheckNPCS extends G9CheckEnemys {
     scene.npcTriggers.children.each(function (tempNpc) {
         //if the player is within x range., the trigger wasnt already finished, and that the player isnt grabbed?
       
-        //default range of trigger npc
-      if(tempNpc.npcTriggerRange === false){
-        //alter here for the trigger of the trigger npc dialogue.
-        //console.log("catching player in trigger npc");
-        //console.log("scene.grabbed:", scene.grabbed, " tempNpc.triggerNpcFinished: ",tempNpc.triggerNpcFinished);
-        if (((this.objectsInRangeX(tempNpc,scene.player1,20) && this.objectsInRangeY(tempNpc,scene.player1,300)) || tempNpc.ignoreTriggerRange === true) && scene.grabbed === false && tempNpc.triggerNpcFinished === false) {
-          
-          //console.log("activating overlap npc in G10CHECKNPCS");
-          //set id to this object.
-          this.activatedNpcId = tempNpc.npcId;
+      if(this.player1.lockedInIdialogue === false || scene.activatedNpcId === tempNpc.npcId){
 
-          if(tempNpc.customTrigger === true){
-            tempNpc.customTriggerFunction();
-          }else{
-            tempNpc.overlapActivateNpc();
-          }
-          
-          
-        } 
-      //if special range is set, then use that range instead.
-      }else{
-          //console.log('this.objectsInRangeX(scene.player1,tempNpc,tempNpc.npcTriggerRangeX): ',this.objectsInRangeX(scene.player1,tempNpc,tempNpc.npcTriggerRangeX)," this.objectsInRangeY(tempNpc,scene.player1,tempNpc.npcTriggerRangeY): ",this.objectsInRangeY(tempNpc,scene.player1,tempNpc.npcTriggerRangeY), " tempNpc.triggerNpcFinished: ",tempNpc.triggerNpcFinished)
-        if (((this.objectsInRangeX(scene.player1,tempNpc,tempNpc.npcTriggerRangeX) && this.objectsInRangeY(tempNpc,scene.player1,tempNpc.npcTriggerRangeY)) || tempNpc.ignoreTriggerRange === true) && tempNpc.triggerNpcFinished === false) {
-          
-          //console.log("in range");
-          //set id to this object.
-          this.activatedNpcId = tempNpc.npcId;
-          
-          if(tempNpc.customTrigger === true){
-            tempNpc.customTriggerFunction();
-          }else{
-            //console.log("default overlapnpc function")
-            tempNpc.overlapActivateNpc();
-          }
+          //default range of trigger npc
+        if(tempNpc.npcTriggerRange === false){
+          //alter here for the trigger of the trigger npc dialogue.
+          //console.log("catching player in trigger npc");
+          //console.log("scene.grabbed:", scene.grabbed, " tempNpc.triggerNpcFinished: ",tempNpc.triggerNpcFinished);
+          if (((this.objectsInRangeX(tempNpc,scene.player1,20) && this.objectsInRangeY(tempNpc,scene.player1,300)) || tempNpc.ignoreTriggerRange === true) && scene.grabbed === false && tempNpc.triggerNpcFinished === false) {
+            
+            //console.log("activating overlap npc in G10CHECKNPCS");
+            //set id to this object.
+            this.activatedNpcId = tempNpc.npcId;
 
-          
-        } 
+            if(tempNpc.customTrigger === true){
+              tempNpc.customTriggerFunction();
+            }else{
+              tempNpc.overlapActivateNpc();
+            }
+            
+            
+          } 
+        //if special range is set, then use that range instead.
+        }else{
+            //console.log('this.objectsInRangeX(scene.player1,tempNpc,tempNpc.npcTriggerRangeX): ',this.objectsInRangeX(scene.player1,tempNpc,tempNpc.npcTriggerRangeX)," this.objectsInRangeY(tempNpc,scene.player1,tempNpc.npcTriggerRangeY): ",this.objectsInRangeY(tempNpc,scene.player1,tempNpc.npcTriggerRangeY), " tempNpc.triggerNpcFinished: ",tempNpc.triggerNpcFinished)
+          if (((this.objectsInRangeX(scene.player1,tempNpc,tempNpc.npcTriggerRangeX) && this.objectsInRangeY(tempNpc,scene.player1,tempNpc.npcTriggerRangeY)) || tempNpc.ignoreTriggerRange === true) && tempNpc.triggerNpcFinished === false) {
+            
+            //console.log("in range");
+            //set id to this object.
+            this.activatedNpcId = tempNpc.npcId;
+            
+            if(tempNpc.customTrigger === true){
+              tempNpc.customTriggerFunction();
+            }else{
+              //console.log("default overlapnpc function")
+              tempNpc.overlapActivateNpc();
+            }
+
+            
+          } 
+        }
       }
 
       //console.log("this.moveFunctionActive: ",this.moveFunctionActive);
@@ -117,6 +125,7 @@ class G10CheckNPCS extends G9CheckEnemys {
     scene.npcTriggers.children.each(function (tempNpc) {
         //if the player is within x range., the trigger wasnt already finished, and that the player isnt grabbed?
       
+      if(this.player2.lockedInIdialogue === false || scene.activatedNpcId === tempNpc.npcId){
         //default range of trigger npc
        //console.log("tempNpc.npcTriggerRange; ",tempNpc.npcTriggerRange);
       if(tempNpc.npcTriggerRange === false){
@@ -157,6 +166,7 @@ class G10CheckNPCS extends G9CheckEnemys {
           
         } 
       }
+    }
       
 
     }, scene);

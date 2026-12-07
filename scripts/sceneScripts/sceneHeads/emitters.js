@@ -288,7 +288,7 @@ const oneTimeItemArray = {
     
     obtained_lantern:{
         itemID: 21,
-        itemName: 'LANTURN',
+        itemName: 'LANTERN',
         itemDescription: 'PROVIDES LIGHT IF FUEL IS EQUIPT. TAKES UP RING SLOT.',
         itemStackable: 0,
         itemAmount: 1,
@@ -690,7 +690,7 @@ const bestiaryTextList = {
       },
       wolf_vore_1:{
         title: "THICK WOLF",
-        summary: "The kind healer of lockwood has her limits. if someone tests those limits, then they might find themselves, a perminant addition to her figure. ",
+        summary: "The kind healer of lockwood has her limits. if someone tests those limits, then they might find themselves, a permanent addition to her figure. ",
       },
 
       wolf_unbirth_tf:{

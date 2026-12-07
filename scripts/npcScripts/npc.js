@@ -87,6 +87,8 @@ class npc extends Phaser.Physics.Arcade.Sprite{
     this.scene.player1.x = this.scene.player1.mainHitbox.x;
     this.scene.player1.y = this.scene.player1.mainHitbox.y;
 
+    this.scene.player1.lockedInIdialogue = true;
+
   }
 
   //npc flag logic function. meant to be overwriten by the npc building of this class.

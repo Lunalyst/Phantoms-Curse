@@ -6150,7 +6150,7 @@ class wolf extends npc{
       this.buyBack.push(
       {
         itemID: 28,
-        itemName: 'JARED CURSE INK',
+        itemName: 'JARRED CURSE INK',
         itemDescription: 'LIQUID CURSE ENERGY. CAUSES CURSE BUILD UP.',
         itemStackable: 1,
         itemAmount: 1,
@@ -6191,7 +6191,7 @@ class wolf extends npc{
       this.buyBack.push(
       {
         itemID: 28,
-        itemName: 'JARED CURSE INK',
+        itemName: 'JARRED CURSE INK',
         itemDescription: 'LIQUID CURSE ENERGY. CAUSES CURSE BUILD UP.',
         itemStackable: 1,
         itemAmount: 1,

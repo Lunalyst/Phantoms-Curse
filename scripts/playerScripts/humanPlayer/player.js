@@ -223,6 +223,8 @@ class player extends playerWeaponFunctions{
 
     this.fallThroughLayer0 = false;
 
+    this.lockedInIdialogue = false;
+
     //set up object of functions for item logic 
     this.setupPlayerAnimations(sex);
     

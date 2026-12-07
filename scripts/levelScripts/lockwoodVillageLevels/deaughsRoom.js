@@ -60,6 +60,10 @@ class DeaughsRoom extends defaultScene {
             "audio/used-audio/button-sounds/button-sounds.mp3"
         ]);
 
+        this.load.audioSprite('healSFX','audio/used-audio/button-sounds/button-sounds.json',[
+        "audio/used-audio/button-sounds/button-sounds.mp3"
+      ]);
+
 
     }
 
@@ -166,14 +170,14 @@ class DeaughsRoom extends defaultScene {
       inventoryKeyEmitter.emit(inventoryKey.checkContainerFlag, readBook);
 
       //make cutscene of wolf doing stuff to the sample
-      if(this.player1.x === 483){
+      if(this.player1.x === 494){
 
         this.player1.visible = false;
 
         //used to prevent the player from moving while in the scene load in before the trigger npc activates.
         this.grabbed = true;
 
-        this.initWolf(387, 728+16, "wolfSecretCutscene");
+        this.initWolf(471.5, 728+15.5, "wolfSecretCutscene");
 
       }else if(this.player1.x === 387){
 

@@ -186,6 +186,8 @@ class gameOver extends gameoverManager {
                 ""//text sent to the text box.
                 );
             //sets up map of enemy preloads
+            this.tryAgainSpriteInActive = "tryAgianInActive";
+            this.tryAgainSpriteActive = "tryAgianActive";
             this.preloadMapOfEnemys();
 
             if(this.enemyThatDefeatedPlayer === null || this.enemyThatDefeatedPlayer === undefined || this.enemyThatDefeatedPlayer === 'generic'){

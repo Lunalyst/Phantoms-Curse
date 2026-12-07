@@ -19,6 +19,11 @@
             "end": 3.5,
             "loop": false
         },
+        "plap3.5":{
+            "start": 2.4,
+            "end": 3.1,
+            "loop": false
+        },
         "plap4":{
             "start": 4,
             "end": 5,

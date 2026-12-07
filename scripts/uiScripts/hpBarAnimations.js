@@ -37,6 +37,8 @@ class hpBarAnimations extends Phaser.GameObjects.Container{
         this.face.anims.create({key: '0istaraEgg',frames: this.face.anims.generateFrameNames('hpBarFaceMale', { start: 75, end: 75 }),frameRate: 8,repeat: -1});              
         this.face.anims.create({key: '0matangoPudge',frames: this.face.anims.generateFrameNames('hpBarFaceMale', { start: 76, end: 76 }),frameRate: 8,repeat: -1});              
         
+        this.face.anims.create({key: '0wolfBazongas',frames: this.face.anims.generateFrameNames('hpBarFaceMale', { start: 77, end: 77 }),frameRate: 8,repeat: -1});              
+        
         //female animations.
         this.face.anims.create({key: '1playerGreen',frames: this.face.anims.generateFrameNames('hpBarFaceFemale', { start: 0, end: 0 }),frameRate: 1,repeat: -1});
         this.face.anims.create({key: '1playerYellow',frames: this.face.anims.generateFrameNames('hpBarFaceFemale', { start: 1, end: 1 }),frameRate: 1,repeat: -1});
@@ -69,6 +71,8 @@ class hpBarAnimations extends Phaser.GameObjects.Container{
         
         this.face.anims.create({key: '1istaraEgg',frames: this.face.anims.generateFrameNames('hpBarFaceFemale', { start: 75, end: 75 }),frameRate: 8,repeat: -1});              
         this.face.anims.create({key: '1matangoPudge',frames: this.face.anims.generateFrameNames('hpBarFaceFemale', { start: 76, end: 76 }),frameRate: 8,repeat: -1});              
+        
+        this.face.anims.create({key: '1wolfBazongas',frames: this.face.anims.generateFrameNames('hpBarFaceFemale', { start: 77, end: 77 }),frameRate: 8,repeat: -1});              
         
        
     }

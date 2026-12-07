@@ -254,8 +254,6 @@ class gameoverManager extends A3SoundEffects {
         this.anims.create({key: 'drawingBoardActive',frames: this.anims.generateFrameNames('tryAgianSign', { start: 6, end: 6 }),frameRate: 1,repeat: -1});
         this.anims.create({key: 'drawingBoardDisguise',frames: this.anims.generateFrameNames('tryAgianSign', { start: 4, end: 4 }),frameRate: 1,repeat: -1});
         
-
-
         this.anims.create({key: 'gameoverTitleAnimationCursed',frames: this.anims.generateFrameNames('gameOverSignCursed', { start: 0, end: 5 }),frameRate: 5,repeat: 0});
         this.anims.create({key: 'gameoverTitleAnimationLoopCursed',frames: this.anims.generateFrameNames('gameOverSignCursed', { start: 2, end: 8 }),frameRate: 7,repeat: -1});
         this.anims.create({key: 'gameoverTitleAnimationEaten',frames: this.anims.generateFrameNames('gameOverSignEaten', { start: 0, end: 5 }),frameRate: 5,repeat: 0});
@@ -1215,9 +1213,6 @@ class gameoverManager extends A3SoundEffects {
                 tempSceneRef.fakeTryAgian.setScale(1/3);
                 tempSceneRef.fakeTryAgian.setDepth(7);
 
-                tempSceneRef.anims.create({key: 'tryAgianInActive',frames: tempSceneRef.anims.generateFrameNames('tryAgianSign', { start: 0, end: 0 }),frameRate: 1,repeat: -1});
-                tempSceneRef.anims.create({key: 'tryAgianActive',frames: tempSceneRef.anims.generateFrameNames('tryAgianSign', { start: 1, end: 1 }),frameRate: 1,repeat: -1});
-        
                 //pointer events when button is pressed to activate set pressed to true in the key object
                 tempSceneRef.fakeTryAgian.on('pointerdown', function (pointer) {
                     tempSceneRef.mobileW.IsPressed = true;

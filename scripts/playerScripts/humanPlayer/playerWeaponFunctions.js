@@ -467,6 +467,9 @@ class playerWeaponFunctions extends playerItemMaps{
               case (38):
                 this.genericHealAndCurse(playerHealthObject,2,3,1)
               break;
+              case (39):
+                this.genericHealAndCurse(playerHealthObject,10,5,3)
+              break;
               default:
               this.consumeFailAnimation();
             }

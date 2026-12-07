@@ -275,6 +275,9 @@ class playerItemMaps extends playerAnimationFunctions{
       38: function Funct0() {
         tempPlayer.consumeType = 38;
       },
+      39: function Funct0() {
+        tempPlayer.consumeType = 39;
+      },
       
       
     }

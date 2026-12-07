@@ -383,10 +383,14 @@ class wolf extends npc{
 
         this.ignoreTriggerRange = true;
 
+        this.setLoopingSound('plapSFX','plap1',.6,800);
+
         if(this.scene.playerSex === 0 ){
           this.anims.play('wolfRidingPlayer1');
         }else{
           this.anims.play('wolfLesbians1');
+          this.interuptSoundLoop('plapSFX','plap2',.6,900);
+          this.setLoopingSoundChannel2('jumpySFX','4',0.1,900);
         }
         
         this.flipX = true;
@@ -398,6 +402,8 @@ class wolf extends npc{
         this.scene.cameras.main.zoom = 2;
         this.scene.cameras.main.followOffset.set(0,70);
        }else if (this.npcType === 'unbirthTFScene'){
+
+        this.setLoopingSound('plapSFX','plap2',.6,900);
 
         this.ignoreTriggerRange = true;
         this.anims.play('wolfFaceSittingPlayer');
@@ -412,6 +418,9 @@ class wolf extends npc{
        }else if(this.npcType ==="wolfBreastVoreDream"){
         this.advancedIdleAnimation = false;
         this.anims.play("backIdle",true);
+       }else if(this.npcType === "WolfdreamSmexAndTF"){
+        this.advancedIdleAnimation = false;
+        this.anims.play("idle",true);
        }
 
   }
@@ -474,6 +483,8 @@ class wolf extends npc{
       this.halloween();
     }else if(this.npcType === 'wolfBreastVoreDream'){
       this.wolfBreastVoreDream();
+    }else if(this.npcType === "WolfdreamSmexAndTF"){
+      this.WolfdreamSmexAndTF();
     }else{
       
       this.default();
@@ -488,8 +499,9 @@ class wolf extends npc{
         console.log("trying to skip wolf scene?");
           if(this.scene.checkSkipIndicatorIsDown()){
 
-            //console.log("trying to skip wolf scene?");
-            if(this.npcType === "wolfShop2"){
+            console.log("trying to skip wolf scene?");
+            if(this.npcType === "wolfShop2" || this.npcType === "wolfBreastVoreDream"){
+
               this.startGameoverActivated  = true;
               this.dialogueCatch = true;
 
@@ -2658,11 +2670,13 @@ class wolf extends npc{
         }else{
           this.scene.player1.x = 461+30;
           this.scene.player1.mainHitbox.x = 461+30;
-        }
+        }      
 
-      
-
-        if(this.scene.player1.x < this.x){
+        console.log("this.currentDictNode:", this.currentDictNode);
+        console.log("this.inDialogue", this.inDialogue);
+        console.log(" this.activatedTradeUI: ", this.activatedTradeUI);
+        if(this.currentDictNode.nodeName === "node1"){
+          if(this.scene.player1.x < this.x){
 
           this.playerIsOnLeft = true;
           this.scene.player1.flipXcontainer(false);
@@ -2674,13 +2688,7 @@ class wolf extends npc{
           this.anims.play('sideIdle',true);
           this.flipX = false;
         }
-      
-
-        console.log("this.currentDictNode:", this.currentDictNode);
-        console.log("this.inDialogue", this.inDialogue);
-        console.log(" this.activatedTradeUI: ", this.activatedTradeUI);
-
-        if(this.currentDictNode.nodeName === "node4" && this.inDialogue ===false){
+        }if(this.currentDictNode.nodeName === "node4" && this.inDialogue ===false){
 
           this.inDialogue = true;
           //set variable approperiately
@@ -2868,89 +2876,17 @@ class wolf extends npc{
 
             this.activatedTradeUI = true;
             
-            let object = {
-              NPCRef: this,
-            };
-    
-            this.buyBack = [];
-    
-            this.buyBack.push(
-              {
-                itemID: 28,
-                itemName: 'JARED CURSE INK',
-                itemDescription: 'LIQUID CURSE ENERGY. CAUSES CURSE BUILD UP.',
-                itemStackable: 1,
-                itemAmount: 1,
-                itemType: "consumable",
-                sellValue: 10
-              },
-              {
-                itemID: 29,
-                itemName: 'FRUIT JUICE',
-                itemDescription: 'FRUITY DRINK THAT RESTORES MODERATE AMOUNT OF HP.',
-                itemStackable: 1,
-                itemAmount: 1,
-                itemType: "consumable",
-                sellValue: 20
-              },
-              {
-                itemID: 30,
-                itemName: 'CRACKED COCONUT',
-                itemDescription: 'READY TO CONSUME AND RESTORES MINOR AMOUNT OF HP.',
-                itemStackable: 1,
-                itemAmount: 1,
-                itemType: "consumable",
-                sellValue: 5
-              }
-            );
+            this.setUpBuyInventory();
 
-            if(new Date().getMonth() === 9){
-
-              this.buyBack.push(
-              {
-                 itemID: 34,
-                  itemName: 'RED CANDY',
-                  itemDescription: 'A SPOOKY TREAT WHICH RESTORES A GREAT AMOUNT OF HP.',
-                  itemStackable: 1,
-                  itemAmount: 3,
-                  itemType: "consumable",
-                  sellValue: 20
-              },
-              {
-                itemID: 35,
-                  itemName: 'PURPLE CANDY',
-                  itemDescription: 'A LUSTFUL TREAT WHICH FILLS THE CURSE BAR GREATLY.',
-                  itemStackable: 1,
-                  itemAmount: 3,
-                  itemType: "consumable",
-                  sellValue: 20
-              },
-              );
-            }
-    
-    
-            //make a special object to pass to the listener
-            let buyArray = {
-              array: this.buyBack,
-              sellMultiplier: 1.8
-            };
-    
-            //send that object to the emiter so it can be set in the gamehud
-            inventoryKeyEmitter.emit(inventoryKey.setUpBuyArray, buyArray);
-    
-            //call emitter to tell if the onetime item is present in the inventory.
-            inventoryKeyEmitter.emit(inventoryKey.checkContainerFlag, object);
-    
-    
-            inventoryKeyEmitter.emit(inventoryKey.activateShop,this.scene,object);
-    
             this.scene.sceneTextBox.textInterupt = true;
       }else if(this.currentDictNode.nodeName === "nodeHealFull3" || this.currentDictNode.nodeName === "nodeHeal3" || this.currentDictNode.nodeName === "nodeFirstHeal3" && this.animationPlayed === false){
 
         this.scene.player1.visible = false;
 
-         if(this.animationPlayed === false){
-
+          console.log("activating kiss?", " this.animationPlayed: ",this.animationPlayed);
+          
+          
+        if(this.animationPlayed  === false){
           this.animationPlayed = true;
 
           this.advancedIdleAnimation = false;
@@ -2964,6 +2900,8 @@ class wolf extends npc{
           this.anims.play('healingKiss1').once('animationcomplete', () => {
 
             this.restoreHp();
+
+            this.scene.initSoundEffect('healSFX','kiss',0.1);
 
             this.anims.play('healingKiss2').once('animationcomplete', () => {
 
@@ -2989,7 +2927,8 @@ class wolf extends npc{
 
             });
           });
-         }
+        }
+         
       }
   
     }
@@ -3376,87 +3315,12 @@ class wolf extends npc{
 
             this.activatedTradeUI = true;
             
-            let object = {
-              NPCRef: this,
-            };
-    
-            this.buyBack = [];
-    
-            this.buyBack.push(
-              {
-                itemID: 28,
-                itemName: 'JARED CURSE INK',
-                itemDescription: 'LIQUID CURSE ENERGY. CAUSES CURSE BUILD UP.',
-                itemStackable: 1,
-                itemAmount: 1,
-                itemType: "consumable",
-                sellValue: 10
-              },
-              {
-                itemID: 29,
-                itemName: 'FRUIT JUICE',
-                itemDescription: 'FRUITY DRINK THAT RESTORES MODERATE AMOUNT OF HP.',
-                itemStackable: 1,
-                itemAmount: 1,
-                itemType: "consumable",
-                sellValue: 20
-              },
-              {
-                itemID: 30,
-                itemName: 'CRACKED COCONUT.',
-                itemDescription: 'READY TO CONSUME AND RESTORES MINOR AMOUNT OF HP.',
-                itemStackable: 1,
-                itemAmount: 1,
-                itemType: "consumable",
-                sellValue: 5
-              }
-            );
-
-            if(new Date().getMonth() === 9){
-
-              this.buyBack.push(
-              {
-                 itemID: 34,
-                  itemName: 'RED CANDY',
-                  itemDescription: 'A SPOOKY TREAT WHICH RESTORES A GREAT AMOUNT OF HP.',
-                  itemStackable: 1,
-                  itemAmount: 3,
-                  itemType: "consumable",
-                  sellValue: 20
-              },
-              {
-                itemID: 35,
-                  itemName: 'PURPLE CANDY',
-                  itemDescription: 'A LUSTFUL TREAT WHICH FILLS THE CURSE BAR GREATLY.',
-                  itemStackable: 1,
-                  itemAmount: 3,
-                  itemType: "consumable",
-                  sellValue: 20
-              },
-              );
-            }
-    
-    
-            //make a special object to pass to the listener
-            let buyArray = {
-              array: this.buyBack,
-              sellMultiplier: 1.8
-            };
-    
-            //send that object to the emiter so it can be set in the gamehud
-            inventoryKeyEmitter.emit(inventoryKey.setUpBuyArray, buyArray);
-    
-            //call emitter to tell if the onetime item is present in the inventory.
-            inventoryKeyEmitter.emit(inventoryKey.checkContainerFlag, object);
-    
-    
-            inventoryKeyEmitter.emit(inventoryKey.activateShop,this.scene,object);
+            this.setUpBuyInventory();
     
             this.scene.sceneTextBox.textInterupt = true;
       }else if(this.currentDictNode.nodeName === "nodeHealFull3" || this.currentDictNode.nodeName === "nodeHeal3" || this.currentDictNode.nodeName === "nodeFirstHeal3" && this.animationPlayed === false){
 
         this.scene.player1.visible = false;
-
          if(this.animationPlayed === false){
 
           this.animationPlayed = true;
@@ -3472,6 +3336,8 @@ class wolf extends npc{
           this.anims.play('healingKiss1').once('animationcomplete', () => {
 
             this.restoreHp();
+
+            this.scene.initSoundEffect('healSFX','kiss',0.1);
 
             this.anims.play('healingKiss2').once('animationcomplete', () => {
 
@@ -3818,21 +3684,22 @@ class wolf extends npc{
       }
 
       
+      if(this.currentDictNode.nodeName === "node1" && this.inDialogue === false){
 
         if(this.scene.player1.x < this.x){
 
           this.playerIsOnLeft = true;
           this.scene.player1.flipXcontainer(false);
-          this.anims.play('sideIdle',true);
+          this.anims.play('sideIdle');
           this.flipX = true;
         }else{
           this.playerIsOnRight = true;
           this.scene.player1.flipXcontainer(true);
-          this.anims.play('sideIdle',true);
+          this.anims.play('sideIdle');
           this.flipX = false;
         }
 
-        if(this.currentDictNode.nodeName === "node2" && this.inDialogue === false){
+      }else if(this.currentDictNode.nodeName === "node2" && this.inDialogue === false){
 
           this.inDialogue = true;
           //set variable approperiately
@@ -3971,6 +3838,8 @@ class wolf extends npc{
             }, 1000);
 
             this.anims.play('grabBoobaIdle', true);
+
+            this.setLoopingSoundChannel2('jumpySFX','4',0.1,800);
           });
         }        
       }else if(this.currentDictNode.nodeName === "voreA" && this.choke === false && this.inDialogue === false){
@@ -3980,7 +3849,14 @@ class wolf extends npc{
         console.log("starting wolf sit down")
         if(this.choke === false){
           this.choke = true;
+
+          this.killSoundLoopChannel2();
+
+          this.scene.initSoundEffect('swallowSFX','1',0.6);
+
            this.anims.play('suckedIntoBooba1', true).once('animationcomplete', () => {
+
+            this.scene.initSoundEffect('swallowSFX','2',0.6);
             this.anims.play('suckedIntoBooba2', true).once('animationcomplete', () => {
              let temp = this;
               setTimeout(function () {
@@ -4025,6 +3901,11 @@ class wolf extends npc{
               healthEmitter.emit(healthEvent.loseHealth,(playerHealthObject.playerHealth-1));
               playerHealthObject.playerHealth = playerHealthObject.playerHealth - playerHealthObject.playerHealth-1;
             }
+
+            this.setLoopingSound('stomachSFX','10',0.1,800);
+            this.setLoopingSoundChannel2('jumpySFX','4',0.1,800);
+
+          
             this.anims.play('bigBoobaLift', true).once('animationcomplete', () => {
 
               if(playerHealthObject.playerHealth - 3 > 0 ){
@@ -4070,6 +3951,10 @@ class wolf extends npc{
             healthEmitter.emit(healthEvent.loseHealth,(playerHealthObject.playerHealth-1));
             playerHealthObject.playerHealth = playerHealthObject.playerHealth - playerHealthObject.playerHealth-1;
           }
+
+            this.interuptSoundLoop('stomachSFX','10',0.1,800);
+            this.interuptSoundLoopChannel2('jumpySFX','4',0.1,800);
+
             this.anims.play('bigBoobaLift', true).once('animationcomplete', () => {
   
               if(playerHealthObject.playerHealth - 3 > 0 ){
@@ -4080,6 +3965,10 @@ class wolf extends npc{
                 healthEmitter.emit(healthEvent.loseHealth,(playerHealthObject.playerHealth-1));
                 playerHealthObject.playerHealth = playerHealthObject.playerHealth - playerHealthObject.playerHealth-1;
               }
+
+              this.interuptSoundLoop('stomachSFX','4',0.1,800);
+              this.interuptSoundLoopChannel2('jumpySFX','4',0.1,800);
+
               this.anims.play('bigBoobaSquish', true).once('animationcomplete', () => {
 
                 if(playerHealthObject.playerHealth - 4 > 4 ){
@@ -4090,6 +3979,10 @@ class wolf extends npc{
                   healthEmitter.emit(healthEvent.loseHealth,(playerHealthObject.playerHealth-1));
                   playerHealthObject.playerHealth = playerHealthObject.playerHealth - playerHealthObject.playerHealth-1;
                 }
+
+                this.interuptSoundLoop('stomachSFX','10',0.1,800);
+                this.interuptSoundLoopChannel2('jumpySFX','4',0.1,800);
+
                 this.anims.play('bigBoobaLift', true).once('animationcomplete', () => {
                   if(playerHealthObject.playerHealth - 5 > 0 ){
                     healthEmitter.emit(healthEvent.loseHealth,5);
@@ -4099,6 +3992,10 @@ class wolf extends npc{
                     healthEmitter.emit(healthEvent.loseHealth,(playerHealthObject.playerHealth-1));
                     playerHealthObject.playerHealth = playerHealthObject.playerHealth - playerHealthObject.playerHealth-1;
                   }
+
+                  this.interuptSoundLoop('stomachSFX','4',0.1,800);
+                  this.interuptSoundLoopChannel2('jumpySFX','4',0.1,800);
+
                   this.anims.play('bigBoobaSquish', true).once('animationcomplete', () => {
                     if(playerHealthObject.playerHealth - 6 > 0 ){
                       healthEmitter.emit(healthEvent.loseHealth,6);
@@ -4108,14 +4005,26 @@ class wolf extends npc{
                       healthEmitter.emit(healthEvent.loseHealth,(playerHealthObject.playerHealth-1));
                       playerHealthObject.playerHealth = playerHealthObject.playerHealth - playerHealthObject.playerHealth-1;
                     }
+
+                    this.interuptSoundLoop('stomachSFX','12',0.1,800);
+                    this.interuptSoundLoopChannel2('jumpySFX','4',0.1,800);
+
                     this.anims.play('bigBoobaSquish', true).once('animationcomplete', () => {
 
                       healthEmitter.emit(healthEvent.loseHealth,(playerHealthObject.playerHealth-1));
                       playerHealthObject.playerHealth = playerHealthObject.playerHealth - playerHealthObject.playerHealth-1;
                       
+                      this.killSoundLoop();
+                      this.scene.initSoundEffect('stomachSFX','11',0.1,800);
+                      this.killSoundLoopChannel2();
+
                       this.anims.play('bigBoobaDigest', true).once('animationcomplete', () => {
 
+
                         healthEmitter.emit(healthEvent.loseHealth,(1));
+
+                        healthEmitter.emit(healthEvent.setSpecialBarFace,'genericTF',"wolfBazongas","Wolf's Big Bazongas");
+
                         this.inDialogue = false;
                         this.choke = false;
                         this.scene.sceneTextBox.textInterupt = false;
@@ -4123,6 +4032,9 @@ class wolf extends npc{
                         this.progressNode("vore8");
 
                         this.anims.play('bigBoobaFinish', true);
+
+                        
+
                       });
                     });
                 });
@@ -4199,7 +4111,7 @@ class wolf extends npc{
 
          
 
-        if(this.currentDictNode.nodeName === "node1" && this.inDialogue ===false){
+      if(this.currentDictNode.nodeName === "node1" && this.inDialogue ===false){
           if(this.scene.player1.x < this.x){
 
             this.anims.play('sideIdle',true);
@@ -4494,81 +4406,7 @@ class wolf extends npc{
 
             this.activatedTradeUI = true;
             
-            let object = {
-              NPCRef: this,
-            };
-    
-            this.buyBack = [];
-    
-            this.buyBack.push(
-              {
-                itemID: 28,
-                itemName: 'JARED CURSE INK',
-                itemDescription: 'LIQUID CURSE ENERGY. CAUSES CURSE BUILD UP.',
-                itemStackable: 1,
-                itemAmount: 1,
-                itemType: "consumable",
-                sellValue: 10
-              },
-              {
-                itemID: 29,
-                itemName: 'FRUIT JUICE',
-                itemDescription: 'FRUITY DRINK THAT RESTORES MODERATE AMOUNT OF HP.',
-                itemStackable: 1,
-                itemAmount: 1,
-                itemType: "consumable",
-                sellValue: 20
-              },
-              {
-                itemID: 30,
-                itemName: 'CRACKED COCONUT.',
-                itemDescription: 'READY TO CONSUME AND RESTORES MINOR AMOUNT OF HP.',
-                itemStackable: 1,
-                itemAmount: 1,
-                itemType: "consumable",
-                sellValue: 5
-              }
-            );
-
-            if(new Date().getMonth() === 9){
-
-              this.buyBack.push(
-              {
-                 itemID: 34,
-                  itemName: 'RED CANDY',
-                  itemDescription: 'A SPOOKY TREAT WHICH RESTORES A GREAT AMOUNT OF HP.',
-                  itemStackable: 1,
-                  itemAmount: 3,
-                  itemType: "consumable",
-                  sellValue: 20
-              },
-              {
-                itemID: 35,
-                  itemName: 'PURPLE CANDY',
-                  itemDescription: 'A LUSTFUL TREAT WHICH FILLS THE CURSE BAR GREATLY.',
-                  itemStackable: 1,
-                  itemAmount: 3,
-                  itemType: "consumable",
-                  sellValue: 20
-              },
-              );
-            }
-    
-    
-            //make a special object to pass to the listener
-            let buyArray = {
-              array: this.buyBack,
-              sellMultiplier: 1.8
-            };
-    
-            //send that object to the emiter so it can be set in the gamehud
-            inventoryKeyEmitter.emit(inventoryKey.setUpBuyArray, buyArray);
-    
-            //call emitter to tell if the onetime item is present in the inventory.
-            inventoryKeyEmitter.emit(inventoryKey.checkContainerFlag, object);
-    
-    
-            inventoryKeyEmitter.emit(inventoryKey.activateShop,this.scene,object);
+            this.setUpBuyInventory();
     
             this.scene.sceneTextBox.textInterupt = true;
 
@@ -4591,6 +4429,8 @@ class wolf extends npc{
           this.anims.play('healingKiss1').once('animationcomplete', () => {
 
             this.restoreHp();
+
+            this.scene.initSoundEffect('healSFX','kiss',0.1);
 
             this.anims.play('healingKiss2').once('animationcomplete', () => {
 
@@ -4734,8 +4574,8 @@ class wolf extends npc{
                 inventoryKeyEmitter.emit(inventoryKey.getCurrentData,playerDataObject);
             
                 //then we set the correct location values to the scene transition data.
-                playerDataObject.saveX = 385;
-                //playerDataObject.saveX = 387;
+                //playerDataObject.saveX = 385;
+                playerDataObject.saveX = 387;
                 playerDataObject.saveY = 760;
                 playerDataObject.playerSex = temp.scene.playerSex;
                 playerDataObject.playerLocation = "DeaughsRoom";
@@ -4911,7 +4751,7 @@ class wolf extends npc{
                 inventoryKeyEmitter.emit(inventoryKey.getCurrentData,playerDataObject);
             
                 //then we set the correct location values to the scene transition data.
-                playerDataObject.saveX = 483;
+                playerDataObject.saveX = 494;
                 playerDataObject.saveY = 760;
                 playerDataObject.playerSex = temp.scene.playerSex;
                 playerDataObject.playerLocation = "DeaughsRoom";
@@ -4950,14 +4790,216 @@ class wolf extends npc{
     }
   }
 
-  smexSceneMale(){
-    this.nodeHandler("wolf","Behavior1","smexSceneMale");
+  WolfdreamSmexAndTF(){
+
+    this.nodeHandler("wolf","Behavior1","WolfdreamSmexAndTF");
 
     if(this.currentDictNode !== null){
 
-      if(this.currentDictNode.nodeName === "node2" && this.choke1 === undefined && this.inDialogue === false){
+       //state machine for dialogue 
+
+        //orient the player so it looks like they are facing wolf.
+    
+      if(this.scene.player1.x < this.x){
+        this.scene.player1.x = this.x-35;
+        this.scene.player1.mainHitbox.x = this.x-35;
+      }else{
+        this.scene.player1.x = this.x+35;
+        this.scene.player1.mainHitbox.x = this.x+35;
+      }
+
+      
+      if(this.currentDictNode.nodeName === "node1" && this.inDialogue === false){
+
+        if(this.scene.player1.x < this.x){
+
+          this.playerIsOnLeft = true;
+          this.scene.player1.flipXcontainer(false);
+          this.anims.play('sideIdle');
+          this.flipX = true;
+        }else{
+          this.playerIsOnRight = true;
+          this.scene.player1.flipXcontainer(true);
+          this.anims.play('sideIdle');
+          this.flipX = false;
+        }
+
+      }else if(this.currentDictNode.nodeName === "node2" && this.inDialogue === false){
+
+          this.inDialogue = true;
+          //set variable approperiately
+          this.scene.sceneTextBox.textInterupt = true;
+
+          //create dialogue buttons for player choice
+          this.scene.npcChoice1 = new makeText(this.scene,this.scene.sceneTextBox.x-280,this.scene.sceneTextBox.y-280,'charBubble',"I want to be close with you. ",true);
+          this.scene.npcChoice1.textWob();
+          this.scene.npcChoice1.setScrollFactor(0);
+          this.scene.npcChoice1.addHitbox();
+          this.scene.npcChoice1.setScale(.8);
+
+          //set up dialogue option functionality so they work like buttons
+          this.scene.npcChoice1.on('pointerover',function(pointer){
+            this.scene.initSoundEffect('buttonSFX','1',0.05);
+            this.scene.npcChoice1.setTextTint(0xff7a7a);
+          },this);
+
+          this.scene.npcChoice1.on('pointerout',function(pointer){
+              this.scene.npcChoice1.clearTextTint();
+          },this);
+
+          this.scene.npcChoice1.on('pointerdown', function (pointer) {
+            
+            this.inDialogue = false;
+
+            this.scene.initSoundEffect('buttonSFX','2',0.05);
+
+            //set variable approperiately
+            this.scene.sceneTextBox.textInterupt = false;
+
+            //progress to node branch with state name node5
+            this.progressNode("sampleRepeatYes1");
+
+            //destroy itself and other deciosions
+            this.scene.npcChoice1.destroy();
+            this.scene.npcChoice2.destroy();
+            
+
+          },this);
+
+          //create dialogue buttons for player choice
+          this.scene.npcChoice2 = new makeText(this.scene,this.scene.sceneTextBox.x-280,this.scene.sceneTextBox.y-240,'charBubble',"Maybe Later",true);
+          this.scene.npcChoice2.textWob();
+          this.scene.npcChoice2.setScrollFactor(0);
+          this.scene.npcChoice2.addHitbox();
+          this.scene.npcChoice2.setScale(.8);
+
+          //set up dialogue option functionality so they work like buttons
+          this.scene.npcChoice2.on('pointerover',function(pointer){
+            this.scene.initSoundEffect('buttonSFX','1',0.05);
+            this.scene.npcChoice2.setTextTint(0xff7a7a);
+          },this);
+
+          this.scene.npcChoice2.on('pointerout',function(pointer){
+              this.scene.npcChoice2.clearTextTint();
+          },this);
+
+          this.scene.npcChoice2.on('pointerdown', function (pointer) {
+            
+            this.inDialogue = false;
+            this.scene.initSoundEffect('buttonSFX','2',0.05);
+
+            //set variable approperiately
+            this.scene.sceneTextBox.textInterupt = false;
+
+            //progress to node branch with state name node10 special function which ignores lock out of text
+            this.progressNode("node3",true);
+
+            //sets the dialogue catch so the textbox stays open during the shop ui interactions.
+            this.dialogueCatch = true;
+
+            //destroy itself and other deciosions
+            this.scene.npcChoice1.destroy();
+            this.scene.npcChoice2.destroy();
+          
+
+          },this);
+
+          //call scene variable to create interupt.
+          this.scene.sceneTextBox.textInterupt = true;
+
+          //let the npc know they are in dialogue
+          this.inDialogue = true;
+
+      }else if(this.currentDictNode.nodeName === "sampleRepeatYes2" && this.inDialogue === false){
+        this.inDialogue = true;
+        //set variable approperiately
+        this.scene.sceneTextBox.textInterupt = true;
+
+        this.anims.play('hornyIdle', true);
+      
+        //object to hold flag
+          let wolfSexDream = {
+            flagToFind: "wolfSexDream",
+            foundFlag: false,
+          };
+          //check to make sure we dont already have flag
+          inventoryKeyEmitter.emit(inventoryKey.checkContainerFlag, wolfSexDream);
+
+          if(wolfSexDream.foundFlag !== true){
+            inventoryKeyEmitter.emit(inventoryKey.addContainerFlag,"wolfSexDream");
+          }
+          
+
+        let temp = this;
+
+            setTimeout(function () {
+                //creates a object to hold data for scene transition
+                let playerDataObject = temp.scene.makePlayerDataObject();
+                
+                temp.scene.cutSceneActive = false;
+                //console.log(playerDataObject)
+
+                //grabs the latests data values from the gamehud. also sets hp back to max hp.
+                inventoryKeyEmitter.emit(inventoryKey.getCurrentData,playerDataObject);
+                
+            
+                //then we set the correct location values to the scene transition data.
+                //debug for smex and tf scene
+                playerDataObject.saveX = 385;
+
+                //playerDataObject.saveX = 387;
+                playerDataObject.saveY = 760;
+                playerDataObject.playerSex = temp.scene.playerSex;
+                playerDataObject.playerLocation = "DeaughsRoom";
+                //this.scene.destination = "ClinicRoom";
+
+                // then we save the scene transition data.
+                temp.scene.saveGame(playerDataObject);
+
+                //make an object which is passed by refrence to the emitter to update the hp values so the enemy has a way of seeing what the current health value is.
+                  let playerHealthObject = {
+                      playerHealth: null
+                  };
+
+                //gets the hp value using a emitter
+                healthEmitter.emit(healthEvent.returnHealth,playerHealthObject);
+
+                //kills gameplay emitters so they dont pile up between scenes
+                temp.scene.clearGameplayEmmitters();
+
+                //stops player momentum in update loop.
+                temp.scene.playerWarping = true;
+
+                //for loop looks through all the looping music playing within a given scene and stops the music.
+                for(let counter = 0; counter < temp.scene.sound.sounds.length; counter++){
+                  temp.scene.sound.get(temp.scene.sound.sounds[counter].key).stop();
+                }
+
+                //temp.scene.player1.visible = false;
+                //warps player to the next scene
+                temp.scene.destination = "DeaughsRoom";
+                temp.scene.cameras.main.fadeOut(500, 0, 0, 0);
+
+                    //time out function which leads to deaugh cutscene here.
+            },2000);
+      }
+    }
+    
+  }
+
+  
+  smexSceneMale(){
+
+    this.nodeHandler("wolf","Behavior1","smexSceneMale");
+
+    if(this.currentDictNode !== null){
+      if(this.currentDictNode.nodeName === "node1"){
+       
+      }else if(this.currentDictNode.nodeName === "node2" && this.choke1 === undefined && this.inDialogue === false){
 
         this.anims.play('wolfRidingPlayer1Faster', true);
+
+        
 
         this.inDialogue = true;
         this.scene.sceneTextBox.textInterupt = true;
@@ -4974,10 +5016,14 @@ class wolf extends npc{
       }else if(this.currentDictNode.nodeName === "nodeA"){
        
         this.anims.play('wolfRidingPlayer2', true);
+
+        this.interuptSoundLoop('plapSFX','plap2',.6,800);
         
       }else if(this.currentDictNode.nodeName === "node4"  && this.choke2 === undefined && this.inDialogue === false){
        
         this.anims.play('wolfRidingPlayer3', true);
+
+        this.interuptSoundLoop('plapSFX','plap3',.6,800);
 
         this.inDialogue = true;
         this.scene.sceneTextBox.textInterupt = true;
@@ -4993,13 +5039,17 @@ class wolf extends npc{
       }else if(this.currentDictNode.nodeName === "node5"){
        
         this.anims.play('wolfRidingPlayer4', true);
+        this.interuptSoundLoop('plapSFX','plap3.5',.6,650);
         
       }else if(this.currentDictNode.nodeName === "node6" && this.choke3 === undefined && this.inDialogue === false){
+
+        this.killSoundLoop();
+        this.scene.initSoundEffect('plapSFX','plap9',0.5);
 
         this.inDialogue = true;
         this.scene.sceneTextBox.textInterupt = true;
         console.log("starting wolf sit down")
-      
+        
           this.choke3 = true;
           this.anims.play('wolfRidingPlayerFinish1', true).once('animationcomplete', () => {
               this.anims.play('wolfRidingPlayerFinish2', true).once('animationcomplete', () => {
@@ -5188,12 +5238,22 @@ class wolf extends npc{
           this.inDialogue = true;
 
       }else if(this.currentDictNode.nodeName === "node9" || this.currentDictNode.nodeName === "node15" && this.inDialogue === false){
+        
         this.inDialogue = true;
         //set variable approperiately
         this.scene.sceneTextBox.textInterupt = true;
 
+       
+
+        console.log("activating return male player after having sex to wolf")
+
         let temp = this;
             setTimeout(function () {
+              console.log("temp.choke5: ", temp.choke5);
+
+              if(temp.choke5 === undefined){
+                temp.choke5 = true;
+              
                 //creates a object to hold data for scene transition
                 let playerDataObject = temp.scene.makePlayerDataObject();
                 
@@ -5202,12 +5262,38 @@ class wolf extends npc{
 
                 //grabs the latests data values from the gamehud. also sets hp back to max hp.
                 inventoryKeyEmitter.emit(inventoryKey.getCurrentData,playerDataObject);
-            
-                //then we set the correct location values to the scene transition data.
-                playerDataObject.saveX = 440;
-                playerDataObject.saveY = 760;
-                playerDataObject.playerSex = temp.scene.playerSex;
-                playerDataObject.playerLocation = "DeaughsRoom";
+
+                let wolfSexDream = {
+                  flagToFind: "wolfSexDream",
+                  foundFlag: false,
+                };
+
+                inventoryKeyEmitter.emit(inventoryKey.checkContainerFlag, wolfSexDream);
+
+                  if(wolfSexDream.foundFlag === true){
+                    // remove flag, and
+                    console.log(" wolfsexDream FLAG FOUND!")
+                    inventoryKeyEmitter.emit(inventoryKey.removeContainerFlag, wolfSexDream);
+
+                    playerDataObject.saveX = 440;
+                    playerDataObject.saveY = 760;
+                    playerDataObject.playerSex = temp.scene.playerSex;
+                    playerDataObject.playerLocation = "deaughsDreamRoom";
+                    temp.scene.destination = "deaughsDreamRoom";
+
+                  }else{
+                    console.log(" wolfLunaDream NOT FOUND!")
+                    //then we set the correct location values to the scene transition data.
+                    playerDataObject.saveX = 440;
+                    playerDataObject.saveY = 760;
+                    playerDataObject.playerSex = temp.scene.playerSex;
+                    playerDataObject.playerLocation = "DeaughsRoom";
+                    temp.scene.destination = "DeaughsRoom";
+
+                    //this.scene.destination = "ClinicRoom";
+                  }
+               
+          
                 //this.scene.destination = "ClinicRoom";
 
                 // then we save the scene transition data.
@@ -5234,18 +5320,17 @@ class wolf extends npc{
 
                 //temp.scene.player1.visible = false;
                 //warps player to the next scene
-                temp.scene.destination = "DeaughsRoom";
                 temp.scene.cameras.main.fadeOut(500, 0, 0, 0);
 
                     //time out function which leads to deaugh cutscene here.
+              }
             },2000);
       }else if(this.currentDictNode.nodeName === "node13" && this.choke4 === undefined && this.inDialogue === false){
         this.inDialogue = true;
         //set variable approperiately
         this.scene.sceneTextBox.textInterupt = true;
-
+        console.log("activating return sequence for male player wolf sex.");
         this.choke4 = true;
-
         let temp = this;
             setTimeout(function () {
                 //creates a object to hold data for scene transition
@@ -5292,7 +5377,7 @@ class wolf extends npc{
                 temp.scene.cameras.main.fadeOut(500, 0, 0, 0);
 
                     //time out function which leads to deaugh cutscene here.
-            },2000);
+            },4000);
       }
     }
   }
@@ -5316,6 +5401,8 @@ class wolf extends npc{
 
             this.progressNode("node3");
             this.anims.play('wolfLesbians2', true);
+
+            this.interuptSoundLoop('plapSFX','plap2',.6,900);
           });
    
       }else if(this.currentDictNode.nodeName === "node4" && this.choke2 === undefined && this.inDialogue === false){
@@ -5332,21 +5419,32 @@ class wolf extends npc{
 
             this.progressNode("nodeB");
             this.anims.play('wolfLesbians3', true);
+
+            
           });
    
       }else if(this.currentDictNode.nodeName === "node5"){
        
         this.anims.play('wolfRidingPlayer4', true);
+        this.interuptSoundLoop('plapSFX','plap3.5',.6,650);
         
       }else if(this.currentDictNode.nodeName === "node6" && this.choke3 === undefined && this.inDialogue === false){
 
         this.inDialogue = true;
         this.scene.sceneTextBox.textInterupt = true;
         console.log("starting wolf sit down")
-      
+        
+        this.killSoundLoop();
+        this.scene.initSoundEffect('plapSFX','plap9',0.5);
+
           this.choke3 = true;
+          this.interuptSoundLoopChannel2('jumpySFX','4',0.1,900);
           this.anims.play('wolfLesbiansFinish1', true).once('animationcomplete', () => {
+
+              this.interuptSoundLoopChannel2('jumpySFX','4',0.1,900);
               this.anims.play('wolfLesbiansFinish2', true).once('animationcomplete', () => {
+
+                this.killSoundLoopChannel2();
                
                 this.inDialogue = false;
                 this.scene.sceneTextBox.textInterupt = false;
@@ -5535,6 +5633,11 @@ class wolf extends npc{
 
         let temp = this;
             setTimeout(function () {
+              console.log("temp.choke5: ", temp.choke5);
+
+              if(temp.choke5 === undefined){
+                temp.choke5 = true;
+              
                 //creates a object to hold data for scene transition
                 let playerDataObject = temp.scene.makePlayerDataObject();
                 
@@ -5543,12 +5646,38 @@ class wolf extends npc{
 
                 //grabs the latests data values from the gamehud. also sets hp back to max hp.
                 inventoryKeyEmitter.emit(inventoryKey.getCurrentData,playerDataObject);
-            
-                //then we set the correct location values to the scene transition data.
-                playerDataObject.saveX = 440;
-                playerDataObject.saveY = 760;
-                playerDataObject.playerSex = temp.scene.playerSex;
-                playerDataObject.playerLocation = "DeaughsRoom";
+
+                let wolfSexDream = {
+                  flagToFind: "wolfSexDream",
+                  foundFlag: false,
+                };
+
+                inventoryKeyEmitter.emit(inventoryKey.checkContainerFlag, wolfSexDream);
+
+                  if(wolfSexDream.foundFlag === true){
+                    // remove flag, and
+                    console.log(" wolfsexDream FLAG FOUND!")
+                    inventoryKeyEmitter.emit(inventoryKey.removeContainerFlag, wolfSexDream);
+
+                    playerDataObject.saveX = 440;
+                    playerDataObject.saveY = 760;
+                    playerDataObject.playerSex = temp.scene.playerSex;
+                    playerDataObject.playerLocation = "deaughsDreamRoom";
+                    temp.scene.destination = "deaughsDreamRoom";
+
+                  }else{
+                    console.log(" wolfLunaDream NOT FOUND!")
+                    //then we set the correct location values to the scene transition data.
+                    playerDataObject.saveX = 440;
+                    playerDataObject.saveY = 760;
+                    playerDataObject.playerSex = temp.scene.playerSex;
+                    playerDataObject.playerLocation = "DeaughsRoom";
+                    temp.scene.destination = "DeaughsRoom";
+
+                    //this.scene.destination = "ClinicRoom";
+                  }
+               
+          
                 //this.scene.destination = "ClinicRoom";
 
                 // then we save the scene transition data.
@@ -5575,11 +5704,12 @@ class wolf extends npc{
 
                 //temp.scene.player1.visible = false;
                 //warps player to the next scene
-                temp.scene.destination = "DeaughsRoom";
                 temp.scene.cameras.main.fadeOut(500, 0, 0, 0);
 
                     //time out function which leads to deaugh cutscene here.
+              }
             },2000);
+
       }else if(this.currentDictNode.nodeName === "node13"&& this.choke4 === undefined && this.inDialogue === false){
         this.inDialogue = true;
         //set variable approperiately
@@ -5633,7 +5763,7 @@ class wolf extends npc{
                 temp.scene.cameras.main.fadeOut(500, 0, 0, 0);
 
                     //time out function which leads to deaugh cutscene here.
-            },2000);
+            },4000);
       }
     }
   }
@@ -5650,14 +5780,21 @@ class wolf extends npc{
         this.scene.sceneTextBox.textInterupt = true
       
         this.choke1 = true;
-        
+        this.killSoundLoop();
+        this.scene.initSoundEffect('swallowSFX','1',0.6);
+        this.scene.initSoundEffect('plapSFX','plap3',0.6);
         this.anims.play('wolfPullingPlayerIn1', true).once('animationcomplete', () => {
+          this.scene.initSoundEffect('swallowSFX','2',0.6);
+          this.scene.initSoundEffect('plapSFX','plap3',0.6);
           this.anims.play('wolfPullingPlayerIn2', true).once('animationcomplete', () => {
+            this.scene.initSoundEffect('swallowSFX','2',0.6);
+            //this.scene.initSoundEffect('plapSFX','plap3',0.6);
             this.anims.play('wolfPullingPlayerIn3', true).once('animationcomplete', () => {
+              this.scene.initSoundEffect('jumpySFX','4',0.1,800);
               this.anims.play('wolfPullingPlayerIn4', true).once('animationcomplete', () => {
                 this.inDialogue = false;
                 this.scene.sceneTextBox.textInterupt = false;
-
+                 this.setLoopingSound('stomachSFX','3',0.1,900);
                 this.progressNode("node4");
                 this.anims.play('wolfWithWombedPlayer1', true);
               });
@@ -5670,10 +5807,16 @@ class wolf extends npc{
         this.inDialogue = true;
         this.scene.sceneTextBox.textInterupt = true;
         this.choke2 = true;
-        
+        //this.setLoopingSound('stomachSFX','3',0.1,800);
+
           this.anims.play('wolfLiftHandToMeltPlayer', true).once('animationcomplete', () => {
             
             
+            this.scene.initSoundEffect('healSFX','heal',0.1);
+
+            this.scene.initSoundEffect('stomachSFX','5',0.1);
+
+             this.killSoundLoop();
 
             let temp = this;
             setTimeout(function () {
@@ -5681,8 +5824,10 @@ class wolf extends npc{
               temp.inDialogue = false;
               temp.scene.sceneTextBox.textInterupt = false;
 
+              temp.setLoopingSound('stomachSFX','3',0.1,900);
+
               temp.progressNode("node9");
-            },1000);
+            },1500);
 
             this.anims.play('wolfMeltPlayerIdle', true);
        
@@ -5716,12 +5861,17 @@ class wolf extends npc{
 
               //play player unbirth animation.
               healthEmitter.emit(healthEvent.setSpecialBarFace,'unbirth',"doesntmatter","Wolf Goo");
+              temp.killSoundLoop();
+              temp.scene.initSoundEffect('stomachSFX','11',0.1,800);
 
               temp.anims.play('wolfMeltingPlayer', true).once('animationcomplete', () => {
                 temp.inDialogue = false;
                 temp.scene.sceneTextBox.textInterupt = false;
                 temp.anims.play('wolfMeltedPlayerIdle', true);
                 temp.progressNode("node12");
+                setTimeout(function () {
+                  temp.setLoopingSound('stomachSFX','17',0.6,900);
+                 },1000);
               });
             },2500);
           },1000);
@@ -5738,7 +5888,8 @@ class wolf extends npc{
           this.scene.sceneTextBox.textInterupt = false;
 
           this.progressNode("node17");
-
+          this.interuptSoundLoop('stomachSFX','13',0.1,1000);
+          this.setLoopingSoundChannel2('plapSFX','plap3',.6,800);
           this.anims.play('wolfJorkinIt', true);
    
         });
@@ -5746,19 +5897,27 @@ class wolf extends npc{
       }else if(this.currentDictNode.nodeName === "node18"){
        
         this.anims.play('wolfJorkinItHarder', true);
-        
+        this.interuptSoundLoopChannel2('plapSFX','plap3.5',.6,650);
       }else if(this.currentDictNode.nodeName === "node19" && this.choke5 === undefined && this.inDialogue === false){
 
         this.inDialogue = true;
         this.scene.sceneTextBox.textInterupt = true
         this.choke5 = true;
         
+        this.killSoundLoopChannel2();
+        this.scene.initSoundEffect('plapSFX','plap9',0.5);
+        this.scene.initSoundEffect('curseSFX','curse',0.3);
         this.anims.play('wolfCursingPlayer', true).once('animationcomplete', () => {
+          this.killSoundLoop();
           this.anims.play('wolfLiftHandToReform', true).once('animationcomplete', () => {
             this.inDialogue = false;
             this.scene.sceneTextBox.textInterupt = false;
 
             this.progressNode("node20");
+
+            this.setLoopingSound('stomachSFX','17',0.6,900);
+
+            this.scene.initSoundEffect('healSFX','heal',0.1);
 
             this.anims.play('wolfLiftHandToReformIdle', true);
     
@@ -5784,11 +5943,14 @@ class wolf extends npc{
               healthEmitter.emit(healthEvent.setSpecialBarFace,'wolfRebirth');
 
               temp.restoreHp();
+              temp.killSoundLoop();
+              temp.scene.initSoundEffect('stomachSFX','8',0.1,800);
 
               temp.anims.play('wolfReformPlayer', true).once('animationcomplete', () => {
                 temp.inDialogue = false;
                 temp.scene.sceneTextBox.textInterupt = false;
                 temp.anims.play('wolfReformedPlayerIdle', true);
+                temp.setLoopingSound('stomachSFX','3',0.1,900);
                 temp.progressNode("node23");
               });
             },2500);
@@ -5800,9 +5962,12 @@ class wolf extends npc{
         this.scene.sceneTextBox.textInterupt = true
       
         this.choke7 = true;
-        
+        this.killSoundLoop();
+        this.scene.initSoundEffect('stomachSFX','8',0.1);
         this.anims.play('wolfReleasePlayer1', true).once('animationcomplete', () => {
+           this.scene.initSoundEffect('stomachSFX','14',0.1);
           this.anims.play('wolfReleasePlayer2', true).once('animationcomplete', () => {
+             this.scene.initSoundEffect('plapSFX','plap3',0.6);
             this.anims.play('wolfReleasePlayer3', true).once('animationcomplete', () => {
               this.inDialogue = false;
               this.scene.sceneTextBox.textInterupt = false;
@@ -5888,9 +6053,12 @@ class wolf extends npc{
 
           this.choke = true;
            this.anims.play('subsume1', true).once('animationcomplete', () => {
+            this.scene.initSoundEffect('healSFX','heal',0.1);
               this.anims.play('subsume2', true).once('animationcomplete', () => {
+                this.scene.initSoundEffect('curseSFX','curse',0.3);
                 this.anims.play('subsume3', true).once('animationcomplete', () => {
-
+                  
+        
                 this.inDialogue = false;
                 this.scene.sceneTextBox.textInterupt = false;
                 this.progressNode("node8");
@@ -5968,6 +6136,111 @@ class wolf extends npc{
         }       
       }
     }
+  }
+
+  setUpBuyInventory(){
+    let object = {
+      NPCRef: this,
+    };
+    
+    this.buyBack = [];
+    
+    if(new Date().getMonth() === 9){
+
+      this.buyBack.push(
+      {
+        itemID: 28,
+        itemName: 'JARED CURSE INK',
+        itemDescription: 'LIQUID CURSE ENERGY. CAUSES CURSE BUILD UP.',
+        itemStackable: 1,
+        itemAmount: 1,
+        itemType: "consumable",
+        sellValue: 10
+      },
+      {
+        itemID: 29,
+        itemName: 'RED MEDICINE',
+        itemDescription: 'FRUITY DRINK THAT RESTORES MODERATE AMOUNT OF HP.',
+        itemStackable: 1,
+        itemAmount: 1,
+        itemType: "consumable",
+        sellValue: 20
+      },
+      {
+        itemID: 34,
+        itemName: 'RED CANDY',
+        itemDescription: 'A SPOOKY TREAT WHICH RESTORES A GREAT AMOUNT OF HP.',
+        itemStackable: 1,
+        itemAmount: 3,
+        itemType: "consumable",
+        sellValue: 20
+      },
+      {
+        itemID: 35,
+        itemName: 'PURPLE CANDY',
+        itemDescription: 'A LUSTFUL TREAT WHICH FILLS THE CURSE BAR GREATLY.',
+        itemStackable: 1,
+        itemAmount: 3,
+        itemType: "consumable",
+        sellValue: 20
+      },
+    );
+
+    }else{
+
+      this.buyBack.push(
+      {
+        itemID: 28,
+        itemName: 'JARED CURSE INK',
+        itemDescription: 'LIQUID CURSE ENERGY. CAUSES CURSE BUILD UP.',
+        itemStackable: 1,
+        itemAmount: 1,
+        itemType: "consumable",
+        sellValue: 10
+      },
+      {
+        itemID: 29,
+        itemName: 'RED MEDICINE',
+        itemDescription: 'FRUITY DRINK THAT RESTORES MODERATE AMOUNT OF HP.',
+        itemStackable: 1,
+        itemAmount: 1,
+        itemType: "consumable",
+        sellValue: 20
+        },
+       
+      );
+    }
+
+    console.log("this.buyBack: ",this.buyBack);
+    if(this.npcType === 'wolfShop3'){
+      this.buyBack.push(
+      {
+        itemID: 39,
+        itemName: "WOLF\'S MILK",
+        itemDescription: 'INCREASES MODERATE HP AND MINOR CURSE BUILD UP.',
+        itemStackable: 1,
+        itemAmount: 1,
+        itemType: "consumable",
+        sellValue: 35
+      },
+    );
+    }
+   
+  //make a special object to pass to the listener
+  let buyArray = {
+    array: this.buyBack,
+    sellMultiplier: 1.8
+  };
+    
+  //send that object to the emiter so it can be set in the gamehud
+  inventoryKeyEmitter.emit(inventoryKey.setUpBuyArray, buyArray);
+    
+  //call emitter to tell if the onetime item is present in the inventory.
+  inventoryKeyEmitter.emit(inventoryKey.checkContainerFlag, object);
+    
+    
+  inventoryKeyEmitter.emit(inventoryKey.activateShop,this.scene,object);
+    
   }
 
   //called by the shop ui.

@@ -46,6 +46,7 @@ class deaughsDreamRoom extends defaultScene {
       this.load.spritesheet("wolfProps" , "assets/gameObjects/wolfProps.png" , {frameWidth: 96 , frameHeight: 96 });
 
 
+      
       this.defaultPreload();
 
       this.enemyGroupArray = [];
@@ -59,6 +60,10 @@ class deaughsDreamRoom extends defaultScene {
       this.load.audioSprite('doorSFX','audio/used-audio/button-sounds/button-sounds.json',[
             "audio/used-audio/button-sounds/button-sounds.mp3"
         ]);
+
+        this.load.audioSprite('healSFX','audio/used-audio/button-sounds/button-sounds.json',[
+        "audio/used-audio/button-sounds/button-sounds.mp3"
+      ]);
 
 
     }
@@ -147,6 +152,18 @@ class deaughsDreamRoom extends defaultScene {
         if(labEncounter1Flag5.foundFlag === true){
           //set flag for first part of the quest being finished
           this.initWolf(624,728+15, "wolfBreastVoreDream");
+        }
+
+        let labEncounter1Flag6 = {
+          flagToFind: "labEncounter1Flag6",
+          foundFlag: false,
+        };
+
+        inventoryKeyEmitter.emit(inventoryKey.checkContainerFlag, labEncounter1Flag6);
+
+        if(labEncounter1Flag6.foundFlag === true){
+          //set flag for first part of the quest being finished
+          this.initWolf(380,728+15, "WolfdreamSmexAndTF");
         }
       
       this.fakeWarp1 = new fakeWarp(this,1024,728+25,'door2');

@@ -124,6 +124,10 @@
             "start": 43.89,
             "end": 44.62,
             "loop": false
+        },"kiss":{
+            "start": 45.03,
+            "end": 45.39,
+            "loop": false
         }
         
     }

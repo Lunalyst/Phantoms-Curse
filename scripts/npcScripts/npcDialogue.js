@@ -1595,6 +1595,8 @@ const npcDialogue = {
                 }
             }
         },
+
+        // character name / behavior group / specific behavior.
         "autumn":{
             "Behavior1":{
                 "introFastTravel":{
@@ -5804,7 +5806,7 @@ const npcDialogue = {
                     },
 
                     "node2":{
-                        "dialogue": "what did you want for it?",
+                        "dialogue": "what do you want for it?",
                         "profile":"wolfHappy2",
                         "textvoice":"lightVoice",
                         "children":["node3","vore1"]
@@ -6330,6 +6332,48 @@ const npcDialogue = {
 
                     
                     
+                },
+
+                "WolfdreamSmexAndTF":{
+                    "node1":{
+                        "dialogue": "hey dear.",
+                        "profile":"wolfHappy1",
+                        "textvoice":"lightVoice",
+                        "children":["node2"]
+                    },
+                    "node2":{
+                        "dialogue": "what is up?",
+                        "profile":"wolfHappy2",
+                        "textvoice":"lightVoice",
+                        "children":["sampleRepeatYes1","node3"]
+                    },
+
+                    //yes
+                    "sampleRepeatYes1":{
+                        "dialogue": "I would love to dear.",
+                        "profile":"wolfHeartEyes",
+                        "textvoice":"lightVoice",
+                        "children":["sampleRepeatYes2"]
+                    },"sampleRepeatYes2":{
+                        "dialogue": "Now get over here.",
+                        "profile":"wolfPant",
+                        "textvoice":"lightVoice",
+                        "children":[]
+                    },
+
+                    //no
+                    "node3":{
+                        "dialogue": "oh ok.",
+                        "profile":"wolfKissing1",
+                        "textvoice":"lightVoice",
+                        "children":["node4"]
+                    },
+                    "node4":{
+                        "dialogue": "your adorable.",
+                        "profile":"wolfKissing1",
+                        "textvoice":"lightVoice",
+                        "children":[]
+                    },
                 },
 
                 "smexSceneMale":{

@@ -221,7 +221,7 @@ class NectarPlayerAndMiloDigestion extends defaultScene {
           setTimeout(function () {
             //call fade out after calling fadeoutfunction to set up the camera object fadeout function
 
-            console.log("activating fade out?");
+            //console.log("activating fade out?");
 
             that.fadeOutFunction();
             that.cameras.main.fadeOut(2000, 0, 0, 0);
@@ -259,7 +259,7 @@ class NectarPlayerAndMiloDigestion extends defaultScene {
           //call fade out after calling fadeoutfunction to set up the camera object fadeout function
 
           
-          console.log("activating fade out?");
+          //console.log("activating fade out?");
 
           that.fadeOutFunction();
           that.cameras.main.fadeOut(2000, 0, 0, 0);
@@ -279,7 +279,7 @@ class NectarPlayerAndMiloDigestion extends defaultScene {
           setTimeout(function () {
             //call fade out after calling fadeoutfunction to set up the camera object fadeout function
 
-            console.log("activating fade out?");
+            //console.log("activating fade out?");
 
             that.fadeOutFunction();
             that.cameras.main.fadeOut(2000, 0, 0, 0);
@@ -303,7 +303,7 @@ class NectarPlayerAndMiloDigestion extends defaultScene {
           setTimeout(function () {
             //call fade out after calling fadeoutfunction to set up the camera object fadeout function
 
-            console.log("activating fade out?");
+            //console.log("activating fade out?");
 
             that.fadeOutFunction();
             that.cameras.main.fadeOut(3000, 0, 0, 0);

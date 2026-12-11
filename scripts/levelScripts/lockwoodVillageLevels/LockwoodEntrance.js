@@ -43,9 +43,9 @@ class LockwoodEntrance extends defaultScene {
       this.load.spritesheet('tree_parrallax', 'assets/parrallax/Forest_Parrallax_Trees.png',{frameWidth: 1920 , frameHeight: 1920});
       this.load.spritesheet('ground_parrallax', 'assets/parrallax/Forest_Parrallax_Ground.png',{frameWidth: 1920 , frameHeight: 1920});
 
-      this.load.spritesheet('toBeContinued', 'assets/gameObjects/toBeContinued.png',{frameWidth: 933 , frameHeight: 216});
+      //this.load.spritesheet('toBeContinued', 'assets/gameObjects/toBeContinued.png',{frameWidth: 933 , frameHeight: 216});
 
-      this.load.spritesheet("lunalyst" , "assets/npcs/lunalyst.png" , {frameWidth: 273 , frameHeight: 228 });
+      //this.load.spritesheet("lunalyst" , "assets/npcs/lunalyst.png" , {frameWidth: 273 , frameHeight: 228 });
 
       this.load.audioSprite('forestSFX','audio/used-audio/forest-sounds/forest-sounds.json',[
         "audio/used-audio/forest-sounds/birds4.mp3"
@@ -120,18 +120,13 @@ class LockwoodEntrance extends defaultScene {
 
       this.initSavePoints(1406,1112-10);
 
-      this.toBeContinued = this.add.sprite(635,1035, "toBeContinued");
-      this.initSigns(635,1100,"generic","demoEnd",false);
-
-      this.toBeContinued.setScale(1/6);
+      
       
       this.initPortals(1306,1112-7,1642,503,"warpCaveOutside","ShadowCaveUpper");
       
       this.initPortals(785,1083-15,3566,728,"door2","LockwoodBridges",false);
 
       this.initPortals(1506,1112-8,968,600,"door2","DevRoom2");
-
-      this.initLunalyst(935,1083,'clearingTheWay');
 
       //code to handle value for spawning foraging objects.
       let foragingObject = {

@@ -17,7 +17,7 @@ class matangoRoot extends matangoRootCock {
         
         }else{
             let randomPref = Math.floor((Math.random() * 2));
-            console.log('randomPref',randomPref);
+            //console.log('randomPref',randomPref);
             if(randomPref === 0){
                 super(scene, xPos, yPos+22, sex, id, 20, 'mushroom-male-tf');
                 this.enemySex = 0;
@@ -381,7 +381,7 @@ class matangoRoot extends matangoRootCock {
                 temp.rightHand.playerGrabbed = true;
                 temp.scene.grabbed = true;
                 temp.scene.grabCoolDown = true;
-                console.log('player grabbed by this.rightHand');
+                //console.log('player grabbed by this.rightHand');
               }
           });
           this.rightHand.addColliderRef(collider1);
@@ -403,7 +403,7 @@ class matangoRoot extends matangoRootCock {
                 inventoryKeyEmitter.emit(inventoryKey.activateWindow,temp.scene);
                 
               }
-            console.log('temp.leftHand.grabCoolDown: ', temp.leftHand.grabCoolDown, " temp.scene.grabCoolDown: ",temp.scene.grabCoolDown);
+            //console.log('temp.leftHand.grabCoolDown: ', temp.leftHand.grabCoolDown, " temp.scene.grabCoolDown: ",temp.scene.grabCoolDown);
               if (temp.leftHand.grabCoolDown === false && temp.scene.grabCoolDown === false) {
                 //stop the velocity of the player
                 temp.scene.player1.mainHitbox.setVelocityX(0);
@@ -415,7 +415,7 @@ class matangoRoot extends matangoRootCock {
                 temp.leftHand.playerGrabbed = true;
                 temp.scene.grabbed = true;
                 temp.scene.grabCoolDown = true;
-                console.log('player grabbed by this.leftHand');
+                //console.log('player grabbed by this.leftHand');
               }
           });
           this.leftHand.addColliderRef(collider1);
@@ -473,7 +473,7 @@ class matangoRoot extends matangoRootCock {
 
                         //add on complete for that.
                         bossStart.on('complete', function (sound){
-                            console.log("starting entrance for matango root!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
+                            //console.log("starting entrance for matango root!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
                             //this.scene.initSoundEffect('nectarEntranceSFX','entranceLoop',0.3,'music');
                             this.scene.initSoundEffect('battleMyceliumSFX1','entrance',0.3,'music');
 
@@ -484,15 +484,15 @@ class matangoRoot extends matangoRootCock {
 
                             //add on complete for that.
                             entranceStart.on('complete', function (sound){
-                                console.log("starting main track for mushroom!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
+                                //console.log("starting main track for mushroom!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
                                 //this.scene.initSoundEffect('nectarEntranceSFX','entranceLoop',0.3,'music');
                                
-                                console.log("currentScene: ",currentScene);
+                                //console.log("currentScene: ",currentScene);
 
                                 if(currentScene !== null && currentScene !== undefined){
                                     currentScene.initSoundEffect('battleMyceliumSFX2','entranceLoop',0.3,'music');
                                 }else{
-                                    console.log("currentScene is null or undefined so saddly we cant play the music without crashing the game :( ");
+                                    //console.log("currentScene is null or undefined so saddly we cant play the music without crashing the game :( ");
                                 }
                                 
                                         
@@ -532,7 +532,7 @@ class matangoRoot extends matangoRootCock {
                 });
             //if the mushroom is poped out then do battle ai  
             }else if(this.poppedOut === true){
-                //console.log("this.turning: ",this.turning," this.attackCooldown: ",this.attackCooldown," this.isAttacking: ",this.isAttacking," this.knockdownCheck: ",this.knockdownCheck);
+                ////console.log("this.turning: ",this.turning," this.attackCooldown: ",this.attackCooldown," this.isAttacking: ",this.isAttacking," this.knockdownCheck: ",this.knockdownCheck);
                 //case where mushroom is not attacking
                 if(this.turning === false && this.attackCooldown === true){
                     this.turning = true;
@@ -956,19 +956,19 @@ class matangoRoot extends matangoRootCock {
                     //set a timeout to see if the player is knocked down.
                     let temp = this;
 
-                    console.log("activating knockdown grab timer out")
+                    //console.log("activating knockdown grab timer out")
                     this.turning = false;
 
                     setTimeout(function(){
 
-                        console.log("checking to see if player is still knockeddown.")
+                        //console.log("checking to see if player is still knockeddown.")
 
                         if(temp.scene.playerStuckGrabbedBy === "knockdown"){
 
-                            console.log("player is still knocked down.")
+                            //console.log("player is still knocked down.")
                             //temp.isAttacking = true;
                             if(temp.scene.player1.x > temp.x){
-                                console.log("player is on the right")
+                                //console.log("player is on the right")
                                 temp.rightHand.anims.play('handSink').once('animationcomplete', () => { 
 
                                     if(temp.scene.playerStuckGrabbedBy === "knockdown"){
@@ -981,7 +981,7 @@ class matangoRoot extends matangoRootCock {
                             });
                                 //temp.rightHand.handRise();
                             }else{
-                                console.log("player is on left")
+                                //console.log("player is on left")
                                 temp.leftHand.anims.play('handSink').once('animationcomplete', () => { 
 
                                     if(temp.scene.playerStuckGrabbedBy === "knockdown"){
@@ -997,11 +997,11 @@ class matangoRoot extends matangoRootCock {
 
                             //if so then send the correct hand to appear under the player and grab them.
                         }else{
-                            console.log("player is not knocked down any more");
+                            //console.log("player is not knocked down any more");
                         }
                     },2000);
 
-                    //console.log("player currently in knockdown logic.");
+                    ////console.log("player currently in knockdown logic.");
                 }else if(this.scene.playerStuckGrabbedBy !== "knockdown" && this.knockdownCheck === true ){
 
                     this.knockdownCheck = false;
@@ -1110,7 +1110,7 @@ class matangoRoot extends matangoRootCock {
     //simple idle function played when the player is grabbed by something that isnt this enemy.
     moveIdle() {
 
-        //console.log("matango root idle move function");
+        ////console.log("matango root idle move function");
         if(this?.rightHand?.returnedWithPlayerGrabbed === true){
             if(this.enemySex === 0){
                 this.grabType = "cock";
@@ -1151,7 +1151,7 @@ class matangoRoot extends matangoRootCock {
 
     resetVariables(){
         
-        //console.log("reseting boss veriables 44444444444444444444444444444444444444444444")
+        ////console.log("reseting boss veriables 44444444444444444444444444444444444444444444")
         this.flipX = false;
         this.struggleFree = false;
         this.playerBrokeFree = 0;
@@ -1210,7 +1210,7 @@ class matangoRoot extends matangoRootCock {
             //gets the hp value using a emitter
             healthEmitter.emit(healthEvent.returnHealth,playerHealthObject);
 
-            //console.log("playerHealthObject: ",playerHealthObject);
+            ////console.log("playerHealthObject: ",playerHealthObject);
 
             //hides the mobile controls in the way of the tab/skip indicator.
             controlKeyEmitter.emit(controlKeyEvent.toggleForStruggle, false);
@@ -1264,7 +1264,7 @@ class matangoRoot extends matangoRootCock {
                 //handle the defeated logic that plays defeated animations
                 this.playerIsDefeatedLogic(playerHealthObject);
             }
-            //console.log("playerHealthObject",playerHealthObject);
+            ////console.log("playerHealthObject",playerHealthObject);
             
         }
 
@@ -1515,12 +1515,12 @@ class matangoRoot extends matangoRootCock {
             //else if the mushroom has been defeated
             }
 
-            console.log("damage cool down:" + this.damageCoolDown);
+            //console.log("damage cool down:" + this.damageCoolDown);
             let that = this;
 
             setTimeout(function () {
                 that.damageCoolDown = false;
-                console.log("damage cool down:" + that.damageCoolDown);
+                //console.log("damage cool down:" + that.damageCoolDown);
                 that.clearTint();
             }, 500);
         }
@@ -1529,7 +1529,7 @@ class matangoRoot extends matangoRootCock {
     //handles damage types for blue enemy. get these damage types from the attack that hits the enemy
     calcDamage(slice, blunt, pierce, heat, lightning, cold,curse) {
         let prevHp = this.enemyHP;
-        console.log("slice " + slice + " blunt " + blunt + " pierce " + pierce + " heat " + heat + " lightning " + lightning + " cold " + cold);
+        //console.log("slice " + slice + " blunt " + blunt + " pierce " + pierce + " heat " + heat + " lightning " + lightning + " cold " + cold);
         if (slice > 0) {
             this.enemyHP -= (slice * 2);
         }
@@ -1560,7 +1560,7 @@ class matangoRoot extends matangoRootCock {
     //function to show off animation 
     animationGrab(){
 
-        //console.log(' activating cat view grab logic');
+        ////console.log(' activating cat view grab logic');
         if(this.grabType === "unbirth"){
             this.animationGrabUnbirth();
         }else if(this.grabType === "absorb"){

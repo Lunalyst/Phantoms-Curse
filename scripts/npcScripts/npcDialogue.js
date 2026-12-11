@@ -716,7 +716,7 @@ const npcDialogue = {
                         "children":["node4"]
                     },
                     "node4":{
-                        "dialogue": " past the bridge lies a castle. and beyone the castle, lies the village of lockwood.",
+                        "dialogue": " past the bridge lies lockwood village proper.",
                         "profile":"blank",
                         "textvoice":"default",
                         "children":["node5"]
@@ -728,22 +728,22 @@ const npcDialogue = {
                         "children":['node6']
                     },
                     "node6":{
-                        "dialogue": "but before that, a battle must take place!",
+                        "dialogue": "I\'m hoping to give milo a bit of a quest comming soon.",
                         "profile":"blank",
                         "textvoice":"default",
                         "children":['node7']
                     },"node7":{
-                        "dialogue": "but will your hero be able to save you in time? ",
+                        "dialogue": "along with working on the fast travel npc\'s, moff and autumn.",
                         "profile":"blank",
                         "textvoice":"default",
                         "children":['node8']
                     },"node8":{
-                        "dialogue": "find out next update.",
+                        "dialogue": "the two of which will have some fun iteractions and transport you through endo vore.",
                         "profile":"blank",
                         "textvoice":"default",
                         "children":['node9']
                     },"node9":{
-                        "dialogue": "but be warned this one may take me a while.",
+                        "dialogue": "thank you everyone for three years of fun! I cant wait to see where we go from here. even if december has been rough for me.",
                         "profile":"blank",
                         "textvoice":"default",
                         "children":[]
@@ -2544,13 +2544,13 @@ const npcDialogue = {
                         "textvoice":"batChirp",
                         "children":["node5"]
                     },"node5":{
-                        "dialogue": "Unfortinately, the gate to lockwood is closed.",
-                        "profile":"lunaKO",
+                        "dialogue": "I am glad to finally be back in lockwood, or at least the castle part of town.",
+                        "profile":"lunaHappy",
                         "textvoice":"batChirp",
                         "children":["node6"]
                     },"node6":{
-                        "dialogue": "maybe some day soon it will open.",
-                        "profile":"lunaStarEyes",
+                        "dialogue": "its nice relaxing in the garden. ",
+                        "profile":"lunaHappy",
                         "textvoice":"batChirp",
                         "children":[]
                     },
@@ -2612,28 +2612,23 @@ const npcDialogue = {
                         "textvoice":"batChirp",
                         "children":[]
                     },"node13":{
-                        "dialogue": "The door to Lockwood is currently close and I am not sure where everyone is. ",
+                        "dialogue": "It was built a while ago when the village was first founded.",
                         "profile":"lunaNeutral",
                         "textvoice":"batChirp",
                         "children":["node14"]
                     },"node14":{
-                        "dialogue": "I just get this feeling, that this is going to be the beginning of something special.",
-                        "profile":"lunaHappy",
+                        "dialogue": "Feral cursed sometimes try to cause problems, but its hard for most of them to get past our defences.",
+                        "profile":"lunaNeutral",
                         "textvoice":"batChirp",
                         "children":["node15"]
                     },"node15":{
-                        "dialogue": "I get the impression that your going to get yourself in danger. ",
+                        "dialogue": "Lockwood is a safe place for anyone who still have there sense of self intact.",
                         "profile":"lunaFingerTouch",
                         "textvoice":"batChirp",
                         "children":["node16"]
                     },"node16":{
-                        "dialogue": "and when all hope seems lost... ",
-                        "profile":"lunaNeutral",
-                        "textvoice":"batChirp",
-                        "children":["node17"]
-                    },"node17":{
-                        "dialogue": "someone will be there for you, in your time of need. ",
-                        "profile":"lunaStarEyes",
+                        "dialogue": "even if the feral cursed make that difficult from time to time.",
+                        "profile":"lunaKO",
                         "textvoice":"batChirp",
                         "children":[]
                     }

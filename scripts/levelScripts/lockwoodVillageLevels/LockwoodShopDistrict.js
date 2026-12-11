@@ -38,7 +38,16 @@ class LockwoodShopDistrict extends defaultScene {
       this.load.image("lockwood_shop_district_source_map" , "assets/tiledMap/LockWood/Lockwood_Shop_District_Tileset/Lockwood_Shop_District_Tileset.png");
       this.load.tilemapTiledJSON("lockwood_shop_district_map" , "assets/tiledMap/LockWood/Lockwood_Shop_District_Tileset/Lockwood_Shop_District.json");
       
-      this.load.spritesheet('Clearing_Background',  'assets/backgrounds/Clearing_Background.png',{frameWidth: 2700 , frameHeight: 1800});
+      //this.load.spritesheet('Clearing_Background',  'assets/backgrounds/Clearing_Background.png',{frameWidth: 2700 , frameHeight: 1800});
+
+      this.load.spritesheet('backgroundForestRavineLevelTopMissing',  'assets/backgrounds/Forest_Background_Static_Missing_Top.png',{frameWidth: backgroundW , frameHeight: backgroundH});
+      
+      this.load.spritesheet('Hills_Background_Static',  'assets/backgrounds/Hills_Background_Static.png',{frameWidth: backgroundW , frameHeight: backgroundH});
+      
+      this.load.spritesheet('Hills_Far_Background_Static',  'assets/backgrounds/Hills_Far_Background_Static.png',{frameWidth: backgroundW*2 , frameHeight: backgroundH});
+      
+      this.load.spritesheet('Sky_Background_Static',  'assets/backgrounds/Sky_Background_Static.png',{frameWidth: backgroundW , frameHeight: backgroundH});
+      
 
       this.load.spritesheet('tree_parrallax', 'assets/parrallax/Forest_Parrallax_Trees.png',{frameWidth:1920 ,frameHeight: 1920});
       this.load.spritesheet('ground_parrallax', 'assets/parrallax/Forest_Parrallax_Ground.png',{frameWidth: 1920 , frameHeight: 1920});
@@ -344,12 +353,34 @@ class LockwoodShopDistrict extends defaultScene {
         this.playerPreviousX = this.player1.x;
         this.playerPreviousY = this.player1.y;
 
-        this.backroundXOrigin = 2360;
-        this.backroundYOrigin = 500;
+        this.backroundXOrigin = 2100;
+        this.backroundYOrigin = 785;
+
+        this.backround2 = this.add.tileSprite(this.backroundXOrigin+200, 300, 12*backgroundW, backgroundH, "Sky_Background_Static");
+        this.backround2.setDepth(-50);
+        this.backround2.setScrollFactor(0.6);
+        
+        this.backround3 = this.add.tileSprite(this.backroundXOrigin+200, 280, 6*backgroundW * 2, backgroundH, "Hills_Far_Background_Static");
+        this.backround3.setDepth(-50);
+        this.backround3.setScrollFactor(0.7);
+        this.backround3.setTint(0xAAAAAAa);
+
+        this.backround1 = this.add.tileSprite(this.backroundXOrigin, 400, 12*backgroundW, backgroundH, "Hills_Background_Static");
+        this.backround1.setDepth(-50);
+        this.backround1.setScrollFactor(0.7);
+
+       
          
-        this.backround = this.add.tileSprite(this.backroundXOrigin, this.backroundYOrigin, 6*2700,1800 , "Clearing_Background");
-        this.backround.setDepth(-50);
-        this.backround.setScale(1/3);
+        this.backroundLeft = this.add.tileSprite(0, this.backroundYOrigin, 6*backgroundW, backgroundH, "backgroundForestRavineLevelTopMissing");
+        this.backroundLeft.setDepth(-50);
+        this.backroundLeft.setScrollFactor(0.9);
+
+        this.backroundRight = this.add.tileSprite(3000, this.backroundYOrigin, 6*backgroundW, backgroundH, "backgroundForestRavineLevelTopMissing");
+        this.backroundRight.setDepth(-50);
+        this.backroundRight.setScrollFactor(0.9);
+
+        
+
         //original pos - player pos * scrol factor
 
         this.parrallax1XOrigin = 3600;
@@ -436,14 +467,14 @@ class LockwoodShopDistrict extends defaultScene {
         this.backgroundRangeRight(this.parrallax2,this.parrallax2XOrigin,200,0.5);
         this.backgroundRangeRight(this.parrallax3,this.parrallax3XOrigin,200,0.5);
         this.backgroundRangeRight(this.parrallax4,this.parrallax4XOrigin,200,0.5);
-        this.backgroundRangeRight(this.backround,this.backroundXOrigin,1000,0.7);
+        //this.backgroundRangeRight(this.backround,this.backroundXOrigin,1000,0.7);
        
       }else if(this.playerPreviousX > this.player1.x && this.player1.x !== this.playerPreviousX ){
         this.backgroundRangeLeft(this.parrallax1,this.parrallax1XOrigin,200,0.5);
         this.backgroundRangeLeft(this.parrallax2,this.parrallax2XOrigin,200,0.5);
         this.backgroundRangeLeft(this.parrallax3,this.parrallax3XOrigin,200,0.5);
         this.backgroundRangeLeft(this.parrallax4,this.parrallax4XOrigin,200,0.5);
-        this.backgroundRangeLeft(this.backround,this.backroundXOrigin,1000,0.7);
+        //this.backgroundRangeLeft(this.backround,this.backroundXOrigin,1000,0.7);
         
       }
     
@@ -454,11 +485,11 @@ class LockwoodShopDistrict extends defaultScene {
       if( this.playerPreviousY < this.player1.y && this.player1.y !== this.playerPreviousY){
         this.backgroundRangeUp(this.parrallax1,this.parrallax1YOrigin,90,0.1);
         this.backgroundRangeUp(this.parrallax2,this.parrallax2YOrigin,90,0.1);
-        this.backgroundRangeUp(this.backround,this.backroundYOrigin,90,0.3);
+        //this.backgroundRangeUp(this.backround,this.backroundYOrigin,90,0.3);
       }else if(this.playerPreviousY > this.player1.y && this.player1.y !== this.playerPreviousY){
         this.backgroundRangeDown(this.parrallax1,this.parrallax1YOrigin,90,0.1);
         this.backgroundRangeDown(this.parrallax2,this.parrallax2YOrigin,90,0.1);
-        this.backgroundRangeDown(this.backround,this.backroundYOrigin,30,0.3);
+        //this.backgroundRangeDown(this.backround,this.backroundYOrigin,30,0.3);
       }
       //updates the y values stored every tick 
       this.playerPreviousY = this.player1.y;

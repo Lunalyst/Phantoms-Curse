@@ -48,6 +48,7 @@ class LockwoodCenter extends defaultScene {
 
       this.load.spritesheet('Lockwood_Brick_Wall', 'assets/parrallax/Lockwood_Brick_Wall.png',{frameWidth: 960 , frameHeight: 960});
 
+      this.load.spritesheet("lunalyst" , "assets/npcs/lunalyst.png" , {frameWidth: 273 , frameHeight: 228 });
 
       this.load.spritesheet("chiaki" , "assets/npcs/chiaki.png" , {frameWidth: 393 , frameHeight: 393 });
       
@@ -60,6 +61,10 @@ class LockwoodCenter extends defaultScene {
       this.load.audioSprite('forestThemeSFX','audio/used-audio/forest-theme-sounds/forest-theme-sounds.json',[
         "audio/used-audio/forest-theme-sounds/Hare-Raising Harmonies by Gangstalka.mp3"
       ]);
+
+      this.load.spritesheet('toBeContinued', 'assets/gameObjects/toBeContinued.png',{frameWidth: 933 , frameHeight: 216});
+
+      
 
     }
 
@@ -137,21 +142,28 @@ class LockwoodCenter extends defaultScene {
       //this.initPortals(322,728-8,785,0,"warpCaveInside","LockwoodShopDistrict",false);
 
       this.initSigns(1297+320,728+18,"generic","lockwoodEntranceSign",false);
+
+      this.toBeContinued = this.add.sprite(500,688, "toBeContinued");
+      this.initSigns(500,688 + 35,"generic","demoEnd",false);
+
+      this.toBeContinued.setScale(1/6);
+
+      this.initLunalyst(1863,728+3,'clearingTheWay');
       
       //this.initSavePoints(1099,728-10);
 
       //this.initSavePoints(1805,728-10);
 
 
-      this.chiaki = this.add.sprite(1787, 728-17, "chiaki");
+      /*this.chiaki = this.add.sprite(1787, 728-17, "chiaki");
       this.chiaki.anims.create({ key: 'idle', frames: this.anims.generateFrameNames('chiaki', { start: 0, end: 3 }), frameRate: 7, repeat: -1 });
       this.chiaki.anims.play("idle", true);
-      this.chiaki.setScale(1/3);
+      this.chiaki.setScale(1/3);*/
 
-      this.Siracle = this.add.sprite(1075, 728-21, "Siracle");
+      /*this.Siracle = this.add.sprite(1075, 728-21, "Siracle");
       this.Siracle.anims.create({ key: 'idle', frames: this.anims.generateFrameNames('Siracle', { start: 0, end: 3 }), frameRate: 7, repeat: -1 });
       this.Siracle.anims.play("idle", true);
-      this.Siracle.setScale(1/3);
+      this.Siracle.setScale(1/3);*/
 
       //time out function to spawn enemys. if they are not delayed then the physics is not properly set up on them.
       let thisScene = this;
@@ -210,7 +222,7 @@ class LockwoodCenter extends defaultScene {
         this.defaultUpdate();
       }
       
-      this.checkPlayerLeftWarp(322,"LockwoodShopDistrict",3464,728);
+      //this.checkPlayerLeftWarp(322,"LockwoodShopDistrict",3464,728);
         //console.log("this.player1.x: "+this.player1.x+" this.player1.y: "+this.player1.y);
       
        //updates the x value of the scrolling backround.

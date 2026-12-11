@@ -317,7 +317,7 @@ class lunalyst extends npc{
           },this);
 
           //create dialogue buttons for player choice
-          this.scene.npcChoice4 = new makeText(this.scene,this.scene.sceneTextBox.x-280,this.scene.sceneTextBox.y-200,'charBubble',"doors closed?",true);
+          this.scene.npcChoice4 = new makeText(this.scene,this.scene.sceneTextBox.x-280,this.scene.sceneTextBox.y-200,'charBubble',"whats up with this castle?",true);
           this.scene.npcChoice4.textWob();
           this.scene.npcChoice4.setScrollFactor(0);
           this.scene.npcChoice4.addHitbox();

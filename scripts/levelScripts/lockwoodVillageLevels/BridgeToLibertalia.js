@@ -224,7 +224,7 @@ class BridgeToLibertalia extends defaultScene {
 
       this.checkPlayerLeftWarp(320,"LockwoodEntrance",2076,1080);
 
-      this.checkPlayerRightWarp(2078,"swampEntrance",630,536);
+      //this.checkPlayerRightWarp(2078,"swampEntrance",630,536);
       
       if(  430 > this.player1.y){
         this.processMap.layer0.setDepth(9);

@@ -207,11 +207,11 @@ class titleScreen extends defaultScene {
             
             
             //displays the current game version
-            this.version = new makeText(this,this.screenWidth-230,this.screenHeight-25,'charBubble',"Alpha V0.30.08");
+            this.version = new makeText(this,this.screenWidth-230 - 70,this.screenHeight-25,'charBubble',"Alpha V0.30.09");
             this.version.visible = true;
             this.version.setDepth(51);
 
-            this.versionName = new makeText(this,this.screenWidth-230,this.screenHeight,'charBubble',"HAPPY HALLOWEEN!");
+            this.versionName = new makeText(this,this.screenWidth-230 - 70,this.screenHeight,'charBubble',"In Your Time Of Need");
             this.versionName.visible = true;
             this.versionName.setDepth(51);
 

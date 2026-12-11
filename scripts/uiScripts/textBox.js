@@ -266,6 +266,8 @@ class textBox extends Phaser.GameObjects.Container{
           //check to see if npc flag needs incrementing.
           this.incNPCState();
 
+          //this.scene.player1.lockedInIdialogue = false;
+
           //since we just closed the text box set a short time out shorter then the dialogue array that resets the finished value in that npc.
           let tempNPC = this.npcRef;
             setTimeout(function(){

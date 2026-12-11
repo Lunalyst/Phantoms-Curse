@@ -326,7 +326,9 @@ healthEmitter.emit(healthEvent.returnHealth,playerHealthObject);
 
         //console.log("resetting full reduction timer")
         tempPlayer.fullReductionTimer = false;
-        healthEmitter.emit(healthEvent.reduceFull,1);
+        if(tempPlayer.scene.isPaused === false){
+          healthEmitter.emit(healthEvent.reduceFull,1);
+        }
         
       }, 4000);
       

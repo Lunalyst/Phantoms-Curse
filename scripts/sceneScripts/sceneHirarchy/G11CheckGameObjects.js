@@ -7,7 +7,7 @@ class G11CheckGameObjects extends G10CheckNPCS {
   checkWarp(location) {
     //console.log("checking warp");
     //applies a function to each portal object in the scene
-
+    console.log("this.player1.lockedInIdialogue: ",this.player1.lockedInIdialogue);
     if(this.player1.lockedInIdialogue === false){
       this.portals.children.each(function (tempPortal){
       //if player overlaps with portal then it its safe to warp and it sets the active id to that portals id.

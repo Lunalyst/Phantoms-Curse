@@ -257,11 +257,12 @@ class textBox extends Phaser.GameObjects.Container{
           this.textBoxActivationCoolDown = true;
           this.progressionAmount = 0;
 
+          console.log("finishing dialogue! : this.scene.player1.lockedInIdialogue", this.scene.player1.lockedInIdialogue);
+
           //attempt to add flag to player data if its set. 
           this.addFlag();
 
-          // chenge the player1 variable to let the game know that we are no longer
-          this.scene.player1.lockedInIdialogue = false;
+          console.log("now reseting variable : this.scene.player1.lockedInIdialogue", this.scene.player1.lockedInIdialogue);
           //check to see if npc flag needs incrementing.
           this.incNPCState();
 
@@ -283,6 +284,8 @@ class textBox extends Phaser.GameObjects.Container{
           setTimeout(function(){
             tempTextBox.completedText = false;
             tempTextBox.textBoxActivationCoolDown = false;
+             // chenge the player1 variable to let the game know that we are no longer
+            tempTextBox.scene.player1.lockedInIdialogue = false;
           },1000); 
         }
       }

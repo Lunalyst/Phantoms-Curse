@@ -114,7 +114,7 @@ class DeaughsRoom extends defaultScene {
       //this sets up the text box which will be used by the signs to display text.
       this.setUpTextBox();
 
-      this.initPortalsWithTransparency(774,728+25,487,760,"door2","WaitingRoom",0.75);
+      this.initPortalsWithTransparency(704,728+25,487,760,"door2","WaitingRoom",0.75);
 
       //sets up enemy colliders and groups
       this.setUpEnemyCollider(this.enemyGroupArray);
@@ -132,7 +132,7 @@ class DeaughsRoom extends defaultScene {
 
       this.storageRoomDoor = this.initPortals(1024,728+25,578,760,"door2","StorageRoom");
 
-      this.initSavePoints(669,760-10);
+      this.initSavePoints(775,760-10);
 
       let lab1 = {
         flagToFind: "labEncounter1Flag1",

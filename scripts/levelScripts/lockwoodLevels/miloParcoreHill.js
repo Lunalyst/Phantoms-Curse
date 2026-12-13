@@ -35,9 +35,18 @@ class MiloParcoreHill extends defaultScene {
       this.setUpEnemyPreload(this.enemyGroupArray);
 
       this.load.image("forest_source_map" , "assets/tiledMap/LockWood/Forest_Tileset/Forest_Tileset.png");
-      this.load.tilemapTiledJSON("home_map" , "assets/tiledMap/LockWood/Forest_Tileset/Player_Home.json");
+      this.load.tilemapTiledJSON("milo_parcore_map" , "assets/tiledMap/LockWood/Forest_Tileset/Milo_Parcore_Hill.json");
 
-      this.load.spritesheet('backgroundForestRavineLevel',  'assets/backgrounds/Forest_Background_Static.png',{frameWidth: backgroundW , frameHeight: backgroundH});
+      this.load.spritesheet('Hills_Background_Static',  'assets/backgrounds/Hills_Background_Static.png',{frameWidth: backgroundW , frameHeight: backgroundH});
+      
+      this.load.spritesheet('Hills_Far_Background_Static',  'assets/backgrounds/Hills_Far_Background_Static.png',{frameWidth: backgroundW*2 , frameHeight: backgroundH});
+      
+      this.load.spritesheet('Hills_Far_Background_Lockwood_Static',  'assets/backgrounds/Hills_Far_Background_Lockwood_Static.png',{frameWidth: backgroundW*2 , frameHeight: backgroundH});
+      
+      this.load.spritesheet('Sky_Background_Static',  'assets/backgrounds/Sky_Background_Static.png',{frameWidth: backgroundW , frameHeight: backgroundH});
+      
+
+      this.load.spritesheet('backgroundForestRavineLevelMissingTop',  'assets/backgrounds/Forest_Background_Static_Missing_Top.png',{frameWidth: backgroundW , frameHeight: backgroundH});
       this.load.spritesheet('tree_parrallax', 'assets/parrallax/Forest_Parrallax_Trees.png',{frameWidth: 1920 , frameHeight: 1920});
       this.load.spritesheet('ground_parrallax', 'assets/parrallax/Forest_Parrallax_Ground.png',{frameWidth: 1920 , frameHeight: 1920});
 
@@ -64,13 +73,13 @@ class MiloParcoreHill extends defaultScene {
       this.grabbed = false;
 
       //creates tileset
-      this.setUpTileSet("home_map","Forest_Tileset","forest_source_map");
+      this.setUpTileSet("milo_parcore_map","Forest_Tileset","forest_source_map");
     
       //creates player object
       this.setUpPlayer();
 
       //adds looping sound effect.
-      this.initLoopingSound('forestSFX','forest',1,"ambience");
+      //this.initLoopingSound('forestSFX','forest',1,"ambience");
 
       //sets up the player key prompts for when the player is grabbed
       this.setUpKeyPrompts();
@@ -111,18 +120,10 @@ class MiloParcoreHill extends defaultScene {
 
       //this.initSigns(813,1757+12,"generic","tutorialCabin");
 
-      this.initPortals(390,1904,1777,541,"warpCaveOutside","tutorialCaveLevel");
-
-      this.initPortals(1504,1264,500,605,"door1","HomeInterior1");
-
-      this.initPortals(2566,1373-13,343,829,"warpCaveOutside","TestCave");
-
-      this.initPortals(281,1277-13,1570,829,"warpCaveOutside","caveToSunflowers1");
-
-      this.initPortals(1470,1725-13,637,605,"door2","DevRoom1");
+      
 
       //code to handle value for spawning foraging objects.
-      let foragingObject = {
+      /*let foragingObject = {
         keyToFind: this.playerLocation,
         foundKey: false,
         abundance: 100
@@ -146,11 +147,12 @@ class MiloParcoreHill extends defaultScene {
 
       if(this.calculateForagingPointSpawn(foragingObject.abundance, 30)){
         this.initForagingPoint(1724,1752,forageItem,1,3,20);
-      }
+      }*/
 
-      this.initFastTravelPoint(2070, 1336,'default');
+      this.initSavePoints(502,1976-10);
 
-      this.initSavePoints(2199,1336-10);
+      this.initPortals(339,1976-8,657,728,"warpCaveOutside","sunFlowerField");
+
 
       //time out function to spawn enemys. if they are not delayed then the physics is not properly set up on them.
       let thisScene = this;
@@ -171,23 +173,43 @@ class MiloParcoreHill extends defaultScene {
         this.playerPreviousY = this.player1.y;
 
         this.backroundXOrigin = 1000;
-        this.backroundYOrigin = 650;
-        this.backround = this.add.tileSprite(this.backroundXOrigin, this.backroundYOrigin, 12*backgroundW, backgroundH, "backgroundForestRavineLevel");
+        this.backroundYOrigin = 950;
+
+        this.backround3 = this.add.tileSprite(this.backroundXOrigin, this.backroundYOrigin-800, 12*backgroundW, backgroundH, "Sky_Background_Static");
+        this.backround3.setDepth(-50);
+        this.backround3.setScrollFactor(0.6);
+
+        //this.testback = this.add.sprite(1904, 600, "Hills_Far_Background_Lockwood_Static");
+
+        this.backround2 = this.add.tileSprite(this.backroundXOrigin, this.backroundYOrigin-800, 12*backgroundW, backgroundH, "Hills_Far_Background_Lockwood_Static");
+        this.backround2.setDepth(-50);
+        this.backround2.setScrollFactor(0.6);
+
+        this.backround1 = this.add.tileSprite(this.backroundXOrigin, this.backroundYOrigin-500, 12*backgroundW, backgroundH, "Hills_Background_Static");
+        this.backround1.setDepth(-50);
+        this.backround1.setScrollFactor(0.6);
+
+        this.backround = this.add.tileSprite(this.backroundXOrigin, this.backroundYOrigin, 12*backgroundW, backgroundH, "backgroundForestRavineLevelMissingTop");
         this.backround.setDepth(-50);
         this.backround.setScrollFactor(0.6);
+
+        this.testback = this.add.sprite(1800, 600, "backgroundForestRavineLevelMissingTop");
+        this.testback.setScrollFactor(0.6);
+
+        this.testback1 = this.add.sprite(1480, 600, "backgroundForestRavineLevelMissingTop");
+        this.testback1.setScrollFactor(0.6);
         //original pos - player pos * scrol factor
 
         this.parrallax1XOrigin = 1500;
-        this.parrallax1YOrigin = 1000;
-        this.parrallax1 = this.add.tileSprite(1500, 1100, 1920*6 ,1920, "tree_parrallax");
+        this.parrallax1YOrigin = 1500;
+        this.parrallax1 = this.add.tileSprite(1500, this.parrallax1YOrigin, 1920*6 ,1920, "tree_parrallax");
         this.parrallax1.setScale(1/3);
         this.parrallax1.setDepth(-50);
         this.parrallax1.setTint(0x444444);
         this.parrallax1.setScrollFactor(0.9);
 
         this.parrallax2XOrigin = 1500;
-        this.parrallax2YOrigin = 1000+600;
-        this.parrallax2 = this.add.tileSprite(1500, 1100+600, 1920*6 ,1920, "ground_parrallax");
+        this.parrallax2 = this.add.tileSprite(1500, this.parrallax1YOrigin+600, 1920*6 ,1920, "ground_parrallax");
         this.parrallax2.setScale(1/3);
         this.parrallax2.setDepth(-50);
         this.parrallax2.setTint(0x444444);

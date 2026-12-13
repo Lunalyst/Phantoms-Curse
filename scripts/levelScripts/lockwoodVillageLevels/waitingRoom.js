@@ -123,7 +123,7 @@ class WaitingRoom extends defaultScene {
 
       this.initSigns(579,760+21,"question","The Curse Mark Plague",false,"readCurseMarkPlague");
 
-      this.wolfDoor = this.initPortals(487,728+25,774,760,"door2","DeaughsRoom");
+      this.wolfDoor = this.initPortals(487,728+25,704,760,"door2","DeaughsRoom");
 
       let flag1 = {
         flagToFind: "labEncounter1Flag5",

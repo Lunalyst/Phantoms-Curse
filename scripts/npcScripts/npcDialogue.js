@@ -3101,7 +3101,7 @@ const npcDialogue = {
                         "children":["node10"]
                     },
                     "node10":{
-                        "dialogue": "There hanging on by just a thread.",
+                        "dialogue": "They\'re hanging on by just a thread.",
                         "profile":"miloNeutral",
                         "textvoice":"trumpet",
                         "children":["node11"]
@@ -3125,7 +3125,7 @@ const npcDialogue = {
                         "children":["node14"]
                     },
                     "node14":{
-                        "dialogue": "There a lot cuter up close....",
+                        "dialogue": "They\'re a lot cuter up close....",
                         "profile":"miloblush2",
                         "textvoice":"trumpet",
                         "children":["node15"]

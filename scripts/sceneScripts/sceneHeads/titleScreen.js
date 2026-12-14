@@ -426,7 +426,9 @@ class titleScreen extends defaultScene {
 
                 //background definition.
 
-                this.backround = this.add.tileSprite(this.screenWidth/2 - 0, -500, 2*backgroundW, backgroundH, "titleBackground");
+                this.backround = new notCrappyTileSprite(this,300, -530,backgroundW,"titleBackground", 2, -50, 1);
+        
+                //this.backround = this.add.tileSprite(this.screenWidth/2 - 0, -500, 2*backgroundW, backgroundH, "titleBackground");
                 this.backround.setScale(3);
         
                 //this.backround.setScale(1.1);

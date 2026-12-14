@@ -108,10 +108,8 @@ class sunFlowerField extends defaultScene {
 
       this.backroundXOrigin = 3000;
       this.backroundYOrigin = 500;
-      this.backround = this.add.tileSprite(this.backroundXOrigin, this.backroundYOrigin, 20*backgroundW, backgroundH, "backgroundSunflowerLevel");
-      this.backround.setDepth(-49);
-      //this.backround.setScale(0.7);
-      this.backround.setScrollFactor(0.6);
+      
+      this.background = new notCrappyTileSprite(this,0, this.backroundYOrigin+60,backgroundW,"backgroundSunflowerLevel", 20, -49, 0.7);
 
       this.parrallax1XOrigin = 3000;
       this.parrallax1YOrigin = 1290-450;
@@ -134,7 +132,7 @@ class sunFlowerField extends defaultScene {
 
       this.fakeWarp2 = new fakeWarp(this,657,728-8,'warpCaveOutsideRubble');
 
-      this.initPortals(657,728-8,339,1976,"warpCaveOutside","MiloParcoreHill");
+      //this.initPortals(657,728-8,339,1976,"warpCaveOutside","MiloParcoreHill");
 
       //this.fakeWarp2 = new fakeWarp(this,885,1469-416-13,'warpCaveOutsideRubble');
 

@@ -253,9 +253,7 @@ class dreamForest extends defaultScene {
         this.setUpDefaultTimeOuts();
 
         this.initDreamviewerBackground(500, 470,12,1);
-        /*this.backround = this.add.tileSprite(1000, 300, 1400*4, 664*2, "dreamBackground");
-        this.backround.setDepth(-50);
-        this.backround.setScale(1);*/
+        
     }
 
     update(){

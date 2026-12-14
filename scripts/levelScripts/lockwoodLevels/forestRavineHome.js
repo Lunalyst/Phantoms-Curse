@@ -172,10 +172,8 @@ class ForestRavineHome extends defaultScene {
 
         this.backroundXOrigin = 1000;
         this.backroundYOrigin = 650;
-        this.backround = this.add.tileSprite(this.backroundXOrigin, this.backroundYOrigin, 12*backgroundW, backgroundH, "backgroundForestRavineLevel");
-        this.backround.setDepth(-50);
-        this.backround.setScrollFactor(0.6);
-        //original pos - player pos * scrol factor
+
+        this.background = new notCrappyTileSprite(this,0, this.backroundYOrigin+100,backgroundW,"backgroundForestRavineLevel", 12, -50, 0.7);
 
         this.parrallax1XOrigin = 1500;
         this.parrallax1YOrigin = 1000;

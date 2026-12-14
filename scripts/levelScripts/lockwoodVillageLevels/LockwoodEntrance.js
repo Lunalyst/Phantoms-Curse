@@ -187,9 +187,8 @@ class LockwoodEntrance extends defaultScene {
 
         this.backroundXOrigin = 1700;
         this.backroundYOrigin = 550;
-        this.backround = this.add.tileSprite(this.backroundXOrigin, this.backroundYOrigin, 12*backgroundW, backgroundH, "backgroundForestRavineLevel");
-        this.backround.setDepth(-50);
-        this.backround.setScrollFactor(0.8);
+
+        this.background = new notCrappyTileSprite(this,0, this.backroundYOrigin,backgroundW,"backgroundForestRavineLevel", 20, -50, 0.7);
 
         //original pos - player pos * scrol factor
 

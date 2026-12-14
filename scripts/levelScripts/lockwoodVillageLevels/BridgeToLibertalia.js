@@ -192,9 +192,8 @@ class BridgeToLibertalia extends defaultScene {
         this.backroundXOrigin = 1000;
         this.backroundYOrigin = 50;
          
-        this.backround = this.add.tileSprite(this.backroundXOrigin, this.backroundYOrigin, 12*backgroundW, backgroundH, "backgroundForestRavineLevel");
-        this.backround.setDepth(-50);
-        this.backround.setScrollFactor(.6);
+        this.background = new notCrappyTileSprite(this,0, this.backroundYOrigin,backgroundW,"backgroundForestRavineLevel", 20, -50, 0.7);
+
         //original pos - player pos * scrol factor
 
         this.parrallax1XOrigin = 500;

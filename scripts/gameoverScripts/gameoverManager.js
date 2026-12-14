@@ -338,10 +338,8 @@ class gameoverManager extends A3SoundEffects {
         
         this.mapOfLocationPreloads = {
             forestGameover: function forestGameover() {
-                //let backround = tempSceneRef.add.sprite(450, 120, "backgroundForestRavineLevel");
-
-                let backround = tempSceneRef.add.tileSprite(450, 120, 14*backgroundW, backgroundH, "backgroundForestRavineLevel");
-                backround.setDepth(-50);
+                
+                let backround = new notCrappyTileSprite(tempSceneRef,450, 120,backgroundW,"backgroundForestRavineLevel", 3, -50, 0.6);
                 tempSceneRef.lightingSystemActive = false;
 
                 tempSceneRef.processMap.tilesetNameInTiled = "Forest_Tileset";
@@ -500,8 +498,9 @@ class gameoverManager extends A3SoundEffects {
 
             pumpkinGameover: function pumpkinGameover() {
 
-                let backround = tempSceneRef.add.tileSprite(450, 120, 14*backgroundW, backgroundH, "backgroundForestRavineLevel");
-                backround.setDepth(-50);
+                let backround = new notCrappyTileSprite(tempSceneRef,450, 120,backgroundW,"backgroundForestRavineLevel", 3, -50, 0.6);
+                
+                //backround.setDepth(-50);
                 tempSceneRef.parrallax1XOrigin = 500;
                 tempSceneRef.parrallax1YOrigin = 0;
                 tempSceneRef.parrallax1 = tempSceneRef.add.tileSprite(tempSceneRef.parrallax1XOrigin, tempSceneRef.parrallax1YOrigin, 1920*6 ,1920, "tree_parrallax");

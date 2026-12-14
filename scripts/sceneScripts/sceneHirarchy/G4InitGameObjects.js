@@ -683,20 +683,16 @@ class G4InitGameObjects extends G3SetupCollisionFunctions {
 
   initDreamviewerBackground(x,y,width,height){
 
-    this.backround = this.add.tileSprite(x,y, width * backgroundW, height * backgroundH, "dreamBackground");
+    /*this.backround = this.add.tileSprite(x,y, width * backgroundW, height * backgroundH, "dreamBackground");
     this.backround.setDepth(-50);
-    this.backround.setScrollFactor(.6);
+    this.backround.setScrollFactor(.6);*/
 
-    /*this.anims.create({key: '0',frames: this.anims.generateFrameNames('dreamBackground', { start: 0, end: 0 }),frameRate: 1,repeat: -1});
-    this.anims.create({key: '1',frames: this.anims.generateFrameNames('dreamBackground', { start: 1, end: 1 }),frameRate: 1,repeat: -1});
-    this.anims.create({key: '2',frames: this.anims.generateFrameNames('dreamBackground', { start: 2, end: 2 }),frameRate: 1,repeat: -1});
-    this.anims.create({key: '3',frames: this.anims.generateFrameNames('dreamBackground', { start: 3, end: 3 }),frameRate: 1,repeat: -1});
+    this.backround = new notCrappyTileSprite(this,x,y,backgroundW,"dreamBackground", width, -50, 0.6);
 
+  }
 
-
-    if(1){
-      this.backround.anims.play("0",true);
-    }*/
+  // takes x y start point, tilewidth and height, number of tiles horizontally, the depth of the sprite and its scroll factor.
+  initNotCrappyTileSprite(x,y,tileW,tileH,spriteKey,numberOfTiles,Depth,scrollFactor){
 
   }
 

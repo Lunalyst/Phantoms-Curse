@@ -147,10 +147,9 @@ class PondForest extends defaultScene {
       this.setUpTextBox();
 
       this.backroundXOrigin = 1500;
-      this.backroundYOrigin = 400;
-      this.backround = this.add.tileSprite(this.backroundXOrigin, this.backroundYOrigin, 20*backgroundW, backgroundH, "backgroundForestRavineLevel");
-      this.backround.setDepth(-50);
-      this.backround.setScrollFactor(.6);
+      this.backroundYOrigin = 350;
+
+      this.background = new notCrappyTileSprite(this,0, this.backroundYOrigin+100,backgroundW,"backgroundForestRavineLevel", 20, -50, 0.7);
 
       this.parrallax1XOrigin = 3000;
       this.parrallax1YOrigin = 400;

@@ -101,11 +101,7 @@ class sunFlowerCave extends defaultScene {
       this.skybackround = this.add.tileSprite(1500, -1740, 7*1024, 6*1024, "backgroundSkyLevel");
       this.skybackround.setDepth(-50);
       this.skybackround.setTint(0xd3d3d3);
-
-      this.backround = this.add.tileSprite(3000, 1370, 7*1152, 765, "backgroundSunflowerLevel");
-      this.backround.setDepth(-51);
-      this.backround.setScale(0.7);
-      this.backround.setTint(0xd3d3d3);
+    
 
       this.initSavePoints(5490-4160,893-14);
 

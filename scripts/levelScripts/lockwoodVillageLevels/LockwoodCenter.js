@@ -183,8 +183,9 @@ class LockwoodCenter extends defaultScene {
         this.backroundXOrigin = 860;
         this.backroundYOrigin = 340;
          
-        this.backround = this.add.tileSprite(this.backroundXOrigin, this.backroundYOrigin, 12*backgroundW, backgroundH, "backgroundForestRavineLevel");
-        this.backround.setDepth(-50);
+        this.background = new notCrappyTileSprite(this,0, this.backroundYOrigin,backgroundW,"backgroundForestRavineLevel", 20, -50, 0.7);
+        
+       
         //original pos - player pos * scrol factor
 
         this.parrallax1XOrigin = 3000-1290;
@@ -193,6 +194,7 @@ class LockwoodCenter extends defaultScene {
         this.parrallax1.setScale(1/3);
         this.parrallax1.setDepth(-50);
         this.parrallax1.setTint(0x303030);
+        this.parrallax1.setScrollFactor(.9);
 
         this.parrallax2XOrigin = 3000-1290;
         this.parrallax2YOrigin = 530+600;
@@ -200,6 +202,7 @@ class LockwoodCenter extends defaultScene {
         this.parrallax2.setScale(1/3);
         this.parrallax2.setDepth(-50);
         this.parrallax2.setTint(0x303030);
+        this.parrallax2.setScrollFactor(.9);
 
         this.backroundCastle = this.add.tileSprite((928+32*7)+320, 130, 3840 , 3072, "Lockwood_Center_Castle");
         this.backroundCastle.setScale(1/3);
@@ -225,29 +228,7 @@ class LockwoodCenter extends defaultScene {
       //this.checkPlayerLeftWarp(322,"LockwoodShopDistrict",3464,728);
         //console.log("this.player1.x: "+this.player1.x+" this.player1.y: "+this.player1.y);
       
-       //updates the x value of the scrolling backround.
-      if( this.playerPreviousX < this.player1.x && this.player1.x !== this.playerPreviousX ){
-        this.backgroundRangeRight(this.parrallax1,this.parrallax1XOrigin,2000,0.5);
-        this.backgroundRangeRight(this.parrallax2,this.parrallax2XOrigin,2000,0.5);
-        this.backgroundRangeRight(this.backround,this.backroundXOrigin,2000,0.7);
-      }else if(this.playerPreviousX > this.player1.x && this.player1.x !== this.playerPreviousX ){
-        this.backgroundRangeLeft(this.parrallax1,this.parrallax1XOrigin,2000,0.5);
-        this.backgroundRangeLeft(this.parrallax2,this.parrallax2XOrigin,2000,0.5);
-        this.backgroundRangeLeft(this.backround,this.backroundXOrigin,2000,0.7);
-      }
-      //updates the x values stored every tick 
-      this.playerPreviousX = this.player1.x;
-
-      //updates the y value of the scrolling backround.
-      if( this.playerPreviousY < this.player1.y && this.player1.y !== this.playerPreviousY){
-        this.backgroundRangeUp(this.parrallax1,this.parrallax1YOrigin,90,0.1);
-        this.backgroundRangeUp(this.parrallax2,this.parrallax2YOrigin,90,0.1);
-        this.backgroundRangeUp(this.backround,this.backroundYOrigin,90,0.3);
-      }else if(this.playerPreviousY > this.player1.y && this.player1.y !== this.playerPreviousY){
-        this.backgroundRangeDown(this.parrallax1,this.parrallax1YOrigin,90,0.1);
-        this.backgroundRangeDown(this.parrallax2,this.parrallax2YOrigin,90,0.1);
-        this.backgroundRangeDown(this.backround,this.backroundYOrigin,30,0.3);
-      }
+     
       //updates the y values stored every tick 
       this.playerPreviousY = this.player1.y;
 

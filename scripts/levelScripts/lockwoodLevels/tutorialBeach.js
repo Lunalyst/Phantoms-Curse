@@ -65,13 +65,14 @@ class tutorialBeach extends defaultScene {
       this.loadGamePlayData();
 
       //controls the Background
-      this.backround = this.add.tileSprite(2000, 520, 12*backgroundW, backgroundH, "backgroundBeachLevel");
-      this.backround.setScrollFactor(0.9);
-      this.grabbed = false;
 
       this.skybackround = this.add.tileSprite(1500, -1740, 7*1024, 6*1024, "backgroundSkyLevel");
       this.skybackround.setDepth(-50);
       this.skybackround.setTint(0xd3d3d3);
+
+      this.background = new notCrappyTileSprite(this,0, 520,backgroundW,"backgroundBeachLevel", 12, -49, 0.7);
+
+      this.grabbed = false;
 
       //creates tileset
       this.setUpTileSet("beach_map","Beach_Tileset","beach_source_map");

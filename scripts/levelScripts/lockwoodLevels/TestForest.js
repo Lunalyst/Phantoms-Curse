@@ -109,9 +109,8 @@ class TestForest extends defaultScene {
 
       this.backroundXOrigin = 2400;
       this.backroundYOrigin = 450;
-      this.backround = this.add.tileSprite(this.backroundXOrigin, this.backroundYOrigin, 14*backgroundW, backgroundH, "backgroundForestRavineLevel");
-      this.backround.setDepth(-50);
-      this.backround.setScrollFactor(.6);
+
+      this.background = new notCrappyTileSprite(this,0, this.backroundYOrigin+100,backgroundW,"backgroundForestRavineLevel", 20, -50, 0.7);
 
       this.parrallax1XOrigin = 3000;
       this.parrallax1YOrigin = 780;

@@ -39,6 +39,8 @@ class MiloParcoreHill extends defaultScene {
 
       this.load.spritesheet('Hills_Background_Static',  'assets/backgrounds/Hills_Background_Static.png',{frameWidth: backgroundW , frameHeight: backgroundH});
       
+      this.load.spritesheet('Hills_Background_Wide_Static',  'assets/backgrounds/Hills_Background_Wide_Static.png',{frameWidth: backgroundW*2 , frameHeight: backgroundH});
+      
       this.load.spritesheet('Hills_Far_Background_Static',  'assets/backgrounds/Hills_Far_Background_Static.png',{frameWidth: backgroundW*2 , frameHeight: backgroundH});
       
       this.load.spritesheet('Hills_Far_Background_Lockwood_Static',  'assets/backgrounds/Hills_Far_Background_Lockwood_Static.png',{frameWidth: backgroundW*2 , frameHeight: backgroundH});
@@ -175,29 +177,27 @@ class MiloParcoreHill extends defaultScene {
         this.backroundXOrigin = 1000;
         this.backroundYOrigin = 950;
 
-        this.backround3 = this.add.tileSprite(this.backroundXOrigin, this.backroundYOrigin-800, 12*backgroundW, backgroundH, "Sky_Background_Static");
-        this.backround3.setDepth(-50);
-        this.backround3.setScrollFactor(0.6);
+        this.background3 = new notCrappyTileSprite(this,-20, this.backroundYOrigin-540,backgroundW,"Sky_Background_Static", 11, -50, 0.6);
 
-        //this.testback = this.add.sprite(1904, 600, "Hills_Far_Background_Lockwood_Static");
+        this.background2Left = new notCrappyTileSprite(this,-20, this.backroundYOrigin-645,backgroundW*2,"Hills_Far_Background_Static", 2, -50, 0.6);
 
-        this.backround2 = this.add.tileSprite(this.backroundXOrigin, this.backroundYOrigin-800, 12*backgroundW, backgroundH, "Hills_Far_Background_Lockwood_Static");
-        this.backround2.setDepth(-50);
-        this.backround2.setScrollFactor(0.6);
+        this.background2Middle = new notCrappyTileSprite(this,-20 + (backgroundW * 4), this.backroundYOrigin-645,backgroundW*2,"Hills_Far_Background_Lockwood_Static", 11, -50, 0.6);
 
-        this.backround1 = this.add.tileSprite(this.backroundXOrigin, this.backroundYOrigin-500, 12*backgroundW, backgroundH, "Hills_Background_Static");
-        this.backround1.setDepth(-50);
-        this.backround1.setScrollFactor(0.6);
+        this.background2Right = new notCrappyTileSprite(this,-20 + (backgroundW) + (backgroundW * 5), this.backroundYOrigin-645,backgroundW*2,"Hills_Far_Background_Static", 11, -50, 0.6);
 
-        this.backround = this.add.tileSprite(this.backroundXOrigin, this.backroundYOrigin, 12*backgroundW, backgroundH, "backgroundForestRavineLevelMissingTop");
-        this.backround.setDepth(-50);
-        this.backround.setScrollFactor(0.6);
+        this.background1Left = new notCrappyTileSprite(this,-20 + (backgroundW/2), this.backroundYOrigin-460,backgroundW,"Hills_Background_Static", 3, -50, 0.6);
+        
+        this.background1Middle = new notCrappyTileSprite(this,-20 + (backgroundW * 4), this.backroundYOrigin-460,backgroundW * 2,"Hills_Background_Wide_Static", 1, -50, 0.6);
+        
+        this.background1Right = new notCrappyTileSprite(this,-20 + (backgroundW/2) + (backgroundW * 5), this.backroundYOrigin-460,backgroundW,"Hills_Background_Static", 3, -50, 0.6);
+        
+        this.background = new notCrappyTileSprite(this,0, this.backroundYOrigin+100,backgroundW,"backgroundForestRavineLevelMissingTop", 12, -50, 0.7);
 
-        this.testback = this.add.sprite(1800, 600, "backgroundForestRavineLevelMissingTop");
-        this.testback.setScrollFactor(0.6);
+        //this.testback = this.add.sprite(1800, 600, "backgroundForestRavineLevelMissingTop");
+        //this.testback.setScrollFactor(0.6);
 
-        this.testback1 = this.add.sprite(1480, 600, "backgroundForestRavineLevelMissingTop");
-        this.testback1.setScrollFactor(0.6);
+        //this.testback1 = this.add.sprite(1480, 600, "backgroundForestRavineLevelMissingTop");
+        //this.testback1.setScrollFactor(0.6);
         //original pos - player pos * scrol factor
 
         this.parrallax1XOrigin = 1500;

@@ -146,6 +146,9 @@ class closingButton extends Phaser.Physics.Arcade.Sprite{
             //including dialogue catch which frees us from the text box.
             this.map.npc.scene.sceneTextBox.npcRef.resetVariables();
 
+            //reset lockedindialogue variable.
+            this.inventory.npc.scene.player1.lockedInIdialogue = false;
+
             //reset the trading value in the npc 
             this.map.npc.activatedMapUI = false;
 

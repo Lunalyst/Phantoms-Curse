@@ -4945,9 +4945,9 @@ class wolf extends npc{
             
                 //then we set the correct location values to the scene transition data.
                 //debug for smex and tf scene
-                playerDataObject.saveX = 385;
+                //playerDataObject.saveX = 385;
 
-                //playerDataObject.saveX = 387;
+                playerDataObject.saveX = 387;
                 playerDataObject.saveY = 760;
                 playerDataObject.playerSex = temp.scene.playerSex;
                 playerDataObject.playerLocation = "DeaughsRoom";

@@ -1587,7 +1587,7 @@ const npcDialogue = {
                         "children":["node6"]
                     },
                     "node6":{
-                        "dialogue": "you where swallowed up...",
+                        "dialogue": "you were swallowed up...",
                         "profile":"blank",
                         "textvoice":"default",
                         "children":[]

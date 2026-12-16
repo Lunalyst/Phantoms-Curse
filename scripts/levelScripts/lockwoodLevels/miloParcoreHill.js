@@ -191,7 +191,7 @@ class MiloParcoreHill extends defaultScene {
         
         this.background1Right = new notCrappyTileSprite(this,-20 + (backgroundW/2) + (backgroundW * 5), this.backroundYOrigin-460,backgroundW,"Hills_Background_Static", 3, -50, 0.6);
         
-        this.background = new notCrappyTileSprite(this,0, this.backroundYOrigin+100,backgroundW,"backgroundForestRavineLevelMissingTop", 12, -50, 0.7);
+        this.background = new notCrappyTileSprite(this,-100, this.backroundYOrigin+100,backgroundW,"backgroundForestRavineLevelMissingTop", 12, -50, 0.7);
 
         //this.testback = this.add.sprite(1800, 600, "backgroundForestRavineLevelMissingTop");
         //this.testback.setScrollFactor(0.6);

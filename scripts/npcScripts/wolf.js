@@ -314,6 +314,7 @@ class wolf extends npc{
         console.log("playerHealthObject: ",playerHealthObject);
 
         if(playerHealthObject.playerHealth !== playerHealthObject.playerMaxHealth){
+          this.playerHpWasNotFull = true;
           console.log("player hp not at max.")
           this.playerOnStrecher.anims.play("idleHeal", true);
           this.restoreHp();
@@ -321,6 +322,7 @@ class wolf extends npc{
           this.scene.initSoundEffect('healSFX','heal',0.1);
           
         }else{
+          this.playerHpWasNotFull = false;
           console.log("player is max.")
           this.playerOnStrecher.anims.play("upIdleForward", true);
           this.anims.play('sideIdle');
@@ -1465,7 +1467,8 @@ class wolf extends npc{
 
          let temp = this;
 
-        if(playerHealthObject.playerHealth !== playerHealthObject.playerMaxHealth){
+         //heres the problem. if player is at a high enough hp to be full almost imediately. , then we need to account for that so this animation goes through. 
+        if(this.playerHpWasNotFull === true){
 
           console.log("player hp not at max.")
 
@@ -3897,7 +3900,7 @@ class wolf extends npc{
               healthEmitter.emit(healthEvent.loseHealth,2);
               playerHealthObject.playerHealth = playerHealthObject.playerHealth - 2;
               //otherwise set there hp to 1
-            }else{
+            }else if (playerHealthObject.playerHealth > 1){
               healthEmitter.emit(healthEvent.loseHealth,(playerHealthObject.playerHealth-1));
               playerHealthObject.playerHealth = playerHealthObject.playerHealth - playerHealthObject.playerHealth-1;
             }
@@ -3912,7 +3915,7 @@ class wolf extends npc{
               healthEmitter.emit(healthEvent.loseHealth,3);
               playerHealthObject.playerHealth = playerHealthObject.playerHealth - 3;
               //otherwise set there hp to 1
-              }else{
+              }else if(playerHealthObject.playerHealth > 1){
                 healthEmitter.emit(healthEvent.loseHealth,(playerHealthObject.playerHealth-1));
                 playerHealthObject.playerHealth = playerHealthObject.playerHealth - playerHealthObject.playerHealth-1;
               }
@@ -3947,7 +3950,7 @@ class wolf extends npc{
             healthEmitter.emit(healthEvent.loseHealth,2);
             playerHealthObject.playerHealth = playerHealthObject.playerHealth - 2;
             //otherwise set there hp to 1
-          }else{
+          }else if (playerHealthObject.playerHealth > 1){
             healthEmitter.emit(healthEvent.loseHealth,(playerHealthObject.playerHealth-1));
             playerHealthObject.playerHealth = playerHealthObject.playerHealth - playerHealthObject.playerHealth-1;
           }
@@ -3961,7 +3964,7 @@ class wolf extends npc{
                 healthEmitter.emit(healthEvent.loseHealth,3);
                 playerHealthObject.playerHealth = playerHealthObject.playerHealth - 3;
                 //otherwise set there hp to 1
-              }else{
+              }else if (playerHealthObject.playerHealth > 1){
                 healthEmitter.emit(healthEvent.loseHealth,(playerHealthObject.playerHealth-1));
                 playerHealthObject.playerHealth = playerHealthObject.playerHealth - playerHealthObject.playerHealth-1;
               }
@@ -3975,7 +3978,7 @@ class wolf extends npc{
                   healthEmitter.emit(healthEvent.loseHealth,4);
                   playerHealthObject.playerHealth = playerHealthObject.playerHealth - 4;
                   //otherwise set there hp to 1
-                }else{
+                }else if (playerHealthObject.playerHealth > 1){
                   healthEmitter.emit(healthEvent.loseHealth,(playerHealthObject.playerHealth-1));
                   playerHealthObject.playerHealth = playerHealthObject.playerHealth - playerHealthObject.playerHealth-1;
                 }
@@ -3988,7 +3991,7 @@ class wolf extends npc{
                     healthEmitter.emit(healthEvent.loseHealth,5);
                     playerHealthObject.playerHealth = playerHealthObject.playerHealth - 5;
                     //otherwise set there hp to 1
-                  }else{
+                  }else if (playerHealthObject.playerHealth > 1){
                     healthEmitter.emit(healthEvent.loseHealth,(playerHealthObject.playerHealth-1));
                     playerHealthObject.playerHealth = playerHealthObject.playerHealth - playerHealthObject.playerHealth-1;
                   }
@@ -4001,7 +4004,7 @@ class wolf extends npc{
                       healthEmitter.emit(healthEvent.loseHealth,6);
                       playerHealthObject.playerHealth = playerHealthObject.playerHealth - 6;
                       //otherwise set there hp to 1
-                    }else{
+                    }else if(playerHealthObject.playerHealth > 1){
                       healthEmitter.emit(healthEvent.loseHealth,(playerHealthObject.playerHealth-1));
                       playerHealthObject.playerHealth = playerHealthObject.playerHealth - playerHealthObject.playerHealth-1;
                     }

@@ -230,6 +230,7 @@ class G2levelSetupFunctions extends G1PlayerInputs {
         if(this.transitionToCutscene === true){
           this.scene.stop('gameHud');
           this.scene.start(this.destination);
+
           this.transitionToCutscene = false;
         }else if(this.playerDefeated === true){
           this.scene.stop('gameHud');
@@ -247,7 +248,7 @@ class G2levelSetupFunctions extends G1PlayerInputs {
         this.gameStartedDelay = false;
         this.PlayerOutOfBounds = false;
         this.playerWarping = false;
-
+       
         //should protect agianst the struggle bar lingering if the player gets grabbed while warping.
         struggleEmitter.emit(struggleEvent.activateStruggleBar,false);
 

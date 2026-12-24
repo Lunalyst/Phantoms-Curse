@@ -39,14 +39,15 @@ class notCrappyTileSprite extends Phaser.GameObjects.Container{
             //increment the current x by adding the width of the sprite
             currentX = currentX + tileW;
 
+            //if we are using dark lighting
+            if(scene.lightingSystemActive === true){ 
+                tempSprite.setPipeline('Light2D');
+        
+            }
         }
     
 
-        //if we are using dark lighting
-        if(scene.lightingSystemActive === true){ 
-            this.setPipeline('Light2D');
-    
-        }
+        
         
     }
 

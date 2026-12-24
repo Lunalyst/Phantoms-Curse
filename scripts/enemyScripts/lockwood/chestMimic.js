@@ -57,6 +57,8 @@ class chestMimic extends enemy {
         this.angry = false;
         this.playerDefeated = false;
 
+        this.openedByPlayer = false;
+
         
         //defines chestMimic animations based on the players sex.
         this.anims.create({ key: 'mimicChestJump', frames: this.anims.generateFrameNames('mimicFemale-evan-TF', { start: 37, end: 45 }), frameRate: 7, repeat: 0 });
@@ -213,9 +215,11 @@ class chestMimic extends enemy {
         if (this.enemyHP > 0) {
             if(this.hiding === true){
                 //handles the devious fake prompt to the player to open the mimic chest >:3
-                if(this.attacked === false && (this.scene.player1.x > this.x - 40 && this.scene.player1.x < this.x + 40) && (this.scene.player1.y > this.y - 40 && this.scene.player1.y < this.y + 40)){
+                if(this.attacked === false && (this.scene.player1.x > this.x - 40 && this.scene.player1.x < this.x + 40) && (this.scene.player1.y > this.y - 40 && this.scene.player1.y < this.y + 40) && this.openedByPlayer === false){
                     //handles displaying the mimic key prompts
                     this.containerKeyPrompts.visible = true;
+
+                   
 
                     if(this.keyPlayed === false){
                         this.containerKeyPrompts.playWKey(); 
@@ -228,8 +232,10 @@ class chestMimic extends enemy {
 
                         //plays creek sound effect 
                         this.scene.initSoundEffect('creakSFX','wood',0.05);
+                        this.openedByPlayer = true;
                         this.anims.play('mimicFrontGrabStart').once('animationcomplete', () => {
 
+                            
                             this.hiding = false;
                             this.containerKeyPrompts.visible = false;
                             this.keyPlayed  = false;
@@ -469,7 +475,10 @@ class chestMimic extends enemy {
 
     //simple idle function played when the player is grabbed by something that isnt this chestMimic.
     moveIdle() {
-        if(this.hiding === true){
+        
+        if (this.enemyHP <= 0){
+             this.anims.play('mimicDefeatedIdle', true);
+        }else if(this.hiding === true){
             this.anims.play('mimicHide', true);
         }else{
             this.anims.play('mimicFrontIdle', true);
@@ -478,7 +487,12 @@ class chestMimic extends enemy {
         this.setVelocityX(0);
         this.setVelocityY(0);
         this.setDepth(4);
-        this.grabHitBox.body.enable = false;
+        console.log("this.grabHitBox.body.enable:, ",this.grabHitBox.body);
+
+        if(this.grabHitBox.body !== undefined){
+            this.grabHitBox.body.enable = false;
+        }
+
         this.grabTimer = false;
     }
 

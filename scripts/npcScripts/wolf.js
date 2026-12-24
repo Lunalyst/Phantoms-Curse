@@ -2436,10 +2436,6 @@ class wolf extends npc{
       
         this.anims.play('lunaSitOnLapIdleErrectExcited', true);
 
-      }else if(this.currentDictNode.nodeName === "node29" ){
-      
-        this.anims.play('lunaSitOnLapIdleErrectExcited', true);
-
       }else if(this.currentDictNode.nodeName === "node30" && this.choke === false && this.inDialogue === false){
 
         this.inDialogue = true;

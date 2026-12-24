@@ -5034,6 +5034,8 @@ const npcDialogue = {
                         "textvoice":"batChirp",
                         "children":["node29"]
                     },
+                    //its like this line gets skipped?
+
                     "node29":{
                         "dialogue": "yes Please!",
                         "profile":"lunaSquish",
@@ -5053,7 +5055,7 @@ const npcDialogue = {
                         "children":["node32"]
                     },
                     "node32":{
-                        "dialogue": "that it... who\'s a good boy?",
+                        "dialogue": "thats it... who\'s a good boy?",
                         "profile":"wolfSmirk1",
                         "textvoice":"lightVoice",
                         "children":["node33"]

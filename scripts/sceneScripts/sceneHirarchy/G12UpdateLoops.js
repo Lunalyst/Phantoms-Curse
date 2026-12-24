@@ -62,7 +62,7 @@ class G12UpdateLoops extends G11CheckGameObjects{
       }
 
       //if tab is press while the player isnt grabbed or in the pause menue then
-      if(this.checkInventoryIsDown() && this.grabbed === false && this.playerStuckGrab === false && this.pausedInTextBox === false && this.cutSceneActive === false){
+      if(this.checkInventoryIsDown() && this.grabbed === false && this.playerStuckGrab === false && this.pausedInTextBox === false && this.cutSceneActive === false && this.playerWarping === false){
         //activate inventory
         inventoryKeyEmitter.emit(inventoryKey.activateWindow,this); 
       }

@@ -73,6 +73,8 @@ class warp extends Phaser.Physics.Arcade.Sprite{
 
             //console.log(playerDataObject)
 
+            scene1.playerWarping = true;
+
             //grabs the latests data values from the gamehud. also sets hp back to max hp.
             inventoryKeyEmitter.emit(inventoryKey.getCurrentData,playerDataObject);
 

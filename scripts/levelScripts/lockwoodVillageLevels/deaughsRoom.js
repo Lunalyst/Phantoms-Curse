@@ -132,7 +132,7 @@ class DeaughsRoom extends defaultScene {
 
       this.storageRoomDoor = this.initPortals(1024,728+25,578,760,"door2","StorageRoom");
 
-      this.initSavePoints(775,760-10);
+      //this.initSavePoints(775,760-10);
 
       let lab1 = {
         flagToFind: "labEncounter1Flag1",

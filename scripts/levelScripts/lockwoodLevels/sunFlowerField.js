@@ -132,7 +132,7 @@ class sunFlowerField extends defaultScene {
 
       this.fakeWarp2 = new fakeWarp(this,657,728-8,'warpCaveOutsideRubble');
 
-      this.initPortals(657,728-8,339,1976,"warpCaveOutside","MiloParcoreHill");
+      //this.initPortals(657,728-8,339,1976,"warpCaveOutside","MiloParcoreHill");
 
       //this.fakeWarp2 = new fakeWarp(this,885,1469-416-13,'warpCaveOutsideRubble');
 

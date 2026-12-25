@@ -40,14 +40,12 @@ class notCrappyTileSprite extends Phaser.GameObjects.Container{
             currentX = currentX + tileW;
 
             //if we are using dark lighting
+            console.log("tempSprite: ",tempSprite);
             if(scene.lightingSystemActive === true){ 
                 tempSprite.setPipeline('Light2D');
         
             }
-        }
-    
-
-        
+        }    
         
     }
 

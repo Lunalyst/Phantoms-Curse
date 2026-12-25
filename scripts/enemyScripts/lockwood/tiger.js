@@ -1268,7 +1268,7 @@ class tiger extends enemy {
             if(playerHealthObject.playerHealth >= (playerHealthObject.playerMaxHealth/4) * 3){
 
                 //deal 2 hp damager everys second.
-                if(this.animationPlayed === false){
+                if(this.animationPlayed === false && this.spitUp === false){
                     healthEmitter.emit(healthEvent.loseHealth,1);
                 }
                 setTimeout(function () {
@@ -1278,7 +1278,7 @@ class tiger extends enemy {
             }else if(playerHealthObject.playerHealth < (playerHealthObject.playerMaxHealth/4) * 3){
 
                 //deal 3 hp damager everys second.
-                if(this.animationPlayed === false){
+                if(this.animationPlayed === false && this.spitUp === false){
                     healthEmitter.emit(healthEvent.loseHealth,1);
                 }
 

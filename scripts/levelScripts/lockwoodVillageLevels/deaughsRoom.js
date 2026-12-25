@@ -125,7 +125,6 @@ class DeaughsRoom extends defaultScene {
       //sets up item drops for the scene
       this.setUpItemDrops();
       this.setUpItemDropCollider();
-
       
 
       this.initSigns(865,760+21,"question","Fundamentals of Cursed Energy",false);

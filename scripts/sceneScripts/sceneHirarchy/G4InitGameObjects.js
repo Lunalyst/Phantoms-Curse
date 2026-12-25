@@ -598,14 +598,12 @@ class G4InitGameObjects extends G3SetupCollisionFunctions {
       //if projectile overlaps with player then
       tempProjectile.collider1 = this.physics.add.overlap(this.player1.mainHitbox, tempProjectile, function () {
 
-        if(tempProjectile.body.blocked.down === false && tempProjectile.destroying === false){
+        console.log("tempScene.player1.isAttacking: ", tempScene.player1.isAttacking);
+        if(tempProjectile.body.blocked.down === false && tempProjectile.destroying === false && tempScene.player1.isAttacking === false){
           //set up player stuck grab and 
           tempScene.playerStuckGrab = true;
           tempScene.playerStuckGrabbedBy = "cursed_heart_projectile";
-          tempScene.player1.resetAttack();
           console.log("tempScene.player1: ",tempScene.player1 );
-          tempScene.player1.attacking = false;
-          tempScene.player1.resetAttack();
           tempScene.playerStuckGrabCap = 120;
 
           tempScene.initSoundEffect('curseSFX','curse',0.3);
@@ -621,7 +619,7 @@ class G4InitGameObjects extends G3SetupCollisionFunctions {
       });
 
       //cool functionality, if the players attack hitbox overlaps the projectile.
-       tempProjectile.collider2 = this.physics.add.overlap(this.attackHitBox, tempProjectile, function () {
+       tempProjectile.collider2 = this.physics.add.overlap(this.player1.mainHitbox, tempProjectile, function () {
         tempProjectile.hitboxOverlaps = true;
       });
 

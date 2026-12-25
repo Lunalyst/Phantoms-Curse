@@ -242,7 +242,7 @@ class PondForest extends defaultScene {
       this.setUpContainers();
 
       this.setUpPlayerStorage();
-      let storage = this.initStorage(2615, 824-8);
+      let storage = this.initStorage(2640, 824-8);
 
       storage.setDepth(3);
       //sets up item drops for the scene

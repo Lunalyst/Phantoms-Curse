@@ -84,7 +84,7 @@ class beeSecret extends npc{
             this.scene.sceneTextBox.textInterupt = true;
 
             //create dialogue buttons for player choice
-            this.scene.npcChoice1 = new makeText(this.scene,this.scene.sceneTextBox.x-280,this.scene.sceneTextBox.y-300,'charBubble',"Yes! what could possible go wrong?",true);
+            this.scene.npcChoice1 = new makeText(this.scene,this.scene.sceneTextBox.x-280,this.scene.sceneTextBox.y-300,'charBubble',"Yes! what could possibly go wrong?",true);
             this.scene.npcChoice1.textWob();
             this.scene.npcChoice1.setScrollFactor(0);
             this.scene.npcChoice1.addHitbox();

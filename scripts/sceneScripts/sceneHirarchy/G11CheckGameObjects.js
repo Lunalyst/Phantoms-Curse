@@ -343,6 +343,7 @@ class G11CheckGameObjects extends G10CheckNPCS {
   }
 
   checkLocker(){
+    
     this.playerStorage.children.each(function (tempStorage) {
 
       //checks if the attack hitbox is overlapping the tiger to deal damage.

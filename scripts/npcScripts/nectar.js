@@ -458,8 +458,10 @@ class nectar extends npc{
 
       this.anims.play('swallowedPlayerHurtIdleLoop',true);
 
-
-      this.scene.sound.get('nectarLoopSFX').pause();
+      if(this.scene.sound.get('nectarLoopSFX') !== null){
+        this.scene.sound.get('nectarLoopSFX').pause();
+      }
+      
 
       //have the pc version of milo walk up to nectar
       this.scene.moveFunctionActive = true;
@@ -534,7 +536,9 @@ class nectar extends npc{
 
       this.choke = true;
 
-      this.scene.sound.get('nectarLoopSFX').pause();
+      if(this.scene.sound.get('nectarLoopSFX') !== null){
+        this.scene.sound.get('nectarLoopSFX').pause();
+      }
 
       //have the pc version of milo walk up to nectar
       this.scene.moveFunctionActive = true;

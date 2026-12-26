@@ -3071,7 +3071,7 @@ const npcDialogue = {
                         "children":["node5"]
                     },
                     "node5":{
-                        "dialogue": "Your more trouble than you worth.",
+                        "dialogue": "Your more trouble than you\'re worth.",
                         "profile":"nectarNeutral",
                         "textvoice":"wah",
                         "children":["node6"]
@@ -3089,7 +3089,7 @@ const npcDialogue = {
                         "children":["node8"]
                     },
                     "node8":{
-                        "dialogue": "so your better watch your back. ",
+                        "dialogue": "so you better watch your back. ",
                         "profile":"nectarSquint",
                         "textvoice":"wah",
                         "children":["node9"]

@@ -256,6 +256,7 @@ class titleScreen extends defaultScene {
                 "Bunger, Dainsleft Rovera, Night Raven, Foxymew, ",
                 "Lexi, Istara, Zealotdkd, Senro, Djodjow",
                 "Inquisitor Kobold, doge duge, GreenLS, Zackattack",
+                "Gonki",
                 "(Orthographers)===================================",
                 "Scarlet, Kashindolly, Snowflake",
                 "(Bug Hunters)=====================================",

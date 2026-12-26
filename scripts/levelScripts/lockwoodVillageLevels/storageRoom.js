@@ -125,6 +125,8 @@ class StorageRoom extends defaultScene {
       this.setUpItemDrops();
       this.setUpItemDropCollider();
 
+      this.setUpPlayerStorage();
+
       //make cutscene of wolf x luna if player is loaded into this exact spot
       if(this.player1.x === 640){
 
@@ -142,7 +144,6 @@ class StorageRoom extends defaultScene {
         
       }else{
 
-        this.setUpPlayerStorage();
         let storage = this.initStorage(671, 760-8);
       }
 

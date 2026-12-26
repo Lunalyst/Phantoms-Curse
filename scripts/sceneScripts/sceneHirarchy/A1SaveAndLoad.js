@@ -162,7 +162,8 @@ class A1SaveAndLoad extends Phaser.Scene {
       dreamReturnLocation: dataObject.dreamReturnLocation,
       playerCurseValue:dataObject.playerCurseValue,
       playerFullValue:dataObject.playerFullValue,
-      forageValues:dataObject.forageValues
+      forageValues:dataObject.forageValues,
+      playerHomeData:dataObject.playerHomeData
       };
 
       // these are the game variables that are hard saved when the player uses a save point.
@@ -182,6 +183,7 @@ class A1SaveAndLoad extends Phaser.Scene {
       console.log("dataObject.playerCurseValue:",dataObject.playerCurseValue," --> file.playerCurseValue: ",file.playerCurseValue);
       console.log("dataObject.playerFullValue:",dataObject.playerFullValue," --> file.playerFullValue: ",file.playerFullValue);
       console.log("dataObject.forageValues:",dataObject.forageValues," --> file.forageValues: ",file.forageValues);
+      console.log("dataObject.playerHomeData:",dataObject.playerHomeData," --> file.forageValues: ",file.playerHomeData);
       console.log("=======================================================");
 
       console.log("file: ",file);
@@ -248,6 +250,7 @@ class A1SaveAndLoad extends Phaser.Scene {
         this.playerCurseValue = file.playerCurseValue;
         this.playerFullValue = file.playerFullValue;
         this.forageValues = file.forageValues;
+        this.playerHomeData = file.playerHomeData;
         // loading the player location may be redundant. it has already been recieved to load the scene so why set it here?
         
         console.log("[loadGameFile]============================================");
@@ -266,6 +269,7 @@ class A1SaveAndLoad extends Phaser.Scene {
         console.log("this.playerCurseValue:",this.playerCurseValue);
         console.log("this.playerFullValue:",this.playerFullValue);
         console.log("this.forageValues:",this.forageValues);
+        console.log("this.playerHomeData:",this.playerHomeData);
         console.log("=======================================================");
 
         }
@@ -322,6 +326,7 @@ class A1SaveAndLoad extends Phaser.Scene {
     dataObject.playerCurseValue = file.playerCurseValue;
     dataObject.playerFullValue = file.playerFullValue;
     dataObject.forageValues = file.forageValues;
+    dataObject.playerHomeData = file.playerHomeData;
 
      console.log("[returnFile]==============================================");
       console.log("dataObject.saveX:",dataObject.saveX," <-- file.saveX: ",file.saveX);
@@ -339,6 +344,7 @@ class A1SaveAndLoad extends Phaser.Scene {
       console.log("dataObject.playerCurseValue:",dataObject.playerCurseValue," <-- file.playerCurseValue: ",file.playerCurseValue);
       console.log("dataObject.playerFullValue:",dataObject.playerFullValue," <-- file.playerFullValue: ",file.playerFullValue);
       console.log("dataObject.forageValues:",dataObject.forageValues," <-- file.forageValues: ",file.forageValues);
+      console.log("dataObject.playerHomeData:",dataObject.playerHomeData," <-- file.playerHomeData: ",file.playerHomeData);
       console.log("=======================================================");
     // loading the player location may be redundant. it has already been recieved to load the scene so why set it here?
    
@@ -365,7 +371,8 @@ class A1SaveAndLoad extends Phaser.Scene {
       dreamReturnLocation: dataObject.dreamReturnLocation,
       playerCurseValue: dataObject.playerCurseValue,
       playerFullValue: dataObject.playerFullValue,
-      forageValues: dataObject.forageValues
+      forageValues: dataObject.forageValues,
+      playerHomeData: dataObject.playerHomeData
       }
       //console.log(dataObject);
       console.log("[saveGame]============================================");
@@ -384,6 +391,7 @@ class A1SaveAndLoad extends Phaser.Scene {
       console.log("dataObject.playerCurseValue:",dataObject.playerCurseValue," --> file.playerCurseValue: ",file.playerCurseValue);
       console.log("dataObject.playerFullValue:",dataObject.playerFullValue," --> file.playerFullValue: ",file.playerFullValue);
       console.log("dataObject.forageValues:",dataObject.forageValues," --> file.forageValues: ",file.forageValues);
+      console.log("dataObject.playerHomeData:",dataObject.playerHomeData," --> file.playerHomeData: ",file.playerHomeData);
       console.log("=======================================================");
 
       localStorage.setItem('saveBetweenScenes', JSON.stringify(file));
@@ -400,6 +408,7 @@ class A1SaveAndLoad extends Phaser.Scene {
       this.preferance = file.settings.preferance;
       this.onomatopoeia = file.settings.onomatopoeia;
       this.internalViewBool = file.settings.internalView;
+      this.playerHomeData = file.playerHomeData;
 
     console.log("[loadGamePlayData]============================================");
     console.log("this.warpToX:",this.warpToX," <-- file.saveX: ",file.saveX);
@@ -407,6 +416,7 @@ class A1SaveAndLoad extends Phaser.Scene {
     console.log("this.playerSex:",this.playerSex," <-- file.playerSex: ",file.sex);
     console.log("this.preferance:",this.preferance," <-- file.settings.preferance: ",file.settings.preferance);
     console.log("this.onomatopoeia:",this.onomatopoeia," <-- this.onomatopoeia: ",file.settings.onomatopoeia);
+    console.log("this.playerHomeData:",this.playerHomeData," <-- this.playerHomeData: ",file.playerHomeData);
     console.log("=======================================================");
 
     //pass a refrence of the current scene to the hud for debug purposes
@@ -473,6 +483,7 @@ class A1SaveAndLoad extends Phaser.Scene {
     dataObject.playerCurseValue = file.playerCurseValue;
     dataObject.playerFullValue = file.playerFullValue;
     dataObject.forageValues = file.forageValues;
+    dataObject.playerHomeData = file.playerHomeData;
 
     console.log("[returnSave]==============================================");
     console.log("dataObject.saveX:",dataObject.saveX," <-- file.saveX: ",file.saveX);
@@ -490,6 +501,7 @@ class A1SaveAndLoad extends Phaser.Scene {
     console.log("dataObject.playerCurseValue:",dataObject.playerCurseValue," <-- file.playerCurseValue: ",file.playerCurseValue);
     console.log("dataObject.playerFullValue:",dataObject.playerFullValue," <-- file.playerFullValue: ",file.playerFullValue);
     console.log("dataObject.forageValues:",dataObject.forageValues," <-- file.forageValues: ",file.forageValues);
+    console.log("dataObject.playerHomeData:",dataObject.playerHomeData," <-- file.playerHomeData: ",file.playerHomeData);
     console.log("=======================================================");
   }
 
@@ -599,6 +611,12 @@ for(let counter = 0; counter < 95; counter++){
     }
 }
 
+let playerHomeData = {
+    furnatureStorage: [],
+    playerHomes: {},
+
+ };
+
   playerObject.saveX = 441;
   playerObject.saveY = 926;
   playerObject.playerHpValue = 1;
@@ -614,6 +632,7 @@ for(let counter = 0; counter < 95; counter++){
   playerObject.playerCurseValue = 0;
   playerObject.playerFullValue = 0;
   playerObject.forageValues = {};
+  playerObject.playerHomeData = playerHomeData;
   }
 
   // ─── PC SAVE EXPORT ────────────────────────────────────────────────────────
@@ -1104,6 +1123,16 @@ for(let counter = 0; counter < 95; counter++){
       dataObject.forageValues = {};
 
     }
+
+    /*if(dataObject.playerHomeData === undefined || dataObject.playerHomeData === null){
+      dataObject.playerHomeData = {
+        furnatureStorage: [],
+        playerHomes: {},
+
+      };
+
+    }*/
+    
 
   }
 

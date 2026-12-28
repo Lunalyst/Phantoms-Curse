@@ -373,6 +373,7 @@ class A1SaveAndLoad extends Phaser.Scene {
       playerFullValue: dataObject.playerFullValue,
       forageValues: dataObject.forageValues,
       playerHomeData: dataObject.playerHomeData
+
       }
       //console.log(dataObject);
       console.log("[saveGame]============================================");
@@ -443,6 +444,7 @@ class A1SaveAndLoad extends Phaser.Scene {
     this.settings = file.settings;
     this.dreamReturnLocation = file.dreamReturnLocation;
     this.forageValues = file.forageValues;
+    this.playerHomeData = file.playerHomeData;
 
     console.log("[loadGameHudData]============================================");
         console.log("this.healthDisplay.playerHealth:",this.healthDisplay.playerHealth," <-- file.playerHpValue: ",file.playerHpValue);
@@ -458,6 +460,7 @@ class A1SaveAndLoad extends Phaser.Scene {
         console.log("dataObject.playerCurseValue:",this.healthDisplay.playerCurse," <-- file.playerCurseValue: ",file.playerCurseValue);
         console.log("dataObject.playerFullValue:",this.healthDisplay.playerFull," <-- file.playerFullValue: ",file.playerFullValue);
         console.log("dataObject.forageValues:",this.forageValues," <-- file.forageValues: ",file.forageValues);
+        console.log("dataObject.playerHomeData:",this.playerHomeData," <-- file.playerHomeData: ",file.playerHomeData);
         console.log("=======================================================");
 
         console.log("file: ",file);
@@ -1124,14 +1127,14 @@ let playerHomeData = {
 
     }
 
-    /*if(dataObject.playerHomeData === undefined || dataObject.playerHomeData === null){
+    if(dataObject.playerHomeData === undefined || dataObject.playerHomeData === null){
       dataObject.playerHomeData = {
         furnatureStorage: [],
         playerHomes: {},
 
       };
 
-    }*/
+    }
     
 
   }
@@ -1158,7 +1161,8 @@ let playerHomeData = {
       dreamReturnLocation:null,
       playerCurseValue:null,
       playerFullValue:null,
-      forageValues: null
+      forageValues: null,
+      playerHomeData: null
     };
   }
 
@@ -1180,7 +1184,8 @@ let playerHomeData = {
       dreamReturnLocation:currentScene.dreamReturnLocation,
       playerCurseValue:currentScene.playerCurseValue,
       playerFullValue:currentScene.playerFullValue,
-      forageValues:currentScene.forageValues
+      forageValues:currentScene.forageValues,
+      playerHomeData:currentScene.playerHomeData,
     };
   }
 

@@ -193,6 +193,8 @@ class LockwoodShopDistrict extends defaultScene {
 
       this.initPortals(2872,728-8,394,760,"door2","postOfficeMain",false);
 
+      this.initPortals(2535,728-8,394,760,"door1","PlayerHomeLower",false);
+
       //this.initSigns(819,728+18,"generic","lockwoodEntranceSign",false);
 
       //this.initPortals(3566,728-8,785,1083,"warpCaveInside","LockwoodEntrance",false);

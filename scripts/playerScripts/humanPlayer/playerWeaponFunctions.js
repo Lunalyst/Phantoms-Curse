@@ -26,7 +26,7 @@ class playerWeaponFunctions extends playerItemMaps{
               this.isAttacking = false;
               this.playedAttackAnimation = false;
               console.log("attack is over so stoping");
-              this.bluntDamage = 0;
+              this.resetDamage();
 
             });
           });
@@ -34,7 +34,7 @@ class playerWeaponFunctions extends playerItemMaps{
         });
       }
 
-      this.bluntDamage = 3;
+      this.readDamageArray(2);
       this.setAttackHitboxSize(35,60);
       this.hitboxX = 23;
       this.hitboxY = 10;
@@ -68,13 +68,13 @@ class playerWeaponFunctions extends playerItemMaps{
               this.isAttacking = false;
               this.playedAttackAnimation = false;
               console.log("attack is over so stoping");
-              this.sliceDamage = 0;
+              this.resetDamage();
             });
           });
         });
       }
 
-      this.sliceDamage = 4;
+      this.readDamageArray(4);
       this.setAttackHitboxSize(25,60);
       this.hitboxX = 18;
       this.hitboxY = 10;  
@@ -104,13 +104,13 @@ class playerWeaponFunctions extends playerItemMaps{
               this.isAttacking = false;
               this.playedAttackAnimation = false;
               console.log("attack is over so stoping");
-              this.sliceDamage = 0;
+              this.resetDamage();
 
             });
         });
       });
     }
-    this.sliceDamage = 8;
+    this.readDamageArray(10);
     this.setAttackHitboxSize(30,60);
     this.hitboxX = 23;
     this.hitboxY = 10;
@@ -142,15 +142,13 @@ class playerWeaponFunctions extends playerItemMaps{
               this.isAttacking = false;
               this.playedAttackAnimation = false;
               console.log("attack is over so stoping");
-              this.sliceDamage = 0;
-              this.curseDamage = 0;
+              this.resetDamage();
             });
           });
         });
       }
 
-      this.sliceDamage = 6;
-      this.curseDamage = 4;
+      this.readDamageArray(27);
       this.setAttackHitboxSize(30,60);
       this.hitboxX = 23;
       this.hitboxY = 10;
@@ -178,13 +176,13 @@ class playerWeaponFunctions extends playerItemMaps{
               this.isAttacking = false;
               this.playedAttackAnimation = false;
               console.log("attack is over so stoping");
-              this.pierceDamage = 0;
+              this.resetDamage();
             });
           });
         });
 
       }
-      this.pierceDamage = 6;
+      this.readDamageArray(1);
       this.setAttackHitboxSize(60,60);
       this.hitboxX = 33;
       this.hitboxY = 10;
@@ -211,14 +209,12 @@ class playerWeaponFunctions extends playerItemMaps{
             this.isAttacking = false;
             this.playedAttackAnimation = false;
             console.log("attack is over so stoping");
-            this.pierceDamage = 0;
-            this.curseDamage = 0;
+            this.resetDamage();
           });
         });
       });
     }
-    this.pierceDamage = 4;
-    this.curseDamage = 4;
+    this.readDamageArray(3);
     this.setAttackHitboxSize(60,60);
     this.hitboxX = 33;
     this.hitboxY = 10;
@@ -246,8 +242,7 @@ class playerWeaponFunctions extends playerItemMaps{
             this.isAttacking = false;
             this.playedAttackAnimation = false;
             console.log("attack is over so stoping");
-            this.bluntDamage = 0;
-            this.pierceDamage = 0;
+            this.resetDamage();
 
           });
 
@@ -255,8 +250,7 @@ class playerWeaponFunctions extends playerItemMaps{
 
       });
     }
-  this.bluntDamage = 6;
-  this.pierceDamage = 2;
+  this.readDamageArray(24);
   this.setAttackHitboxSize(35,60);
   this.hitboxX = 29;
   this.hitboxY = 10;
@@ -345,8 +339,7 @@ class playerWeaponFunctions extends playerItemMaps{
             this.isAttacking = false;
             this.playedAttackAnimation = false;
             console.log("attack is over so stoping");
-            this.bluntDamage = 0;
-            this.curseDamage = 0;
+            this.resetDamage();
 
             if(this.scene.lightingSystemActive === true){ 
 
@@ -362,8 +355,7 @@ class playerWeaponFunctions extends playerItemMaps{
       });
     }
     
-  this.bluntDamage = 2;
-  this.curseDamage = 2;
+  this.readDamageArray(25);
 
   this.setAttackHitboxSize(30,60);
   this.hitboxX = 29;
@@ -403,14 +395,14 @@ class playerWeaponFunctions extends playerItemMaps{
                       this.isAttacking = false;
                       this.playedAttackAnimation = false;
                       console.log("attack is over so stoping");
-                      this.bluntDamage = 0;
+                      this.resetDamage();
                     });
                   });
                 });
               
               }
 
-              this.bluntDamage = 1;
+              this.readDamageArray(0);
               this.setAttackHitboxSize(10,60);
               this.hitboxX = 14;
               this.hitboxY = 10;
@@ -674,6 +666,73 @@ class playerWeaponFunctions extends playerItemMaps{
     }else{
         this.consumeFailAnimation();
     }
+  }
+
+  //resets all player damage values. used when player stops attacking
+  resetDamage(){
+    this.sliceDamage = 0;
+    this.bluntDamage = 0;
+    this.pierceDamage = 0;
+    this.heatDamage = 0;
+    this.lightningDamage = 0;
+    this.coldDamage = 0;
+    this.curseDamage = 0;
+  }
+
+  //function to read the damage array so whe know what damage the player should be dealing
+  readDamageArray(id){
+
+    //console.log("logging player damage");
+
+    if(weaponDamageArray[id].sliceDamage !== undefined){
+      this.sliceDamage = weaponDamageArray[id].sliceDamage;
+      //console.log("sliceDamage",this.sliceDamage);
+    }else{
+      this.sliceDamage = 0;
+    }
+
+    if(weaponDamageArray[id].bluntDamage !== undefined){
+      this.bluntDamage = weaponDamageArray[id].bluntDamage;
+      //console.log("bluntDamage",this.bluntDamage);
+    }else{
+      this.bluntDamage = 0;
+    }
+
+    if(weaponDamageArray[id].pierceDamage !== undefined){
+      this.pierceDamage = weaponDamageArray[id].pierceDamage;
+      //console.log("pierceDamage",this.pierceDamage);
+    }else{
+      this.pierceDamage = 0;
+    }
+
+    if(weaponDamageArray[id].heatDamage !== undefined){
+      this.heatDamage = weaponDamageArray[id].heatDamage;
+      //console.log("heatDamage",this.heatDamage);
+    }else{
+      this.heatDamage = 0;
+    }
+
+    if(weaponDamageArray[id].lightningDamage !== undefined){
+      this.lightningDamage = weaponDamageArray[id].lightningDamage;
+      //console.log("lightningDamage",this.lightningDamage);
+    }else{
+      this.lightningDamage = 0;
+    }
+
+    if(weaponDamageArray[id].coldDamage !== undefined){
+      this.coldDamage = weaponDamageArray[id].coldDamage;
+      //console.log("coldDamage",this.coldDamage);
+    }else{
+      this.coldDamage = 0;
+    }
+
+    if(weaponDamageArray[id].curseDamage !== undefined){
+      this.curseDamage = weaponDamageArray[id].curseDamage;
+      //console.log("curseDamage",this.curseDamage);
+    }else{
+      this.curseDamage = 0;
+    }
+    
   }
  
 }

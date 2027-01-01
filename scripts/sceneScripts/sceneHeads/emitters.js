@@ -325,6 +325,40 @@ const oneTimeItemArray = {
     
     };
 
+    const weaponDamageArray = {
+      0:{
+        bluntDamage: 1,
+      },
+      1:{
+        pierceDamage: 6,
+      },
+      2:{
+        bluntDamage: 3,
+      },
+      3:{
+        pierceDamage: 6,
+        curseDamage: 4,
+      },
+      4:{
+        sliceDamage: 4,
+      },
+      10:{
+        sliceDamage: 8,
+      },
+      24:{
+        bluntDamage: 6,
+        pierceDamage: 2,
+      },
+      25:{
+        bluntDamage: 2,
+        curseDamage: 2,
+      },
+      27:{
+        sliceDamage: 6,
+        curseDamage: 4,
+      }
+    };
+
   //check for flags only in pannel section 
   const fastTravelKey = {
     Lockwood: {

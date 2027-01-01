@@ -524,6 +524,7 @@ class wolf extends npc{
       }
 
     if(this.lockoutNPC === false){
+
       //if the player meets activation requiements for the sign display the text box
       if(this.safeToSpeak === true && this.scene.checkWPressed() && this.scene.activatedNpcId === this.npcId && this.scene.player1.mainHitbox.body.blocked.down && this.scene.inventoryOpen === false){
 
@@ -645,6 +646,11 @@ class wolf extends npc{
                     playerDataObject.playerLocation = "deaughsDreamRoom";
                     temp.scene.destination = "deaughsDreamRoom";
 
+                    //makes sure that m,obile controls dont get left behind.
+                    setTimeout(function(){
+                      controlKeyEmitter.emit(controlKeyEvent.toggleForTextBox,true)
+                    },500);
+
                   }else{
 
                     console.log(" wolfLunaDream NOT FOUND!")
@@ -655,7 +661,10 @@ class wolf extends npc{
                     playerDataObject.playerLocation = "DeaughsRoom";
                     temp.scene.destination = "DeaughsRoom";
 
-                    //this.scene.destination = "ClinicRoom";
+                    //makes sure that m,obile controls dont get left behind.
+                    setTimeout(function(){
+                      controlKeyEmitter.emit(controlKeyEvent.toggleForTextBox,true)
+                    },500);
                   }
                 
 
@@ -687,12 +696,6 @@ class wolf extends npc{
 
                     //time out function which leads to deaugh cutscene here.
             },1);
-              
-            }else if(this.npcType === "smexSceneMale" || this.npcType === "smexSceneFemale"){
-              
-            }else if(this.npcType === 'unbirthTFScene'){
-              
-            }else{
               
             }
           } 
@@ -1754,12 +1757,21 @@ class wolf extends npc{
                 playerDataObject.playerSex = temp.scene.playerSex;
                 playerDataObject.playerLocation = "dreamLockwoodBridges";
 
+                setTimeout(function(){
+                  controlKeyEmitter.emit(controlKeyEvent.toggleForTextBox,true)
+                },500);
+
               }else{
                 //then we set the correct location values to the scene transition data.
                 playerDataObject.saveX = 752+30;
                 playerDataObject.saveY = 760;
                 playerDataObject.playerSex = temp.scene.playerSex;
                 playerDataObject.playerLocation = "ClinicRoom";
+
+                setTimeout(function(){
+                  controlKeyEmitter.emit(controlKeyEvent.toggleForTextBox,true)
+                },500);
+                
               } 
 
               //grabs the latests data values from the gamehud. also sets hp back to max hp.
@@ -2604,6 +2616,11 @@ class wolf extends npc{
                     playerDataObject.playerLocation = "deaughsDreamRoom";
                     temp.scene.destination = "deaughsDreamRoom";
 
+                    //makes sure that m,obile controls dont get left behind.
+                    setTimeout(function(){
+                      controlKeyEmitter.emit(controlKeyEvent.toggleForTextBox,true)
+                    },500);
+
                   }else{
                     console.log(" wolfLunaDream NOT FOUND!")
                     //then we set the correct location values to the scene transition data.
@@ -2612,6 +2629,11 @@ class wolf extends npc{
                     playerDataObject.playerSex = temp.scene.playerSex;
                     playerDataObject.playerLocation = "DeaughsRoom";
                     temp.scene.destination = "DeaughsRoom";
+
+                    //makes sure that m,obile controls dont get left behind.
+                    setTimeout(function(){
+                      controlKeyEmitter.emit(controlKeyEvent.toggleForTextBox,true)
+                    },500);
 
                     //this.scene.destination = "ClinicRoom";
                   }
@@ -5280,6 +5302,11 @@ class wolf extends npc{
                     playerDataObject.playerLocation = "deaughsDreamRoom";
                     temp.scene.destination = "deaughsDreamRoom";
 
+                    //makes sure that m,obile controls dont get left behind.
+                    setTimeout(function(){
+                      controlKeyEmitter.emit(controlKeyEvent.toggleForTextBox,true)
+                    },500);
+
                   }else{
                     console.log(" wolfLunaDream NOT FOUND!")
                     //then we set the correct location values to the scene transition data.
@@ -5288,6 +5315,11 @@ class wolf extends npc{
                     playerDataObject.playerSex = temp.scene.playerSex;
                     playerDataObject.playerLocation = "DeaughsRoom";
                     temp.scene.destination = "DeaughsRoom";
+
+                    //makes sure that m,obile controls dont get left behind.
+                    setTimeout(function(){
+                      controlKeyEmitter.emit(controlKeyEvent.toggleForTextBox,true)
+                    },500);
 
                     //this.scene.destination = "ClinicRoom";
                   }
@@ -5664,6 +5696,11 @@ class wolf extends npc{
                     playerDataObject.playerLocation = "deaughsDreamRoom";
                     temp.scene.destination = "deaughsDreamRoom";
 
+                    //makes sure that m,obile controls dont get left behind.
+                    setTimeout(function(){
+                      controlKeyEmitter.emit(controlKeyEvent.toggleForTextBox,true)
+                    },500);
+
                   }else{
                     console.log(" wolfLunaDream NOT FOUND!")
                     //then we set the correct location values to the scene transition data.
@@ -5672,6 +5709,11 @@ class wolf extends npc{
                     playerDataObject.playerSex = temp.scene.playerSex;
                     playerDataObject.playerLocation = "DeaughsRoom";
                     temp.scene.destination = "DeaughsRoom";
+
+                    //makes sure that m,obile controls dont get left behind.
+                    setTimeout(function(){
+                      controlKeyEmitter.emit(controlKeyEvent.toggleForTextBox,true)
+                    },500);
 
                     //this.scene.destination = "ClinicRoom";
                   }

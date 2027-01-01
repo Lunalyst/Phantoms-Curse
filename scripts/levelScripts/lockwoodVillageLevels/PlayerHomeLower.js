@@ -54,8 +54,7 @@ class PlayerHomeLower extends defaultScene {
       //creates tileset
       this.setUpTileSet("player_home_lower_map","Lockwood_House_Interior_Tileset","lockwood_house_interior_map");
       
-      //this.processMap.layer1.setDepth(1);
-      //this.processMap.layer0.setDepth(2);
+      
       this.processMap.layer3.setTint(0xFFFFFF);
       //creates player object
       this.setUpPlayer();
@@ -94,7 +93,6 @@ class PlayerHomeLower extends defaultScene {
 
       this.initPortalsWithTransparency(394,760-7,2535,728,"door1","LockwoodShopDistrict",0.75);
 
-
       //sets up enemy colliders and groups
       this.setUpEnemyCollider(this.enemyGroupArray);
 
@@ -107,10 +105,6 @@ class PlayerHomeLower extends defaultScene {
       //time out function to spawn enemys. if they are not delayed then the physics is not properly set up on them.
       let thisScene = this;
         setTimeout(function(){
-          //generates enemys
-          //thisScene.initSlimes(300, 500, 1,thisScene.playerSex);
-          //thisScene.initSlimes(300, 500, 1,thisScene.playerSex);
-          //thisScene.initSlimes(2380, 500, 1,thisScene.playerSex);
       
           thisScene.spawnedEnemys = true;
         },1000);

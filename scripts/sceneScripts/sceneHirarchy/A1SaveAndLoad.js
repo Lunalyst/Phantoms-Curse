@@ -1135,6 +1135,26 @@ let playerHomeData = {
       };
 
     }
+
+    //if saved within the player home when placed.
+    let furnature = {
+      furnitureID: 0,
+      furnitureName: "couch",
+      furnitureFlip: false,
+      furnitureX:300,
+      furnitureY: 300,
+
+    };
+
+    //furnature if in storage
+     let furnature1 = {
+      furnitureID: 0,
+      furnitureName: "couch",
+      furnitureAmount: 0
+
+    };
+    /*
+     */
     
 
   }

@@ -264,7 +264,7 @@ class titleScreen extends defaultScene {
                 "Rat Profile Picture, Lit_kale_chip, Gamersgate123,",
                 "Aaron, Dolly-decimal, luna, Cirme, Darkgamer22263,",
                 "patrickster, Djmc216, Joe Peacock, Snowflake,",
-                "Axl_Alpha",
+                "Axl_Alpha, Ron",
                 "(Inspiration)=====================================",
                 "Scarlet, Otpfurry1, Kaynstarr, Fluffstuff, Manny,",
                 "Bigbigbig, Turtwag, Adorabletyphlosion, Nox, ",

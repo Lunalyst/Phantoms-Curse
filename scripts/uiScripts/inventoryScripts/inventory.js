@@ -452,6 +452,20 @@ class inventory extends Phaser.GameObjects.Container{
             if(this.scene.itemValue !== undefined ){
               this.scene.itemValue.destroy();
             }
+
+            //case to destroy damage dypes displayed by weapon. 
+            if(this.scene.damageTypeDisplayArray !== undefined){
+
+              for(let counter = 0; counter < this.scene.damageTypeDisplayArray.length; counter++){
+                this.scene.damageTypeDisplayArray[counter].destroy();
+                this.scene.damageTypeTextArray[counter].destroy();
+                
+              }
+
+              this.scene.damageTypeDisplayArray = undefined;
+              this.scene.damageTypeTextArray = undefined;
+
+            }
             
             //set time out for delay.
             let inventoryThat = this;
@@ -508,6 +522,20 @@ class inventory extends Phaser.GameObjects.Container{
 
       if(this.scene.itemValue !== undefined ){
         this.scene.itemValue.destroy();
+      }
+
+      //case to destroy damage dypes displayed by weapon. 
+      if(this.scene.damageTypeDisplayArray !== undefined){
+
+        for(let counter = 0; counter < this.scene.damageTypeDisplayArray.length; counter++){
+          this.scene.damageTypeDisplayArray[counter].destroy();
+          this.scene.damageTypeTextArray[counter].destroy();
+                
+        }
+
+        this.scene.damageTypeDisplayArray = undefined;
+        this.scene.damageTypeTextArray = undefined;
+
       }
 
       this.inventoryLabel.visible = false;
@@ -623,6 +651,7 @@ class inventory extends Phaser.GameObjects.Container{
         let tempInventory = this;
         let descriptionX = 30;
         let descriptionY = 740+17;
+        
         this.inventoryArray[counter].on('pointerover',function(pointer){
           if(scene.inventoryDataArray[counter].itemID !== 0){
              //this.label.setText('(' + this.pointer.x + ', ' + this.pointer.y + ')');
@@ -636,6 +665,148 @@ class inventory extends Phaser.GameObjects.Container{
               scene.itemValue = new makeText(scene,descriptionX,descriptionY+40,'charWhiteBlack',"$"+scene.inventoryDataArray[counter].sellValue);
               scene.itemValue.setScale(1);
               scene.itemValue.setDepth(21);
+            }
+
+            //if the item is a weapon, display the damage types below its description.
+            if(scene.inventoryDataArray[counter].itemType === 'weapon'){
+              
+              //set up an array to store the display for damage
+              let displayStartX = 40;
+              let displayStartY = descriptionY + 70;
+              let gap = 42;
+              scene.damageTypeDisplayArray = [];
+              scene.damageTypeTextArray = [];
+
+              if(weaponDamageArray[scene.inventoryDataArray[counter].itemID].sliceDamage !== undefined){
+
+                //makes the sprite to show slash damage
+                let display = scene.add.sprite(displayStartX, displayStartY-21,'damageTypes');
+                //add it to our array for removal later
+                scene.damageTypeDisplayArray.push(display);
+                //shift x starting position over for text.
+                displayStartX =  displayStartX + 25;
+                //make text to go along with the damage type
+                let text = new makeText(scene,displayStartX, displayStartY,'charWhiteBlack',""+weaponDamageArray[scene.inventoryDataArray[counter].itemID].sliceDamage);
+                //add text to array for removal later
+                scene.damageTypeTextArray.push(text);
+
+                displayStartX =  displayStartX + gap;
+
+              }
+
+              if(weaponDamageArray[scene.inventoryDataArray[counter].itemID].bluntDamage !== undefined){
+
+                //makes the sprite to show slash damage
+                let display = scene.add.sprite(displayStartX, displayStartY-21,'damageTypes');
+                display.anims.create({ key: 'bluntDamage', frames: this.anims.generateFrameNames('damageTypes', { start: 1, end: 1 }), frameRate: 7, repeat: -1 });
+                display.anims.play("bluntDamage",true);
+                //add it to our array for removal later
+                scene.damageTypeDisplayArray.push(display);
+                //shift x starting position over for text.
+                displayStartX =  displayStartX + 25;
+                //make text to go along with the damage type
+                let text = new makeText(scene,displayStartX, displayStartY,'charWhiteBlack',""+weaponDamageArray[scene.inventoryDataArray[counter].itemID].bluntDamage);
+                //add text to array for removal later
+                scene.damageTypeTextArray.push(text);
+
+                displayStartX =  displayStartX + gap;
+
+              }
+
+              if(weaponDamageArray[scene.inventoryDataArray[counter].itemID].pierceDamage !== undefined){
+
+                //makes the sprite to show slash damage
+                let display = scene.add.sprite(displayStartX, displayStartY-21,'damageTypes');
+                display.anims.create({ key: 'pierceDamage', frames: this.anims.generateFrameNames('damageTypes', { start: 2, end: 2 }), frameRate: 7, repeat: -1 });
+                display.anims.play("pierceDamage",true);
+                //add it to our array for removal later
+                scene.damageTypeDisplayArray.push(display);
+                //shift x starting position over for text.
+                displayStartX =  displayStartX + 25;
+                //make text to go along with the damage type
+                let text = new makeText(scene,displayStartX, displayStartY,'charWhiteBlack',""+weaponDamageArray[scene.inventoryDataArray[counter].itemID].pierceDamage);
+                //add text to array for removal later
+                scene.damageTypeTextArray.push(text);
+
+                displayStartX =  displayStartX + gap;
+
+              }
+
+              if(weaponDamageArray[scene.inventoryDataArray[counter].itemID].heatDamage !== undefined){
+
+                //makes the sprite to show slash damage
+                let display = scene.add.sprite(displayStartX, displayStartY-21,'damageTypes');
+                display.anims.create({ key: 'heatDamage', frames: this.anims.generateFrameNames('damageTypes', { start: 3, end: 3 }), frameRate: 7, repeat: -1 });
+                display.anims.play("heatDamage",true);
+                //add it to our array for removal later
+                scene.damageTypeDisplayArray.push(display);
+                //shift x starting position over for text.
+                displayStartX =  displayStartX + 25;
+                //make text to go along with the damage type
+                let text = new makeText(scene,displayStartX, displayStartY,'charWhiteBlack',""+weaponDamageArray[scene.inventoryDataArray[counter].itemID].heatDamage);
+                //add text to array for removal later
+                scene.damageTypeTextArray.push(text);
+
+                displayStartX =  displayStartX + gap;
+
+              }
+
+              if(weaponDamageArray[scene.inventoryDataArray[counter].itemID].lightningDamage !== undefined){
+
+                //makes the sprite to show slash damage
+                let display = scene.add.sprite(displayStartX, displayStartY-21,'damageTypes');
+                display.anims.create({ key: 'lightningDamage', frames: this.anims.generateFrameNames('damageTypes', { start: 4, end: 4 }), frameRate: 7, repeat: -1 });
+                display.anims.play("lightningDamage",true);
+                //add it to our array for removal later
+                scene.damageTypeDisplayArray.push(display);
+                //shift x starting position over for text.
+                displayStartX =  displayStartX + 25;
+                //make text to go along with the damage type
+                let text = new makeText(scene,displayStartX, displayStartY,'charWhiteBlack',""+weaponDamageArray[scene.inventoryDataArray[counter].itemID].lightningDamage);
+                //add text to array for removal later
+                scene.damageTypeTextArray.push(text);
+
+                displayStartX =  displayStartX + gap;
+
+              }
+
+              if(weaponDamageArray[scene.inventoryDataArray[counter].itemID].coldDamage !== undefined){
+
+                //makes the sprite to show slash damage
+                let display = scene.add.sprite(displayStartX, displayStartY-21,'damageTypes');
+                display.anims.create({ key: 'coldDamage', frames: this.anims.generateFrameNames('damageTypes', { start: 5, end: 5 }), frameRate: 7, repeat: -1 });
+                display.anims.play("coldDamage",true);
+                //add it to our array for removal later
+                scene.damageTypeDisplayArray.push(display);
+                //shift x starting position over for text.
+                displayStartX =  displayStartX + 25;
+                //make text to go along with the damage type
+                let text = new makeText(scene,displayStartX, displayStartY,'charWhiteBlack',""+weaponDamageArray[scene.inventoryDataArray[counter].itemID].coldDamage);
+                //add text to array for removal later
+                scene.damageTypeTextArray.push(text);
+
+                displayStartX =  displayStartX + gap;
+
+              }
+
+              if(weaponDamageArray[scene.inventoryDataArray[counter].itemID].curseDamage !== undefined){
+
+                //makes the sprite to show slash damage
+                let display = scene.add.sprite(displayStartX, displayStartY-21,'damageTypes');
+                display.anims.create({ key: 'curseDamage', frames: this.anims.generateFrameNames('damageTypes', { start: 6, end: 6 }), frameRate: 7, repeat: -1 });
+                display.anims.play("curseDamage",true);
+                //add it to our array for removal later
+                scene.damageTypeDisplayArray.push(display);
+                //shift x starting position over for text.
+                displayStartX =  displayStartX + 25;
+                //make text to go along with the damage type
+                let text = new makeText(scene,displayStartX, displayStartY,'charWhiteBlack',""+weaponDamageArray[scene.inventoryDataArray[counter].itemID].curseDamage);
+                //add text to array for removal later
+                scene.damageTypeTextArray.push(text);
+
+                displayStartX =  displayStartX + gap;
+
+              }
             }
           }
          
@@ -651,6 +822,20 @@ class inventory extends Phaser.GameObjects.Container{
           
           if(tempInventory.scene.itemValue !== null && tempInventory.scene.itemValue !== undefined){
             tempInventory.scene.itemValue.destroy();
+          }
+
+          //case to destroy damage dypes displayed by weapon. 
+          if(tempInventory.scene.damageTypeDisplayArray !== null && tempInventory.scene.damageTypeDisplayArray !== undefined){
+
+            for(let counter = 0; counter < tempInventory.scene.damageTypeDisplayArray.length; counter++){
+              tempInventory.scene.damageTypeDisplayArray[counter].destroy();
+              tempInventory.scene.damageTypeTextArray[counter].destroy();
+              
+            }
+
+            tempInventory.scene.damageTypeDisplayArray = undefined;
+            tempInventory.scene.damageTypeTextArray = undefined;
+
           }
         }
         });

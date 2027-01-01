@@ -130,14 +130,14 @@ class deaughsDreamRoom extends defaultScene {
 
       //wolf x luna scene
       //use emitter to check nectar ambush skip flag
-        let labEncounter1Flag3 = {
-          flagToFind: "labEncounter1Flag3",
+        let labEncounter1Flag4 = {
+          flagToFind: "labEncounter1Flag4",
           foundFlag: false,
         };
 
-        inventoryKeyEmitter.emit(inventoryKey.checkContainerFlag, labEncounter1Flag3);
+        inventoryKeyEmitter.emit(inventoryKey.checkContainerFlag, labEncounter1Flag4);
 
-        if(labEncounter1Flag3.foundFlag === true){
+        if(labEncounter1Flag4.foundFlag === true){
           //set flag for first part of the quest being finished
           this.initWolf(1024,728+25, "storageRoomDoor");
         }

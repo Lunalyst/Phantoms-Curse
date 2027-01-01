@@ -127,6 +127,8 @@ class StorageRoom extends defaultScene {
 
       this.setUpPlayerStorage();
 
+      this.setUpFurnitureSpace();
+
       //make cutscene of wolf x luna if player is loaded into this exact spot
       if(this.player1.x === 640){
 

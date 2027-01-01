@@ -138,6 +138,10 @@ class G2levelSetupFunctions extends G1PlayerInputs {
     this.playerCraftingBench = this.physics.add.group();
   }
 
+  setUpFurnitureSpace(x,y,width,height){
+    this.Furniture = this.physics.add.group();
+  }
+
   //sets up camera object
   setUpPlayerCamera(){
     //sets up camera to follow player.
